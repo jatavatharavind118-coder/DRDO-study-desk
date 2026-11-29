@@ -5,7 +5,8 @@ import {nativeGateQuestions as questions,nativeGatePapers as papers} from '../di
 import {nativeChoices,nativeChoiceFigure} from '../dist/me-question-view.js';
 import {grade} from '../dist/exam-series.js';
 import {meExamSeries} from '../dist/me-data.js';
-import {richText,equation} from '../dist/me-typeset.js';
+import {subjects} from '../dist/me-content.js';
+import {richText,equation,legacyFormula} from '../dist/me-typeset.js';
 assert.equal(papers.length,4);
 assert.equal(questions.length,260);
 assert.equal(new Set(questions.map(q=>q.id)).size,260);
@@ -37,4 +38,6 @@ for(const test of meExamSeries.gate.filter(t=>t.items.some(q=>q.nativeQuestion))
   assert.equal(grade(q,''),'Skipped');
  }
 }
+for(const subject of subjects)for(const topic of subject.topics)assert.ok(!legacyFormula(topic.formula).includes('math-error'),topic.title);
+for(const [input,expected] of [['FCC: a = 2√2r',String.raw`2\sqrt{2}r`],['m=√(hP/(kA_c))',String.raw`\sqrt{hP/(kA_{c})}`],['H^(3/4)',String.raw`H^{3/4}`]])assert.ok(legacyFormula(input).includes(expected),input);
 console.log(`PASS: ${questions.length} typed questions, ${papers.length} complete papers, ${expressions} rendered expressions, preserved 2026 IDs and diagram hashes.`);

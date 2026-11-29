@@ -379,7 +379,7 @@ function route() {
   const target=location.hash.slice(1).split('/')[0];
   if (target==='main') {main.focus(); return;}
   active=Object.hasOwn(routes,target)?target:'dashboard';
-  if(isME&&target==='gate'){const id=location.hash.split('/')[1];const q=questions.find(q=>q.id===id&&q.native);if(q)state.paperFilters.gate=q.paperId;}
+  if(isME&&target==='gate'){const id=location.hash.split('/')[1];const q=questions.find(q=>q.id===id&&q.native);if(q&&state.paperFilters.gate)state.paperFilters.gate=q.paperId;}
   const menu=document.querySelector('#menu');
   document.querySelector('#sidebar').classList.remove('open');
   menu.setAttribute('aria-expanded','false');
