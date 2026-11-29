@@ -1,9 +1,11 @@
-import {curriculum} from './topic-curriculum.js';
-import {advancedChecks,topicChecks} from './topic-checks.js';
+import {curriculum,topicChecks,advancedChecks} from './desk-course.js?v=20261129-dual2';
+import {isME} from './desk-profile.js?v=20261129-dual2';
+
 
 export const topicKey = (subject,index) => subject.id+'-'+(index+1);
 
 export function getQuestions(subject,index) {
+  if(isME)return subject.topics[index].sourceTopic.quiz.map((q,i)=>({id:'me-quiz-'+(i+1),...q}));
   const key=topicKey(subject,index);
   const concepts=topicChecks[subject.id][index];
   const recall=concepts.map(([term,description],i)=>({

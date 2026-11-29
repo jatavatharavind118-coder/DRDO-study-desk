@@ -75,3 +75,46 @@ All 169 original tracked files were copied and verified byte-for-byte.
 ## Deploy on Vercel
 
 Import the GitHub repository, set Root Directory to `DRDO-Preparation-Website`, and use the Other framework preset. The included `vercel.json` serves `dist` directly; no dependency installation or build is needed.
+
+## EC and ME desks
+
+The landing page selects a local student profile and EC or ME. Both branches use
+one app, navigation, progress tools, topic-study engine and exam-series renderer.
+The default EC profile retains `gate-ece-desk-v1`; all other profile/branch pairs
+use disjoint keys. Existing question IDs, study banks and images are retained.
+Profiles are browser-local, not authenticated cloud accounts. Separate devices
+have independent data; the navigation offers JSON backups to transfer progress.
+Restore retains a pre-restore snapshot under the profile key plus `:before-restore`.
+
+ME currently contains 21 subjects, 135 substantive grouped lessons and worked
+examples, 675 original topic questions, and 159 source-linked worked PYQs:
+65 GATE ME 2026 questions and the 94 evaluated ISRO ME 2025 Series A questions.
+All 26 supplied 2007–2026 PDFs remain available unchanged. Earlier GATE papers
+and ISRO 2023 have paper-based timed/manual-review sessions; they are not claimed
+to have complete in-page worked solutions. No unverified DRDO paper is labelled
+as authentic: the DRDO page contains original RAC-syllabus practice and official
+references. Core coverage follows the published GATE ME syllabus, with RAC
+extensions in renewable energy, maintenance, mechatronics and robotics.
+These are grouped preparation lessons, not an official endorsement or a claim
+of exhaustive textbook coverage.
+
+GATE 2026 is auto-scored out of 100. ISRO 2025 reports technical marks out of 80
+and separate aptitude accuracy: its paper does not specify individual aptitude
+mark weights, so the app does not invent a 100-mark total. Excluded Q82 is omitted.
+Interpretation caveats in the original papers are shown in the worked solutions.
+The general aptitude bank is shared content with independent per-profile progress.
+
+`dist/me-content.js` is the editable ME lesson/quiz/interview source.
+`dist/me-pyqs.js` and `dist/me-isro-pyqs.js` contain worked source references.
+Question SVGs are packaged losslessly in `scripts/me-assets` and extracted by
+the existing Vercel build command. Hash checks verify original artwork and PDFs.
+Run `node scripts/unpack-pyq-assets.mjs` before local preview or verification.
+
+```sh
+node scripts/check-dual-desk.mjs ec
+node scripts/check-dual-desk.mjs me
+node scripts/check-practice.mjs
+node scripts/check-aptitude.mjs
+node scripts/check-formulas.mjs
+node scripts/check-exam-presentation.mjs
+```
