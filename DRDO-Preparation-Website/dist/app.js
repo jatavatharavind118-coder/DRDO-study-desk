@@ -1,14 +1,17 @@
+import {nativeQuestionCard,nativeQuestionBrowser,nativePrompt,nativeSolution} from './me-question-view.js';
+import {richText,legacyFormula} from './me-typeset.js';
+import {nativeGatePapers} from './me-native-gate.js';
 import {enhancedExam as ecEnhancedExam,examTextMarkup} from './exam-presentation.js';
 import {workedSolutionMarkup as ecWorkedSolutionMarkup,questionContextMarkup as ecQuestionContextMarkup,questionPromptMarkup as ecQuestionPromptMarkup,finalAnswerMarkup as ecFinalAnswerMarkup} from './worked-solutions.js?v=20261124-gate-layout';
 import {examArchive as ecExamArchive} from './exam-archive.js';
 const examArchive=isME?meExamArchive:ecExamArchive;
-import {setupExamSeries} from './exam-series.js?v=20261129-dual2';
-import {topics,papers,questions,drills,interview,formulaBank,lessons,questionPrep,calculations} from './desk-data.js?v=20261129-dual2';
-import {isME,storageKey,profileName,leaveDesk} from './desk-profile.js?v=20261129-dual2';
-import {meExamArchive,meExamSeries} from './me-data.js?v=20261129-dual2';
+import {setupExamSeries} from './exam-series.js?v=20261129-native1';
+import {topics,papers,questions,drills,interview,formulaBank,lessons,questionPrep,calculations} from './desk-data.js?v=20261129-native1';
+import {isME,storageKey,profileName,leaveDesk} from './desk-profile.js?v=20261129-native1';
+import {meExamArchive,meExamSeries} from './me-data.js?v=20261129-native1';
 
 import {equationMarkup} from './math.js?v=20261124-gate-layout';
-import {setupTopicStudy} from './topic-study.js?v=20261129-dual2';
+import {setupTopicStudy} from './topic-study.js?v=20261129-native1';
 import {setupAptitudeStudy,aptitudeQuestions} from './aptitude-study.js';
 
 const routes = {
@@ -57,6 +60,7 @@ state.topicStudy={seen:{},answers:{},matches:{},scores:{},...state.topicStudy};
 let active = 'dashboard';
 const filters = {};
 state.paperFilters={gate:isME?'me-gate-2026':'gate-2026',isro:isME?'me-isro-2025':'isro-2025',...state.paperFilters};
+if(isME&&!nativeGatePapers.some(p=>p.id===state.paperFilters.gate))state.paperFilters.gate='me-gate-2026';
 let practiceSession = [];
 let practiceIndex = 0;
 let practiceAnswer = null;
@@ -136,7 +140,7 @@ function paperArchive(exam) {
 let formulaSearch='';
 function formulaCard(formula, compact=false) {
   return '<article class="formula-card'+(compact?' compact':'')+'" data-formula-search="'+escape([formula.title,formula.category||'',formula.equation,formula.symbols,formula.when,formula.example].join(' ').toLowerCase())+'"><h4>'+escape(formula.title)+'</h4>'+
-    (isME?'<div class="equation me-equation">'+escape(formula.equation)+'</div>':equationMarkup(formula.equation))+
+    (isME?legacyFormula(formula.equation):equationMarkup(formula.equation))+
     '<dl class="definition-list"><div><dt>Symbols</dt><dd>'+escape(formula.symbols)+'</dd></div>'+
     '<div><dt>When to use it</dt><dd>'+escape(formula.when)+'</dd></div>'+
     (compact?'':'<div><dt>Quick example</dt><dd>'+escape(formula.example)+'</dd></div>')+'</dl></article>';
@@ -159,6 +163,7 @@ function responsePrompt(response, rich=false) {
       (typeof item==='string'?(rich?examTextMarkup(item):escape(item)):equationMarkup(item.equation))+'</div></li>').join('')+'</ol>';
 }
 function questionCard(q) {
+  if(q.native)return nativeQuestionCard(q,{topicMap,state,archiveLink});
   const topic=topicMap[q.topic];
   const prep=questionPrep[q.id]||{title:topic.name,idea:topic.scope,refs:[],approach:q.steps[0],trap:q.trap};
   const workings=calculations[q.id]||[];
@@ -181,6 +186,7 @@ function questionPaperId(q) {
   return q.exam+'-'+year+(set?'-'+set:'');
 }
 function pyqPaperOptions(exam) {
+  if(isME&&exam==='gate')return nativeGatePapers.map(p=>({id:p.id,label:'GATE ME '+p.title}));
   if(isME)return (examArchive[exam]||[]).map(p=>({id:p.id,label:exam.toUpperCase()+' '+p.title}));
   if(exam==='gate') return Array.from({length:20},(_,i)=>2026-i).flatMap(year=>{
     const sets={2017:2,2016:3,2015:3,2014:4,2013:4}[year];
@@ -200,6 +206,7 @@ function paperSelect(exam) {
   return '<label class="field">Paper<select id="paper-filter"><option value="">All papers</option>'+pyqPaperOptions(exam).map(p=>'<option value="'+p.id+'" '+(state.paperFilters[exam]===p.id?'selected':'')+'>'+escape(p.label)+'</option>').join('')+'</select></label>';
 }
 function pyq(exam) {
+  if(isME&&exam==='gate')return nativeQuestionBrowser(exam,{questions,topicMap,state,archiveLink,paperSelect,topicSelect,matchTopic,section,button})+paperArchive(exam);
   if(isME&&exam==='drdo')return mechanicalDRDO();
   const selectedPaper=state.paperFilters[exam]||'';
   const list=questions.filter(q=>q.exam===exam&&matchTopic(q)&&(!selectedPaper||questionPaperId(q)===selectedPaper));
@@ -352,7 +359,7 @@ function mockPage() {
 }
 
 const topicStudy=setupTopicStudy(main,{state,save,today,escape});
-const series=setupExamSeries(main,{state,save,escape,section,ext,archiveLink,draw,...(isME?{tests:meExamSeries,discipline:'ME'}:{})});
+const series=setupExamSeries(main,{state,save,escape,section,ext,archiveLink,draw,...(isME?{tests:meExamSeries,discipline:'ME',nativePrompt,nativeSolution,richText}:{})});
 const pages={'gate-tests':()=>series.render('gate'),'isro-tests':()=>series.render('isro'),aptitude:aptitudeStudy.render,'topic-lessons':topicStudy.render,'topic-quizzes':topicStudy.render,'topic-matching':topicStudy.render,'topic-plan':topicStudy.render,dashboard,roadmap,progress,gate:()=>pyq('gate'),isro:()=>pyq('isro'),drdo:()=>pyq('drdo'),practice,theory:()=>studyPage(false),formulas:()=>studyPage(true),revision,interview:interviewPage,mock:mockPage};
 function draw() {
   for(const link of nav.querySelectorAll('a')) {
@@ -372,6 +379,7 @@ function route() {
   const target=location.hash.slice(1).split('/')[0];
   if (target==='main') {main.focus(); return;}
   active=Object.hasOwn(routes,target)?target:'dashboard';
+  if(isME&&target==='gate'){const id=location.hash.split('/')[1];const q=questions.find(q=>q.id===id&&q.native);if(q)state.paperFilters.gate=q.paperId;}
   const menu=document.querySelector('#menu');
   document.querySelector('#sidebar').classList.remove('open');
   menu.setAttribute('aria-expanded','false');
@@ -382,7 +390,7 @@ function route() {
 
 document.querySelector('.brand').innerHTML='<span class="brand-icon" aria-hidden="true">'+(isME?'⚙':'∿')+'</span><span>GATE '+(isME?'ME':'ECE')+'<small>STUDY DESK</small></span>';
 nav.innerHTML=groups.map(([name,ids])=>'<div class="nav-group"><p class="nav-label">'+name+'</p>'+ids.map(id=>'<a class="nav-link" href="#'+id+'"><span aria-hidden="true">'+routes[id][0]+'</span>'+routes[id][1]+'</a>').join('')+'</div>').join('');
-nav.insertAdjacentHTML('beforeend','<div class="nav-group"><p class="nav-label">Your desk</p><p class="profile-label"></p><button class="nav-link desk-switch" type="button">Switch Branch / Profile</button><button class="nav-link desk-theme" type="button">Toggle light / dark</button><button class="nav-link desk-backup" type="button">Download progress backup</button><label class="nav-link desk-restore">Restore progress backup<input type="file" accept="application/json" hidden></label></div>');
+nav.insertAdjacentHTML('beforeend','<div class="nav-group"><p class="nav-label">Your desk</p><p class="profile-label"></p><button class="nav-link desk-switch" type="button">Switch Branch / Profile</button><button class="nav-link desk-theme" type="button">Toggle light / dark</button></div>');
 setupDeskControls();
 applyBackground(state.background);
 document.querySelector('#background').addEventListener('input',event=>{state.background=event.target.value;applyBackground(state.background);save();});
@@ -394,6 +402,7 @@ document.querySelector('#menu').addEventListener('click',event=>{
 
 main.addEventListener('change',event=>{
   const el=event.target;
+  if(el.matches('[data-native-jump]')){location.hash=el.value;return;}
   if(aptitudeStudy.handleChange(el)){draw();document.getElementById(el.id)?.focus();return;}
   if (el.id==='paper-filter') {state.paperFilters[active]=el.value;save();draw();document.querySelector('#paper-filter')?.focus();}
   if (el.id==='topic-filter') {filters[active]=el.value;if(active==='practice') newPractice();draw();document.querySelector('#topic-filter')?.focus();}
@@ -511,20 +520,7 @@ function setupDeskControls(){
  nav.querySelector('.profile-label').textContent=profileName+' · '+(isME?'ME':'EC');
  nav.querySelector('.desk-switch').onclick=leaveDesk;
  nav.querySelector('.desk-theme').onclick=()=>{state.dark=!state.dark;save();applyBackground(state.background);};
- nav.querySelector('.desk-backup').onclick=()=>{const blob=new Blob([JSON.stringify({format:'study-desk-backup-v1',branch:isME?'me':'ec',profile:profileName,state},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='study-desk-'+(isME?'me':'ec')+'-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
- nav.querySelector('.desk-restore input').onchange=async event=>{try{const file=event.target.files[0];if(!file)return;if(file.size>10000000)throw Error('Backup is too large.');const backup=JSON.parse(await file.text());if(backup.format!=='study-desk-backup-v1'||backup.branch!==(isME?'me':'ec')||!backup.state||typeof backup.state!=='object')throw Error('Choose a valid backup for this branch.');
- // Retain the current snapshot so restore never destroys the previous state.
- localStorage.setItem(storageKey+':before-restore',JSON.stringify(state));
- const safe=JSON.parse(JSON.stringify(backup.state),(key,value)=>['__proto__','prototype','constructor'].includes(key)?undefined:value);
- for(const field of ['logs','attempts','solved','done','saved','wrong'])if(safe[field]&&(typeof safe[field]!=='object'||Array.isArray(safe[field])))throw Error('Invalid progress records.');
- localStorage.setItem(storageKey,JSON.stringify(safe));location.reload();}catch(error){toast(error.message||'Could not restore this backup.');}};
 }
-
-function mechanicalDRDO(){
- const list=drills.filter(matchTopic).filter((q,i,all)=>all.findIndex(x=>x.topic===q.topic)===i);
- return section('DRDO Mechanical preparation','Syllabus-based practice and interview preparation. Original questions below are authored practice, not DRDO past-paper questions.')+'<div class="me-source-note"><p>The RAC descriptive Mechanical syllabus includes renewable energy, maintenance, mechatronics and robotics in addition to core ME. Recruitment methods vary by advertisement; use the current RAC notice for the applicable selection process.</p>'+ext('https://rac.gov.in/download/syllabus-drdo-mech.pdf','Official RAC descriptive Mechanical syllabus')+' · '+ext('https://rac.gov.in','Current RAC recruitment notices')+'</div><div class="toolbar">'+topicSelect('drdo')+'</div><div class="stack">'+list.map(q=>'<article class="card"><h2>'+escape(topicMap[q.topic].name)+'</h2><p class="meta">Original syllabus-based practice</p><h3>'+escape(q.prompt)+'</h3><ol type="A">'+q.choices.map(c=>'<li>'+escape(c)+'</li>').join('')+'</ol><details><summary>Step-by-step solution</summary>'+practiceExplanation(q.why)+'<p><strong>Answer:</strong> '+escape(q.choices[q.key])+'</p></details><div class="actions">'+button('save-item',state.saved[q.id]?'Remove from revision':'Save for revision',true,'data-id="'+q.id+'"')+button('open-topic','Practice this subject',true,'data-id="'+q.topic+'"')+'</div></article>').join('')+'</div>';
-}
-
 function dailyGoalMarkup(){
  const raw=state.goals?.[today()]||{};const goal={minutes:Math.max(1,Math.min(1440,Number(raw.minutes)||60)),questions:Math.max(1,Math.min(1000,Number(raw.questions)||10))};
  return '<section class="card section"><h2>Today’s personal goals</h2><p class="sub">'+minutes(today())+' / '+goal.minutes+' minutes · '+Object.keys(attempts(today())).length+' / '+goal.questions+' practice questions</p><form id="daily-goal-form" class="toolbar section"><label class="field">Study minutes<input name="minutes" type="number" min="1" max="1440" required value="'+goal.minutes+'"></label><label class="field">Practice questions<input name="questions" type="number" min="1" max="1000" required value="'+goal.questions+'"></label><button class="btn">Save goals</button></form><p class="meta">Goals belong to this profile and branch. Record study time in Daily progress.</p></section>';

@@ -11,7 +11,7 @@ export function grade(item, answer) {
   }) ? 'Correct' : 'Incorrect';
 }
 
-export function setupExamSeries(main,{state,save,escape,section,ext,archiveLink,draw,tests=examSeries,discipline='EC'}) {
+export function setupExamSeries(main,{state,save,escape,section,ext,archiveLink,draw,tests=examSeries,discipline='EC',nativePrompt,nativeSolution,richText}) {
   state.examSeries ??= {};
   let visible;
   const filters={gate:'all',isro:'all'};
@@ -57,7 +57,7 @@ export function setupExamSeries(main,{state,save,escape,section,ext,archiveLink,
         `<option ${answer===letter?'selected':''}>${letter}</option>`).join('')}</select></label>`;
     }
     return [...'ABCD'].map((letter,i)=>
-      `<label class="exam-option"><input data-answer name="${name}" type="${item.kind==='MSQ'?'checkbox':'radio'}" value="${letter}" ${answer?.includes(letter)?'checked':''}> ${letter}${item.choices?' · '+escape(item.choices[i]):''}</label>`
+      `<label class="exam-option"><input data-answer name="${name}" type="${item.kind==='MSQ'?'checkbox':'radio'}" value="${letter}" ${answer?.includes(letter)?'checked':''}> ${letter}${item.choices?' · '+(item.nativeQuestion?richText(item.choices[i]):escape(item.choices[i])):''}</label>`
     ).join('')+(item.kind==='MCQ'?'<label class="exam-option"><input data-answer type="radio" name="'+name+'" value=""> Skip</label>':'');
   }
 
@@ -69,11 +69,11 @@ export function setupExamSeries(main,{state,save,escape,section,ext,archiveLink,
 
   function reviewQuestion(test,item,index,result,answer) {
     const missed=result==='Incorrect'||result==='Skipped';
-    const solution=`<p>${escape(item.choices?item.key+' · '+item.choices['ABCD'.indexOf(item.key)]:item.key.replaceAll(':',' to ').replaceAll('|',' or '))}</p>
+    const solution=item.nativeQuestion?nativeSolution(item.nativeQuestion):`<p>${escape(item.choices?item.key+' · '+item.choices['ABCD'.indexOf(item.key)]:item.key.replaceAll(':',' to ').replaceAll('|',' or '))}</p>
       ${item.why?item.why.split('\n\n').map(part=>`<p>${escape(part)}</p>`).join(''):''}`;
     return `<article class="card">
       <h3>Question ${item.number??index+1} · ${result}</h3>
-      ${item.prompt?`<p>${escape(item.prompt)}</p>`:''}
+      ${item.nativeQuestion?nativePrompt(item.nativeQuestion):item.prompt?`<p>${escape(item.prompt)}</p>`:''}
       <p>Your answer: ${escape(answer||'Skipped')}</p>
       ${missed?`<details><summary>Try again</summary>
         <form data-series-retry="${test.id}" data-question="${index}">
@@ -103,7 +103,7 @@ export function setupExamSeries(main,{state,save,escape,section,ext,archiveLink,
       ${test.technicalScore?'<p class="sub">Aptitude accuracy: '+aptitudeResults.filter(result=>result==='Correct').length+' / '+aptitudeResults.length+' correct.</p>':''}
       <p>${results.filter(result=>result==='Skipped').length} skipped</p>
       <div class="actions">${button('Retake test','start',test.id)}${test.paper?paperLink(test):''}${keyLink(test)}</div></section>
-      <div class="stack">${test.items.map((item,index)=>reviewQuestion(test,item,index,results[index],attempt.answers[index])).join('')}</div>`;
+      ${attempt.answers.notes?'<details class="card"><summary>Saved notes from the earlier paper-based attempt</summary><pre>'+escape(attempt.answers.notes)+'</pre></details>':''}<div class="stack">${test.items.map((item,index)=>reviewQuestion(test,item,index,results[index],attempt.answers[index])).join('')}</div>`;
   }
 
   function render(exam) {
@@ -137,12 +137,12 @@ export function setupExamSeries(main,{state,save,escape,section,ext,archiveLink,
           ${test.paper?paperLink(test):''}
         </div>
         <p class="sub">${test.manual?'Open the paper alongside this test and enter your numbered answers for manual review.':
-          test.paper?'Open the paper alongside this answer sheet. Match responses by section and question number.':
+          test.items.some(item=>item.nativeQuestion)?'Answer the individual questions below. Worked solutions appear after submission.':test.paper?'Open the paper alongside this answer sheet. Match responses by section and question number.':
           'Each correct answer earns one mark.'} ${test.notice||''}</p>
-        <form data-series-form="${test.id}" class="${test.paper&&!test.manual?'exam-answer-grid':'stack'}">
+        <form data-series-form="${test.id}" class="${test.paper&&!test.manual&&!test.items.some(item=>item.nativeQuestion)?'exam-answer-grid':'stack'}">
         ${test.manual?notesField(attempt.answers.notes):test.items.map((item,index)=>`<fieldset class="card">
           <legend>Question ${item.number??index+1} · ${item.kind}</legend>
-          ${item.prompt?`<p>${escape(item.prompt)}</p>`:''}
+          ${item.nativeQuestion?nativePrompt(item.nativeQuestion):item.prompt?`<p>${escape(item.prompt)}</p>`:''}
           ${item.kind==='MSQ'?'<p class="sub">Select all that apply.</p>':''}
           ${answerField(item,index,attempt.answers[index])}
           ${item.key!=='MTA'?'<div class="actions"><button type="button" class="btn secondary" data-clear-answer>Erase</button></div>':''}
