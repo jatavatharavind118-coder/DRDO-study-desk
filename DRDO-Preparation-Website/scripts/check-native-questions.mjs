@@ -2,6 +2,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import {nativeGateQuestions as questions,nativeGatePapers as papers} from '../dist/me-native-gate.js';
+import {nativeChoices,nativeChoiceFigure} from '../dist/me-question-view.js';
+import {grade} from '../dist/exam-series.js';
+import {meExamSeries} from '../dist/me-data.js';
 import {richText,equation} from '../dist/me-typeset.js';
 assert.equal(papers.length,4);
 assert.equal(questions.length,260);
@@ -21,4 +24,17 @@ for(const q of questions){
 }
 for(let n=1;n<=65;n++)assert.ok(questions.some(q=>q.id==='me-g26-'+n),'Existing 2026 ID retained');
 for(const item of JSON.parse(fs.readFileSync(new URL('./native-assets/manifest.json',import.meta.url))))assert.equal(crypto.createHash('sha256').update(fs.readFileSync(new URL('../'+item.path,import.meta.url))).digest('hex'),item.sha256);
+for(const q of questions){
+ if(q.key==='MTA'&&q.response.type!=='NAT')assert.equal((nativeChoices(q).match(/native-option-letter/g)||[]).length,4,q.id);
+ q.choiceDiagrams.forEach((d,i)=>{if(d)assert.ok(nativeChoiceFigure(q,i).includes(d.src),q.id);});
+}
+for(const test of meExamSeries.gate.filter(t=>t.items.some(q=>q.nativeQuestion))){
+ assert.equal(test.items.reduce((n,q)=>n+q.marks,0),100,test.id);
+ for(const q of test.items){
+  if(q.key==='MTA'){assert.equal(grade(q,''),'Awarded');continue;}
+  const answer=q.kind==='NAT'?String(q.key.split('|')[0].split(':').map(Number).reduce((a,b)=>a+b)/2):q.key.split('|')[0];
+  assert.equal(grade(q,answer),'Correct',test.id+' Q'+q.number);
+  assert.equal(grade(q,''),'Skipped');
+ }
+}
 console.log(`PASS: ${questions.length} typed questions, ${papers.length} complete papers, ${expressions} rendered expressions, preserved 2026 IDs and diagram hashes.`);
