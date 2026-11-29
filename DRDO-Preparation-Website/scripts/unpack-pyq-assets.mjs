@@ -48,3 +48,4 @@ for(const entry of JSON.parse(fs.readFileSync(path.join(meDirectory,'manifest.js
  if(!target.startsWith(meAllowed)||createHash('sha256').update(fs.readFileSync(target)).digest('hex')!==entry.sha256)throw Error('Mechanical source artwork integrity check failed');
 }
 console.log(`Prepared ${meCount} Mechanical question artworks with original vector and image data preserved.`);
+await import('./unpack-native-assets.mjs');

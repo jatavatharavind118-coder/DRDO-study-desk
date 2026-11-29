@@ -4,18 +4,18 @@ export const meIsroPyqs = [
     "topic": "me-renewable",
     "answer": "B — about 767.2 W/m²",
     "steps": [
-      "For a steady uncovered absorber, useful heat per area equals absorbed sunlight minus convective and net long-wave radiative losses: q_u = α_s G − h(T_s−T_air) − εσ(T_s⁴−T_sky⁴). The solar absorptivity and long-wave emissivity refer to different spectral bands.",
-      "Use α_s=0.95, G=1150 W/m², h=1 W/(m² K), ε=0.2, T_s≈398 K, T_air≈303 K and T_sky≈263 K. Absolute temperatures are essential in the fourth-power term.",
-      "Absorbed sunlight is 1092.5 W/m²; convection removes 95 W/m²; radiation removes about 230 W/m². The useful rate is approximately 767 W/m², matching B."
+      "Useful heat equals absorbed sunlight minus the two heat losses. Use absolute temperatures in the radiation term. q_u^{\\prime\\prime}=\\alpha_sG-h(T_s-T_a)-\\varepsilon\\sigma(T_s^4-T_{sky}^4)",
+      "Multiply the incident solar irradiation by the solar absorptivity. q_{solar}^{\\prime\\prime}=0.95(1150)=1092.5\\ \\mathrm{W/m^2}",
+      "The surface is hotter than both the air and the sky, so both terms remove heat. Use \\(\\sigma=5.67\\times10^{-8}\\ \\mathrm{W/(m^2K^4)}\\). \\begin{aligned}q_{conv}^{\\prime\\prime}&=1(125-30)=95\\ \\mathrm{W/m^2}\\\\q_{rad}^{\\prime\\prime}&=0.2(5.67\\times10^{-8})(398^4-263^4)\\\\&\\approx230.3\\ \\mathrm{W/m^2}\\end{aligned}",
+      "Subtract both losses from the absorbed solar energy. This agrees with option B. q_u^{\\prime\\prime}=1092.5-95-230.3\\approx767.2\\ \\mathrm{W/m^2}"
     ],
     "id": "me-i25-1",
     "exam": "isro",
     "paperId": "me-isro-2025",
     "ref": "ISRO Mechanical 2025 · Series A · Q1",
-    "prompt": "Useful heat from a selective solar absorber — solve the original question reproduced below.",
+    "prompt": "A flat plate solar collector with no cover plate has a selective absorber of emissivity 0.2 and solar absorptivity 0.95. The absorber surface temperature is 125°C, the solar irradiation is \\(1150\\ \\mathrm{W/m^2}\\), the effective sky temperature is −10°C, and the ambient air temperature is 30°C. The convection coefficient is \\(1\\ \\mathrm{W/(m^2\\,K)}\\). Calculate the useful heat removal rate per unit collector area. Sky radiation is in the same spectral region as the surface emission.",
     "file": "me/ISRO-ME2025.pdf",
     "page": 3,
-    "figure": "./me-artwork/ISRO2025-q1.svg",
     "key": "B",
     "figureAlt": "Original ISRO Mechanical 2025 question 1",
     "figureCaption": "Original English question artwork · open full size to zoom",
@@ -25,11 +25,53 @@ export const meIsroPyqs = [
     "response": {
       "type": "MCQ",
       "choices": [
-        "Option A in source",
-        "Option B in source",
-        "Option C in source",
-        "Option D in source"
+        "\\(561.3\\ \\mathrm{W/m^2}\\)",
+        "\\(767.2\\ \\mathrm{W/m^2}\\)",
+        "\\(913.8\\ \\mathrm{W/m^2}\\)",
+        "None of the above"
       ]
+    },
+    "native": true,
+    "choices": [
+      "\\(561.3\\ \\mathrm{W/m^2}\\)",
+      "\\(767.2\\ \\mathrm{W/m^2}\\)",
+      "\\(913.8\\ \\mathrm{W/m^2}\\)",
+      "None of the above"
+    ],
+    "diagrams": [],
+    "choiceDiagrams": [],
+    "solution": {
+      "given": [
+        "\\(\\alpha_s=0.95,\\quad\\varepsilon=0.2\\)",
+        "\\(G=1150\\ \\mathrm{W/m^2},\\quad h=1\\ \\mathrm{W/(m^2\\,K)}\\)",
+        "\\(T_s=398\\ \\mathrm K,\\quad T_a=303\\ \\mathrm K,\\quad T_{sky}=263\\ \\mathrm K\\) (using 273 for the Celsius conversion)"
+      ],
+      "find": "Find the absorbed solar energy left after convection and net radiation losses, per square metre.",
+      "principle": "Apply a steady energy balance to the absorber. The selective surface has different absorptivity for sunlight and emissivity for long-wave thermal radiation.",
+      "steps": [
+        {
+          "title": "Write the energy balance",
+          "text": "Useful heat equals absorbed sunlight minus the two heat losses. Use absolute temperatures in the radiation term.",
+          "equation": "q_u^{\\prime\\prime}=\\alpha_sG-h(T_s-T_a)-\\varepsilon\\sigma(T_s^4-T_{sky}^4)"
+        },
+        {
+          "title": "Calculate absorbed sunlight",
+          "text": "Multiply the incident solar irradiation by the solar absorptivity.",
+          "equation": "q_{solar}^{\\prime\\prime}=0.95(1150)=1092.5\\ \\mathrm{W/m^2}"
+        },
+        {
+          "title": "Calculate convection and radiation losses",
+          "text": "The surface is hotter than both the air and the sky, so both terms remove heat. Use \\(\\sigma=5.67\\times10^{-8}\\ \\mathrm{W/(m^2K^4)}\\).",
+          "equation": "\\begin{aligned}q_{conv}^{\\prime\\prime}&=1(125-30)=95\\ \\mathrm{W/m^2}\\\\q_{rad}^{\\prime\\prime}&=0.2(5.67\\times10^{-8})(398^4-263^4)\\\\&\\approx230.3\\ \\mathrm{W/m^2}\\end{aligned}"
+        },
+        {
+          "title": "Subtract the losses",
+          "text": "Subtract both losses from the absorbed solar energy. This agrees with option B.",
+          "equation": "q_u^{\\prime\\prime}=1092.5-95-230.3\\approx767.2\\ \\mathrm{W/m^2}"
+        }
+      ],
+      "check": "The useful heat is positive and below the absorbed solar flux. Using 273.15 instead of 273 gives about \\(766.9\\ \\mathrm{W/m^2}\\), which selects the same option.",
+      "trap": "Do not use Celsius temperatures in a fourth-power radiation calculation, or use solar absorptivity in place of thermal emissivity."
     }
   },
   {
@@ -334,18 +376,18 @@ export const meIsroPyqs = [
     "topic": "me-power",
     "answer": "C — 50%",
     "steps": [
-      "Boiler efficiency equals useful enthalpy increase of the water/steam divided by fuel heat input.",
-      "Useful energy per hour is m_water Δh=205×115=23575 kJ/h. Fuel input per hour is m_fuel CV=23×2050=47150 kJ/h.",
-      "The ratio is 23575/47150=0.50, hence 50%. Since both rates use hours, conversion to seconds is unnecessary."
+      "Use consistent time units for both mass flow rates. \\eta_b=\\frac{\\dot m_w\\Delta h}{\\dot m_f CV}",
+      "Multiply the water flow by its specific enthalpy rise. \\dot Q_u=205(115)=23575\\ \\mathrm{kJ/h}",
+      "Multiply the coal flow by its calorific value. \\dot Q_f=23(2050)=47150\\ \\mathrm{kJ/h}",
+      "The useful heat is exactly half of the supplied fuel energy. \\eta_b=\\frac{23575}{47150}=0.5=50\\%"
     ],
     "id": "me-i25-11",
     "exam": "isro",
     "paperId": "me-isro-2025",
     "ref": "ISRO Mechanical 2025 · Series A · Q11",
-    "prompt": "Boiler efficiency from mass and enthalpy rates — solve the original question reproduced below.",
+    "prompt": "In a boiler, feed water supplied per hour is 205 kg while the coal fired per hour is 23 kg. The net enthalpy rise per kg of water for conversion to steam is \\(115\\ \\mathrm{kJ/kg}\\). The calorific value of coal is \\(2050\\ \\mathrm{kJ/kg}\\). Find the boiler efficiency.",
     "file": "me/ISRO-ME2025.pdf",
-    "page": 44,
-    "figure": "./me-artwork/ISRO2025-q11.svg",
+    "page": 6,
     "key": "C",
     "figureAlt": "Original ISRO Mechanical 2025 question 11",
     "figureCaption": "Original English question artwork · open full size to zoom",
@@ -355,11 +397,52 @@ export const meIsroPyqs = [
     "response": {
       "type": "MCQ",
       "choices": [
-        "Option A in source",
-        "Option B in source",
-        "Option C in source",
-        "Option D in source"
+        "75%",
+        "40%",
+        "50%",
+        "60%"
       ]
+    },
+    "native": true,
+    "choices": [
+      "75%",
+      "40%",
+      "50%",
+      "60%"
+    ],
+    "diagrams": [],
+    "choiceDiagrams": [],
+    "solution": {
+      "given": [
+        "\\(\\dot m_w=205\\ \\mathrm{kg/h},\\quad\\Delta h=115\\ \\mathrm{kJ/kg}\\)",
+        "\\(\\dot m_f=23\\ \\mathrm{kg/h},\\quad CV=2050\\ \\mathrm{kJ/kg}\\)"
+      ],
+      "find": "Find the fraction of fuel energy that becomes useful enthalpy rise of the water.",
+      "principle": "Boiler efficiency is useful heat transferred to water divided by the chemical energy supplied in the fuel.",
+      "steps": [
+        {
+          "title": "Write the efficiency relation",
+          "text": "Use consistent time units for both mass flow rates.",
+          "equation": "\\eta_b=\\frac{\\dot m_w\\Delta h}{\\dot m_f CV}"
+        },
+        {
+          "title": "Calculate the useful heat rate",
+          "text": "Multiply the water flow by its specific enthalpy rise.",
+          "equation": "\\dot Q_u=205(115)=23575\\ \\mathrm{kJ/h}"
+        },
+        {
+          "title": "Calculate the fuel energy rate",
+          "text": "Multiply the coal flow by its calorific value.",
+          "equation": "\\dot Q_f=23(2050)=47150\\ \\mathrm{kJ/h}"
+        },
+        {
+          "title": "Form the ratio",
+          "text": "The useful heat is exactly half of the supplied fuel energy.",
+          "equation": "\\eta_b=\\frac{23575}{47150}=0.5=50\\%"
+        }
+      ],
+      "check": "Both heat rates use kJ/h, so their ratio is dimensionless. The result agrees with option C.",
+      "trap": "Do not divide the mass flow rates alone: water enthalpy rise and fuel calorific value must also be included."
     }
   },
   {
