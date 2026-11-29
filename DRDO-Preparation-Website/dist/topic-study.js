@@ -1,7 +1,7 @@
-import {curriculum,topicChecks,conceptExamples,meLesson} from './desk-course.js?v=20261129-native1';
-import {isME} from './desk-profile.js?v=20261129-native1';
+import {curriculum,topicChecks,conceptExamples,meLesson} from './desk-course.js?v=20261130-allpapers1';
+import {isME} from './desk-profile.js?v=20261130-allpapers1';
 import {electricalFundamentals} from './electrical-fundamentals.js';
-import {topicKey,getQuestions,scoreQuiz,mastery,studyReport} from './topic-progress.js?v=20261129-native1';
+import {topicKey,getQuestions,scoreQuiz,mastery,studyReport} from './topic-progress.js?v=20261130-allpapers1';
 
 const sentenceSegments = new Intl.Segmenter('en', {granularity:'sentence'});
 const lessonStarters = {

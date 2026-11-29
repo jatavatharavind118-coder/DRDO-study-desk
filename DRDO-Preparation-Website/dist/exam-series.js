@@ -1,6 +1,7 @@
 import {examSeries} from './exam-series-data.js';
 
 export function grade(item, answer) {
+  if (item.manualReview) return 'Review needed';
   if (item.key==='MTA') return 'Awarded';
   if (!answer) return 'Skipped';
   if (item.kind !== 'NAT') return item.key.split('|').includes(answer) ? 'Correct' : 'Incorrect';
@@ -11,7 +12,13 @@ export function grade(item, answer) {
   }) ? 'Correct' : 'Incorrect';
 }
 
-export function setupExamSeries(main,{state,save,escape,section,ext,archiveLink,draw,tests=examSeries,discipline='EC',nativePrompt,nativeSolution,nativeChoiceFigure,richText}) {
+export function gradePaper(items,answers){
+ const results=items.map((item,index)=>grade(item,answers[index]));
+ items.forEach((item,index)=>{if(item.dependsOn){const prior=items.findIndex(q=>q.number===item.dependsOn);if(prior<0||!['Correct','Awarded'].includes(results[prior]))results[index]='Linked prerequisite not correct';}});
+ return results;
+}
+
+export function setupExamSeries(main,{state,save,escape,section,ext,archiveLink,draw,tests=examSeries,discipline='EC',nativePrompt,nativeSolution,nativeChoiceFigure,nativeChoices,richText}) {
   state.examSeries ??= {};
   let visible;
   const filters={gate:'all',isro:'all'};
@@ -48,7 +55,8 @@ export function setupExamSeries(main,{state,save,escape,section,ext,archiveLink,
 
   function answerField(item,index,answer) {
     const name=String(index);
-    if (item.key==='MTA') return '<p class="sub">Marks awarded to all candidates.</p>';
+    if(item.manualReview)return nativeChoices(item.nativeQuestion);
+    if (item.key==='MTA') return item.nativeQuestion?nativeChoices(item.nativeQuestion):'<p class="sub">Marks awarded to all candidates.</p>';
     if (item.kind==='NAT') {
       return `<label class="field">Numerical answer<input name="${name}" data-answer type="number" step="any" value="${escape(answer)}"></label>`;
     }
@@ -72,7 +80,7 @@ export function setupExamSeries(main,{state,save,escape,section,ext,archiveLink,
     const solution=item.nativeQuestion?nativeSolution(item.nativeQuestion):`<p>${escape(item.choices?item.key+' · '+item.choices['ABCD'.indexOf(item.key)]:item.key.replaceAll(':',' to ').replaceAll('|',' or '))}</p>
       ${item.why?item.why.split('\n\n').map(part=>`<p>${escape(part)}</p>`).join(''):''}`;
     return `<article class="card">
-      <h3>Question ${item.number??index+1} · ${result}</h3>
+      <h3>Question ${item.label??item.number??index+1} · ${result}</h3>
       ${item.nativeQuestion?nativePrompt(item.nativeQuestion):item.prompt?`<p>${escape(item.prompt)}</p>`:''}
       <p>Your answer: ${escape(answer||'Skipped')}</p>
       ${missed?`<details><summary>Try again</summary>
@@ -92,16 +100,18 @@ export function setupExamSeries(main,{state,save,escape,section,ext,archiveLink,
       <p class="sub">Compare your saved answers with the paper and any published key.</p>
       <div class="actions">${paperLink(test)}${keyLink(test)}${button('Retake test','start',test.id)}</div>
       ${notesField(attempt.answers.notes,true)}</section>`;
-    const results=test.items.map((item,index)=>grade(item,attempt.answers[index]));
+    const results=gradePaper(test.items,attempt.answers);
     const count=results.filter(result=>result==='Correct').length;
     const marks=test.items.reduce((total,item,index)=>total+
       (['Correct','Awarded'].includes(results[index])?item.marks:results[index]==='Incorrect'?-(item.penalty||0):0),0);
-    const maximum=test.items.reduce((total,item)=>total+item.marks,0);
+    const maximum=test.items.reduce((total,item)=>total+(item.manualReview?0:item.marks),0);
     const aptitudeResults=results.filter((_,index)=>test.items[index].number>80);
     return `<section class="card"><h2 tabindex="-1" data-series-focus>Results</h2>
       <p><strong>${count} of ${test.items.length} correct</strong> · ${test.technicalScore?'Technical score ':''}${format(marks)} / ${maximum} marks</p>
       ${test.technicalScore?'<p class="sub">Aptitude accuracy: '+aptitudeResults.filter(result=>result==='Correct').length+' / '+aptitudeResults.length+' correct.</p>':''}
       <p>${results.filter(result=>result==='Skipped').length} skipped</p>
+      ${results.includes('Review needed')?'<p class="sub">'+results.filter(r=>r==='Review needed').length+' question(s) require manual review and are excluded from the scored maximum.</p>':''}
+      ${results.includes('Linked prerequisite not correct')?'<p class="sub">Linked-answer questions earn marks only when their prerequisite answer is correct, as specified in the original paper.</p>':''}
       <div class="actions">${button('Retake test','start',test.id)}${test.paper?paperLink(test):''}${keyLink(test)}</div></section>
       ${attempt.answers.notes?'<details class="card"><summary>Saved notes from the earlier paper-based attempt</summary><pre>'+escape(attempt.answers.notes)+'</pre></details>':''}<div class="stack">${test.items.map((item,index)=>reviewQuestion(test,item,index,results[index],attempt.answers[index])).join('')}</div>`;
   }
@@ -141,7 +151,7 @@ export function setupExamSeries(main,{state,save,escape,section,ext,archiveLink,
           'Each correct answer earns one mark.'} ${test.notice||''}</p>
         <form data-series-form="${test.id}" class="${test.paper&&!test.manual&&!test.items.some(item=>item.nativeQuestion)?'exam-answer-grid':'stack'}">
         ${test.manual?notesField(attempt.answers.notes):test.items.map((item,index)=>`<fieldset class="card">
-          <legend>Question ${item.number??index+1} · ${item.kind}</legend>
+          <legend>Question ${item.label??item.number??index+1} · ${item.kind}</legend>
           ${item.nativeQuestion?nativePrompt(item.nativeQuestion):item.prompt?`<p>${escape(item.prompt)}</p>`:''}
           ${item.kind==='MSQ'?'<p class="sub">Select all that apply.</p>':''}
           ${answerField(item,index,attempt.answers[index])}
