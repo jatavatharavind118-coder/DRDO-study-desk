@@ -11,7 +11,7 @@ export function grade(item, answer) {
   }) ? 'Correct' : 'Incorrect';
 }
 
-export function setupExamSeries(main,{state,save,escape,section,ext,archiveLink,draw}) {
+export function setupExamSeries(main,{state,save,escape,section,ext,archiveLink,draw,tests=examSeries,discipline='EC'}) {
   state.examSeries ??= {};
   let visible;
   const filters={gate:'all',isro:'all'};
@@ -27,7 +27,7 @@ export function setupExamSeries(main,{state,save,escape,section,ext,archiveLink,
   const notesField = (answer,readonly=false) =>
     `<label class="field">Your numbered answers<textarea name="notes" data-answer maxlength="16000" rows="12" ${readonly?'readonly':''}
       placeholder="1. B&#10;2. 4.25&#10;3. A, D">${escape(answer)}</textarea></label>`;
-  const allTests = Object.values(examSeries).flat();
+  const allTests = Object.values(tests).flat();
 
   function finish(test) {
     const attempt=current(test);
@@ -107,13 +107,13 @@ export function setupExamSeries(main,{state,save,escape,section,ext,archiveLink,
   }
 
   function render(exam) {
-    const tests=examSeries[exam];
-    const test=tests.find(item=>item.id===visible);
-    const header=section(exam==='gate'?'GATE EC test series':'ISRO Electronics test series',
+    const examTests=tests[exam];
+    const test=examTests.find(item=>item.id===visible);
+    const header=section(exam==='gate'?'GATE '+discipline+' test series':'ISRO '+(discipline==='ME'?'Mechanical':'Electronics')+' test series',
       'Choose a timed past paper or a shorter original practice set.');
     if (!test) {
       const filter=filters[exam];
-      const matches=tests.filter(item=>filter==='all'||(filter==='practice'?!item.paper:
+      const matches=examTests.filter(item=>filter==='all'||(filter==='practice'?!item.paper:
         item.paper&&(filter==='manual'?item.manual:!item.manual)));
       const options=[['all','All tests'],['scored','Auto-scored past papers'],['manual','Manual-review past papers'],['practice','Original practice']];
       return header+`<div class="toolbar"><label class="field">Show tests<select data-series-filter="${exam}">

@@ -1,8 +1,7 @@
-import {curriculum} from './topic-curriculum.js';
-import {topicChecks} from './topic-checks.js';
-import {conceptExamples} from './concept-examples.js';
+import {curriculum,topicChecks,conceptExamples,meLesson} from './desk-course.js?v=20261129-dual2';
+import {isME} from './desk-profile.js?v=20261129-dual2';
 import {electricalFundamentals} from './electrical-fundamentals.js';
-import {topicKey,getQuestions,scoreQuiz,mastery,studyReport} from './topic-progress.js';
+import {topicKey,getQuestions,scoreQuiz,mastery,studyReport} from './topic-progress.js?v=20261129-dual2';
 
 const sentenceSegments = new Intl.Segmenter('en', {granularity:'sentence'});
 const lessonStarters = {
@@ -196,11 +195,11 @@ export function setupTopicStudy(main, {state,save,today,escape}) {
   function lesson(selection) {
     const {mode,subject,index,topic,key}=selection;
     const seen=Object.hasOwn(progress.seen,key);
-    const visuals=visual(subject,index,key);
-    const terms=conceptTerms(subject,index,topic.theory);
+    const visuals=isME?'':visual(subject,index,key);
+    const terms=isME?'':conceptTerms(subject,index,topic.theory);
     const starter=lessonStarters[subject.id]?.[index];
     const introduction=starter?'<p><strong>Start here.</strong> '+escape(starter)+'</p>':'';
-    const content=key==='network-1'
+    const content=isME?meLesson(topic,escape,subject):key==='network-1'
       ? electricalFundamentals()+visuals+terms
       : introduction+visuals+terms+theoryPoints(topic.theory)+
         '<p class="example-line"><strong>Worked example</strong> '+escape(topic.example)+'</p>';

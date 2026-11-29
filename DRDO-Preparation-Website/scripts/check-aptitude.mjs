@@ -31,7 +31,7 @@ const state={saved:{},wrong:{},attempts:{}};
 let saves=0;
 const dependencies={state,save:()=>saves++,today:()=>'2026-11-22',escape:String,explanation:s=>s};
 const desk=setupAptitudeStudy(dependencies);
-const click=(action,id)=>desk.handleClick({dataset:{action,id:String(id)}});
+const click=(action,id)=>{if(action==='apt-answer'){desk.handleClick({dataset:{action:'apt-select',id:String(id)}});return desk.handleClick({dataset:{action:'apt-submit',id:String(id)}});}return desk.handleClick({dataset:{action,id:String(id)}});};
 const change=(id,value)=>desk.handleChange({id,value:String(value)});
 assert.match(desk.render(),/200 questions in this selection/);
 const first=aptitudeOriginal[0],wrong=(first.key+1)%4;

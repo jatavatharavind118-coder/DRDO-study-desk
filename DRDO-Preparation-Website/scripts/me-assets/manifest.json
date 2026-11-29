@@ -1,0 +1,642 @@
+[
+  {
+    "path": "dist/me-artwork/ISRO2025-q1.svg",
+    "sha256": "6ab2507f8fab5b7e0d89e365b9525dbd6458a8c8e104eef059ae2cdb096cc88e"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q10.svg",
+    "sha256": "30695128be40ed720fa6a1c9e3bcce341caf5e1abf5e0d339817d885a14970d1"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q11.svg",
+    "sha256": "6774bed389a57b9e72bb157e3cb6e2124023c4dc53af2d6704db30a63db85738"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q12.svg",
+    "sha256": "a0ad9934910bbbd00e8c50ad50b142c55e97c75ae77aa869177861c9870162c3"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q13.svg",
+    "sha256": "99a24a488890ca5e4088a2bd2883126b6679646f06af747322c8013ca08ef7cb"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q14.svg",
+    "sha256": "42899528e00c804c339c35bae07c29acc35d8a079e4da65b8c91f4a2186387e2"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q15.svg",
+    "sha256": "dc7d5b7eb142e7284074e92f4958c631583b4f5b4180d89f17de285cd4d5f41a"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q16.svg",
+    "sha256": "f2bfa5889d241180b3be86e68abcc6204664a7cb6ebfc057871d231e97964c0b"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q17.svg",
+    "sha256": "1ccb8425a77473f87628942ae00a4ee433132b655d98181c86695b5143bf4d69"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q18.svg",
+    "sha256": "74a1d13fc9dfd1a926ad6069d9dd7541eb1e9df457f9e0462b123e67c2ae9f98"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q19.svg",
+    "sha256": "7a06c4e6710083aee8a81f967137a650d3d357191983e238559391a891597586"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q2.svg",
+    "sha256": "b4960ca1b001c9d177a3e7c770b3cd8afd71012821b01fe8c1c23bde43c882ea"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q20.svg",
+    "sha256": "e70fa4086fb217c8b2b6d530ae93114195a09021e5204ff91a1e6efbf0824c5d"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q21.svg",
+    "sha256": "531f152339ff02214452e275af8bfb8cb53bb25dd0f68a3c3606bcee606f7815"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q22.svg",
+    "sha256": "e8fca02817ca5e69857cc2583f3a8393bf886c991c4a0076b71a6933a04fd825"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q23.svg",
+    "sha256": "ca45df05a37d9224e99a3dc37a4b803e20758ba97931f0860a942a36357f7f08"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q24.svg",
+    "sha256": "eb45aa2867b66361ae2d98ee0b5d30ce0dfc4ee7554dfc10fe32f83f6cd486e5"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q25.svg",
+    "sha256": "cf0ec28663a58dbca37b21d403c4605df0fe0d19534999ff6edfd9727809ddb9"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q26.svg",
+    "sha256": "05fe36604722a648b6e9d40c7f8d810f73232529c79f95fd3a499a4f9a9e10f4"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q27.svg",
+    "sha256": "163fb6542397b917bf43bcec2d39be907c2bc5e834cbd914cc260991dd1a3c26"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q28.svg",
+    "sha256": "0c0bcc4281756ca9f691d530fc4c7579f95b685a898ee413254ba6aa99aff0b1"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q29.svg",
+    "sha256": "c728a17299167d7821fa2f2baf184e083482a62dbcb1ff8a6c523b2e7f8b994a"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q3.svg",
+    "sha256": "3dcb4c6937488db0700bd10dc4365bd0526034509b42c244e874a320ae814f86"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q30.svg",
+    "sha256": "7cf0d2deedba8b05713ff361b817010a2fdb3a42b704d40a9b8d73ca4f28ea3e"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q31.svg",
+    "sha256": "66c73f5c992090c5beb68f37f8beef29b971370935234a425dc16f813e3fcd1b"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q32.svg",
+    "sha256": "13b6a484f3764eeab81175747b3f3ab12970f442467b16f160e9bb26808db050"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q33.svg",
+    "sha256": "e5ee5489d6b0ccce2e9529990d7af67fbd094c9c61ba4705032093301a7847a0"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q34.svg",
+    "sha256": "44c97e4c1e8477fb269c190fcab21cfd90aa229fb0cbd131e8466b42070c57b0"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q35.svg",
+    "sha256": "b7c245f034ca8653bf22fda0887bcf184e9d992547df5393c9e374db90f9e34e"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q36.svg",
+    "sha256": "26708b13f22165e3e628c345db93f010ff95598943bba3a355379df354297b56"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q37.svg",
+    "sha256": "11642b658066afa3f86e9c9a4ef0c1184cf29035b7c5ce022a93369df2a1563a"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q38.svg",
+    "sha256": "00948e0db75bdc46a2ef719cb3de9a12101146aada992f1c5c25e8fa84a6a44a"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q39.svg",
+    "sha256": "a8cd8184eb97dc580fb18ddbe3af31f24d134b3c23bda32db5fcca1bb9aa37f5"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q4.svg",
+    "sha256": "5fe243fb14405aea9a5debadc638f3603f14fecad69a177c09fbaa5e725d907e"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q40.svg",
+    "sha256": "160fde60a4fa94babba5076d10228d19de2e87b552b152d065d4c292f6eb39cf"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q41.svg",
+    "sha256": "68b91c361f7d579fdf5ce596ba5fbbb584c4c1010c8687254f455bb20c2abf58"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q42.svg",
+    "sha256": "0e9563c35d1c7d25bccdb2c877a86e33cc3c5bc817001b813090ced0daa07f34"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q43.svg",
+    "sha256": "d314262cd210f448e1424f9c851ff1019698654d137d9f873379914e26c14ef7"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q44.svg",
+    "sha256": "ea579c81ced3c84fce4843f7219802f73d6c13b6f1e1aa52ff395dddbc3c3791"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q45.svg",
+    "sha256": "9fb184771a98787a1c946de247d5b93f2ecc4cd59ed0fdd6ecf5d8b674f27ed3"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q46.svg",
+    "sha256": "b72abb143cbd3e0f8c034bafdee1ed4502e3ad1e58046a0264120cd58efdfb3a"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q47.svg",
+    "sha256": "2b866b1626c21f5ee00794eaa19f6182db2464b057a4b09f073dfb7fd4bba0a0"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q48.svg",
+    "sha256": "a859b07dd79f1dcbfe3faa7b89d49c280fb60ac38da567a35087956783c5fcdb"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q49.svg",
+    "sha256": "7486d6937fc841d6e07eb33269ca47f68da9e4aed71afe1fc24e28803033483a"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q5.svg",
+    "sha256": "61820c419d166d36e6ef5feb70f673cb9a8e11cdc6e49caa5c7744e51dedb46f"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q50.svg",
+    "sha256": "3b0fd124d4e1cb32132eb7ab43519b5ce9974b82e4d8e1a4ad7d2d363db0888f"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q51.svg",
+    "sha256": "ad2c6ea7b3617cd09f7b1d60bf41abab6976ee29bfa15c7731f3287d60aa3b1d"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q52.svg",
+    "sha256": "770d6c17f8f64b47a931d972ed6650142f2ebf20ef59cd4a81a61ba8dbe1df51"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q53.svg",
+    "sha256": "22b96fafdae20eec77efe83a8062525b4ad0767a9753007beaf7ad349a7b6e90"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q54.svg",
+    "sha256": "40b303fa05681276fdc3e6f1d3556c574a71fa74757a9bdd8bcc868187c8b2ec"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q55.svg",
+    "sha256": "0fb18a6e3d731e0ee5bf38bcf0d0fda5904d56da4516fc41e418a1dbea85a2bc"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q56.svg",
+    "sha256": "8765519ffb1d537998110af264302a1c3a865c981e7180cfeea676961b927de9"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q57.svg",
+    "sha256": "36a76923047c406142efc4c14e49c643f4371f4fe5eeb353a8cc93caef062443"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q58.svg",
+    "sha256": "e83a5c000f4a850044effd4c9c1d69288fdd541d384b2366ca0cc2876732e966"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q59.svg",
+    "sha256": "3701edff1c97bd4aa93c48b4292529cc99415ac5f9a6adc8d0502ef3a8413ae6"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q6.svg",
+    "sha256": "64767b999a7afb7915b3baf661dd358736f837898d0b57eb485099d093a75494"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q60.svg",
+    "sha256": "965710ef2ec9d084674668eadcd1f6fba9bcd3df4860999e560146d0aaca3b6d"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q61.svg",
+    "sha256": "bc1295c5e6623f9f89b3a5d8225174b5a9eeef8dac7f06688ea9cf546e3db447"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q62.svg",
+    "sha256": "4c09d50bb43eff37af14f1843e153f175a224904987f41051732c2962fd7d75a"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q63.svg",
+    "sha256": "05d0e37604ba2e3c04c89b0df205fff7df01986bf52a76a6427ba4b1a979444d"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q64.svg",
+    "sha256": "a5a74c27cf7976de57654ae2a130977e7a196aa61820a584c886a7e84b93252f"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q65.svg",
+    "sha256": "3cd78e3e74a55dbee88545449d8d269ad0638e48cebb1282f0f002ac26581927"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q66.svg",
+    "sha256": "9d3069c1c092a3625824741a5fce7a19a662b993bd4b18256ced8f96c91e23ad"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q67.svg",
+    "sha256": "1a325eed81d55fcb29aecebc7de59b6bcaf970610538940cefbb7d68eafd092a"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q68.svg",
+    "sha256": "2c3afdc90281291cc15d51b92591b5310ce99789f12a0e902a1f61cfd504a1d2"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q69.svg",
+    "sha256": "56948ee5c12c9333d05d264ac9e817c3895952dadd1342d1317f011c42ee93f8"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q7.svg",
+    "sha256": "d93221fefc44821a158f8f5a944f8093ee48f2e60534b535e1115548fc3c8462"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q70.svg",
+    "sha256": "853e25fbfff1ff81089ddac43b3f48f101302d7eb96c4938a8797355c5a4e454"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q71.svg",
+    "sha256": "6d8297000203cd5336b16c3a06b0a222fa17ca4ceb3787de98915b2186176403"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q72.svg",
+    "sha256": "7a77a4e34ca9d61e68a9a64db87954da79d41e78f13215bfbf0d7102654bbebd"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q73.svg",
+    "sha256": "ff068c1cf18f3c8cecaa8ffe461d087c97bdbcb61ddf3364e32a921025b33de8"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q74.svg",
+    "sha256": "102a4d9180d9815248c97f350058c702ee2ebd504b6f9ac26ef5ff6c799f88ce"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q75.svg",
+    "sha256": "2e7d702fca3c0a019b4d82ac00f9fadc6768af440d8691158cbbd2d3dfc757c4"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q76.svg",
+    "sha256": "939b52cc66c419db74a48b6741daa7dc2a53060a466498eac7821d2d44423188"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q77.svg",
+    "sha256": "ee3cb67e2a8579f6a63835fd346bcf1625e761546b3f8ddfb2bbccb91d3527ef"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q78.svg",
+    "sha256": "39ce3a4f675b94cbb26a61f5559c9a83b1f2f9e1e6521cf878ea3720ec93f26a"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q79.svg",
+    "sha256": "07e284a13aecf12b24bf1bd06efd021793c5180247490af9db78d7dddb131b03"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q8.svg",
+    "sha256": "38a64de1733d8dcd994cb714b5604e4707b19d4ee2f755836b6db35d6608a0d6"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q80.svg",
+    "sha256": "47ff3a2d1b3e7a041a4009ac6c32c96ee611069d35a445fae88111c5c09e539a"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q81.svg",
+    "sha256": "eb831eced2bdcb57429c5e1d1d3be197d8fbde284c19956c888b7764c52c66a1"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q82.svg",
+    "sha256": "2267c737b0f3d704cd058fd75f6c7b942e554ddfb5fb489342866da643563b1f"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q83.svg",
+    "sha256": "009b9ec8a644bcc607f18f565b7c701f855d119c1b6ff57789f6dbbf0610c87d"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q84.svg",
+    "sha256": "683c2a0774f8351b1b754670ebfb5b7b63ea13202df352341965e9f840f76e1f"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q85.svg",
+    "sha256": "dee297988bc0823e3e8755eb4753219a75e08da8d68e12a03afe4056f713082d"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q86.svg",
+    "sha256": "08f61b03664401784beeef0f3c2f2d7b420577aa811b54cf46da299ad18c052e"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q87.svg",
+    "sha256": "6d2325b0e1b46447deb2526e0d610a223b52674ddd2e38eeb683077982703b1f"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q88.svg",
+    "sha256": "5b47d80e51675887d140320b3c37a2de81e72a050782b85e67348b3e6ce3ba5d"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q89.svg",
+    "sha256": "59570f6d03d31c363729579436b27ee51f60d501a3b28a0f248ac5f5bdb6d47d"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q9.svg",
+    "sha256": "d30c79eb56a0c381f1abc040db2d8c832f7ff9a6ca17c1d658c3f209a65d9219"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q90.svg",
+    "sha256": "262acaeb8edea38264639f0cd23c9fa1d0ea48f1091c3a828e0208347d5f45ac"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q91.svg",
+    "sha256": "fc4030b9c8c052a5b561c2df46b60edea5fca937d3b1e6385e7c0d387365b0c8"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q92.svg",
+    "sha256": "b6e86975227619517a5f573dd1363cdffee106b1a7109b89656a833a96327259"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q93.svg",
+    "sha256": "6f1b4902cf75f0b0c1b6a0366310d0c9e5da3c4d484ab7bb2fec94a4afc1f3f8"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q94.svg",
+    "sha256": "c44d90abf4f7e5bb5eaeeff5e4dbde0a0ba7b7568f571a273c2e541a9889b06d"
+  },
+  {
+    "path": "dist/me-artwork/ISRO2025-q95.svg",
+    "sha256": "51456c54049356415968c90a700b09b391ad77b492925bcd31381e80f934440f"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q1.svg",
+    "sha256": "605144eda2f84792e280d8710d6f989f868687d0e46b4a1f796bbf15e629d97a"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q10.svg",
+    "sha256": "a5ad9da70e2e64404d2be23aa45462e1fc07520af4a2d10e095cbe49af393020"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q11.svg",
+    "sha256": "4dc9dbed4ed19edc07c6c514d6555750708b494c0ef79744b07c2c7b13036cff"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q12.svg",
+    "sha256": "7617645c1a8c8782542f7694bba926d2f430deca718ebfe8b871ee5005d022d7"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q13.svg",
+    "sha256": "78e027d190462af237a2c9e79a9b5b473d337b556502e64d0e4be778aab22bc2"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q14.svg",
+    "sha256": "aa228c6d268d4f19d5b786abb47807e78077ba74c3e784996e086b9cd3cecf4f"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q15.svg",
+    "sha256": "c49a877f690e3058756c492dfe60f73f1f97fbc696b02b61d818056d0fd1e557"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q16.svg",
+    "sha256": "04175c840875d8c1db28dc0d377f14bad03fad3ce14b4e2605664142f67eb110"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q17.svg",
+    "sha256": "e4ad8bf8cdb78531f7ab88ff877069ef92a50aea61100bd3d65460c61fb9da9a"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q18.svg",
+    "sha256": "fe11b630251ae5ab1f6a0fcee7782c45efbcbcb4942f0805385da640bb119ce4"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q19.svg",
+    "sha256": "6eba524152a4cc0a95d2c59eb6a220466fe36736be8204859596e5362a9d235d"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q2.svg",
+    "sha256": "c484ff86ac8bb0707d713b95d101ca338ef52653d153fe602f13e0561ba1d9e9"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q20.svg",
+    "sha256": "e1b3c7c99c26cd59dc0479db88ed334a06343e18a5ad35f6ad817f5cb083a520"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q21.svg",
+    "sha256": "497a35101448eb501c33190c71a8dea2e191e652b2aafc97d4fb20e390ea251e"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q22.svg",
+    "sha256": "1240790adad323938ec22066df588e81fa53a551059661988942706e3bfec11d"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q23.svg",
+    "sha256": "70a93fb4e4c60fccdb53b9bc2efac3e6a723b36d6965f1150af45f489253b52d"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q24.svg",
+    "sha256": "de64573778be26265136e3c11936149144c4fedbdb2c7fe1400845878cb580cf"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q25.svg",
+    "sha256": "1b3232ac30c4074369a52d5d8037eb8a06b2ac07b53b2176227bc9851d91cb36"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q26.svg",
+    "sha256": "accc3f13f6ec3aa8f40bc4d1c5c9b03fbbc23afa9bfc3db3252875c5a9762cba"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q27.svg",
+    "sha256": "72462a829e9fc31c31e37497f939292c8566ccd7e0bbc757f09ea2d8443dc32d"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q28.svg",
+    "sha256": "4ef54204612a1717f0d0657a05640866638252ee8a0665339ea9592d59ce5125"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q29.svg",
+    "sha256": "d8f743bd35aaa17239c285751cc2d7f97e037846e424116c67ecf6f81d8b772b"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q3.svg",
+    "sha256": "c72dd6024ddaa5de59128ef9f77fea7f48af2f6d927852fc8e0e8adfdc972926"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q30.svg",
+    "sha256": "097280e653d72013689a7aa5d865a482418ac3bf7dcefdf456658f01a4547d22"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q31.svg",
+    "sha256": "d87aecc437ebfde682702eb733b0a8721b9477ba2a40cc8a9ee72937b3f476fe"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q32.svg",
+    "sha256": "1da36ccedbf61d61f0b4c970ef6db07ae593a97a295d756caf8feeb5b43ee3a9"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q33.svg",
+    "sha256": "1f2e969af77a357864e980d815f480f625491d127486ebe811cea1e97a66ba72"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q34.svg",
+    "sha256": "4d67811d0ec010f47fbc7263a05ddb92a78c6892c7cd40bc2e252153e8861648"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q35.svg",
+    "sha256": "53606abea60244fed9c4513d1a90fa805f566455bba08bac6010c712077b50bf"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q36.svg",
+    "sha256": "3e94dd7d3dac1360a85b232377d1d76817be356582f23db07e88ab08d2e5987a"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q37.svg",
+    "sha256": "a6ed78ba3680d531872d41b1bf098903f31bf8ea250a2ec2d55fa3009e2b88a2"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q38.svg",
+    "sha256": "d0f2486aec8bfedb192f24d5c492212a4077b10b1d1b2190d9cc37c387be934a"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q39.svg",
+    "sha256": "5863217002805ee50ee29f2ed3624c05b5280677ee7ef5dc311ca9eff20d8ccf"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q4.svg",
+    "sha256": "3c07677c329275d86a4cfddfe417664b369d767eadbcc65ef9a758f082b0f0c6"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q40.svg",
+    "sha256": "af505a5238faeba76aa022ee33e96b41255ba1e0fed21b75697db73703b03e9d"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q41.svg",
+    "sha256": "ae66c689caaf5473aa8b58cb72e79e6ef3e1f682a52f5c19214ece37807ed363"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q42.svg",
+    "sha256": "beb6793437aca6dba4a5f95cba83f2ff477df3572f307cd2a0689b554d2d1852"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q43.svg",
+    "sha256": "c8431a53305f44c82c684cebe23b3341043e4a63d1476fbb39592d77ba7f088e"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q44.svg",
+    "sha256": "de10ab4da3c8489c2f88b97b3ffcfc4dc86d729532154fabcb84240efcc3f148"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q45.svg",
+    "sha256": "b7ab3a0e680e2da16650e052defda650d2407fe9ce12aff777302ba3c5f9c01f"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q46.svg",
+    "sha256": "cb33cbfd7e0b9a55f857a33b49025ae9ff669a96da8123e8747c9c87e0be9b11"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q47.svg",
+    "sha256": "989624f6b899a5cf503fd3a27bc23dd4b85703350eed113abfe6e96a53dc4b47"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q48.svg",
+    "sha256": "7e5e4880ff4405c73c1c0db303d99ca55cf2a9fc476c35a04ebc5060192c40b8"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q49.svg",
+    "sha256": "04ac7bb344317001280cf61ba17f599cfc26ba7c7d3e6e833f6c1e0215367f09"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q5.svg",
+    "sha256": "cf6d29be8886c801f251659c34a857c55874f7975a65a8597e4b21471e9f1dbd"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q50.svg",
+    "sha256": "a09db9aa7ff56b3a041a60ea80fa06339ee90ed85be42b765d7a5feb4b0964e9"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q51.svg",
+    "sha256": "fbf46d0e0cbff2b2984ec78cde62e4fde59030da2c50782555f07c154d47c6cf"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q52.svg",
+    "sha256": "fb2476f38f877fec3f52a0161ff8afabec7aec9e150b6016032afd33492d79b7"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q53.svg",
+    "sha256": "329483296a50d5a32fe65926a77c48697e3d92184b4adac0e6e4c2f2742822e8"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q54.svg",
+    "sha256": "46e82c98ed0b43903db44bf8f861c6f063fb24df02047cada51a8a6b95ee7f33"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q55.svg",
+    "sha256": "69f9f05961b24d143d04e813b545e90115433e57488f15c5b549bd56d05be49c"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q56.svg",
+    "sha256": "5f326825a44b0439222018385a043aa794c0be9cb42aaf59887489b650731f82"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q57.svg",
+    "sha256": "a88ef231254b891a542137af4507adedd24b3b5a374f4c5f62e5b1b22e47637e"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q58.svg",
+    "sha256": "2c7fc7a9bac6933168f9c48bfa363e38818f8458889dabd0a090629bfee3756f"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q59.svg",
+    "sha256": "bc6b4932d77a2121f2e11855e63c5826fdc66352aac78fc7fc54bc77a1a7ca44"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q6.svg",
+    "sha256": "1699a3ba3d45bdb5e91f3a32d0859840260a9a78d5aa9c286ab18d8c0c656127"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q60.svg",
+    "sha256": "3ea82219d8a0b6abfc0051ff5098ecb426e8c9b58dd6d3c451f2391220c7b1e4"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q61.svg",
+    "sha256": "2a4642042bafcd9282b219d8ab4df3db634d6954f31bba4382248eb555025196"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q62.svg",
+    "sha256": "f8ecb187708d368e3da8c62814011cf2b4ac9c3ff63680fe28a8ed2895aee828"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q63.svg",
+    "sha256": "5e06ec876b2e82bafe9cc38ac566af551312c511a92412dbaccbb18b103be421"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q64.svg",
+    "sha256": "be8a5ed97e27c9743dbe0dcc2c9c03a24d546f6f1b218ce2c838abb06ac5cbf6"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q65.svg",
+    "sha256": "c96536f5fb381457036cc71de15d7c7a6a95ed9866ce2c28bf66e617fae96467"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q7.svg",
+    "sha256": "4a9d7ca1587bd2b54e72410200ecbf77bd9ceb43a5876cccc5fd0d03cba5163b"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q8.svg",
+    "sha256": "c980707fcedaf02ff0a3fda9e6a207cdf3774d0d4828987a06d072745ebcd735"
+  },
+  {
+    "path": "dist/me-artwork/ME2026-q9.svg",
+    "sha256": "831267194c2fc93a523b4af95432307d1208aa37cd425b138243206cd5b0ac6c"
+  }
+]
