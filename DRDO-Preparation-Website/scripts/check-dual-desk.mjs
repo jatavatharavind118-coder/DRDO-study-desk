@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
+import {nativeGateQuestions} from '../dist/me-native-gate.js';
 const branch=process.argv[2]||'me';
 const records=new Map();
 globalThis.localStorage={getItem:k=>records.get(k)||null,setItem:(k,v)=>records.set(k,v)};
@@ -21,7 +22,7 @@ if(branch==='ec'){
  assert.ok(course.curriculum.some(s=>s.id==='network'));
 }else{
  assert.equal(data.topics.length,21);assert.equal(course.curriculum.length,21);assert.equal(data.drills.length,675);
- assert.equal(data.questions.filter(q=>q.exam==='gate').length,260);assert.equal(data.questions.filter(q=>q.exam==='isro').length,94);
+ assert.equal(data.questions.filter(q=>q.exam==='gate').length,nativeGateQuestions.length);assert.equal(data.questions.filter(q=>q.exam==='isro').length,94);
  const ids=[...data.questions,...data.drills,...data.interview].map(q=>q.id);assert.equal(new Set(ids).size,ids.length);
  for(const s of course.curriculum){
   assert.ok(data.formulaBank[s.id].length&&data.lessons[s.id].length);

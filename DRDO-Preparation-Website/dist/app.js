@@ -1,17 +1,17 @@
-import {nativeQuestionCard,nativeQuestionBrowser,nativePrompt,nativeSolution,nativeChoiceFigure} from './me-question-view.js';
+import {nativeQuestionCard,nativeQuestionBrowser,nativePrompt,nativeSolution,nativeChoiceFigure,nativeChoices} from './me-question-view.js?v=20261130-allpapers1';
 import {richText,legacyFormula} from './me-typeset.js';
-import {nativeGatePapers} from './me-native-gate.js';
+const {nativeGatePapers}=isME?await import('./me-native-gate.js?v=20261130-allpapers1'):{nativeGatePapers:[]};
 import {enhancedExam as ecEnhancedExam,examTextMarkup} from './exam-presentation.js';
 import {workedSolutionMarkup as ecWorkedSolutionMarkup,questionContextMarkup as ecQuestionContextMarkup,questionPromptMarkup as ecQuestionPromptMarkup,finalAnswerMarkup as ecFinalAnswerMarkup} from './worked-solutions.js?v=20261124-gate-layout';
 import {examArchive as ecExamArchive} from './exam-archive.js';
+import {setupExamSeries} from './exam-series.js?v=20261130-allpapers1';
+import {topics,papers,questions,drills,interview,formulaBank,lessons,questionPrep,calculations} from './desk-data.js?v=20261130-allpapers1';
+import {isME,storageKey,profileName,leaveDesk} from './desk-profile.js?v=20261130-allpapers1';
+const {meExamArchive,meExamSeries}=isME?await import('./me-data.js?v=20261130-allpapers1'):{meExamArchive:{},meExamSeries:{}};
 const examArchive=isME?meExamArchive:ecExamArchive;
-import {setupExamSeries} from './exam-series.js?v=20261129-native1';
-import {topics,papers,questions,drills,interview,formulaBank,lessons,questionPrep,calculations} from './desk-data.js?v=20261129-native1';
-import {isME,storageKey,profileName,leaveDesk} from './desk-profile.js?v=20261129-native1';
-import {meExamArchive,meExamSeries} from './me-data.js?v=20261129-native1';
 
 import {equationMarkup} from './math.js?v=20261124-gate-layout';
-import {setupTopicStudy} from './topic-study.js?v=20261129-native1';
+import {setupTopicStudy} from './topic-study.js?v=20261130-allpapers1';
 import {setupAptitudeStudy,aptitudeQuestions} from './aptitude-study.js';
 
 const routes = {
@@ -359,7 +359,7 @@ function mockPage() {
 }
 
 const topicStudy=setupTopicStudy(main,{state,save,today,escape});
-const series=setupExamSeries(main,{state,save,escape,section,ext,archiveLink,draw,...(isME?{tests:meExamSeries,discipline:'ME',nativePrompt,nativeSolution,nativeChoiceFigure,richText}:{})});
+const series=setupExamSeries(main,{state,save,escape,section,ext,archiveLink,draw,...(isME?{tests:meExamSeries,discipline:'ME',nativePrompt,nativeSolution,nativeChoiceFigure,nativeChoices,richText}:{})});
 const pages={'gate-tests':()=>series.render('gate'),'isro-tests':()=>series.render('isro'),aptitude:aptitudeStudy.render,'topic-lessons':topicStudy.render,'topic-quizzes':topicStudy.render,'topic-matching':topicStudy.render,'topic-plan':topicStudy.render,dashboard,roadmap,progress,gate:()=>pyq('gate'),isro:()=>pyq('isro'),drdo:()=>pyq('drdo'),practice,theory:()=>studyPage(false),formulas:()=>studyPage(true),revision,interview:interviewPage,mock:mockPage};
 function draw() {
   for(const link of nav.querySelectorAll('a')) {
