@@ -1,4 +1,4 @@
-import {nativeQuestionCard,nativeQuestionBrowser,nativePrompt,nativeSolution} from './me-question-view.js';
+import {nativeQuestionCard,nativeQuestionBrowser,nativePrompt,nativeSolution,nativeChoiceFigure} from './me-question-view.js';
 import {richText,legacyFormula} from './me-typeset.js';
 import {nativeGatePapers} from './me-native-gate.js';
 import {enhancedExam as ecEnhancedExam,examTextMarkup} from './exam-presentation.js';
@@ -359,7 +359,7 @@ function mockPage() {
 }
 
 const topicStudy=setupTopicStudy(main,{state,save,today,escape});
-const series=setupExamSeries(main,{state,save,escape,section,ext,archiveLink,draw,...(isME?{tests:meExamSeries,discipline:'ME',nativePrompt,nativeSolution,richText}:{})});
+const series=setupExamSeries(main,{state,save,escape,section,ext,archiveLink,draw,...(isME?{tests:meExamSeries,discipline:'ME',nativePrompt,nativeSolution,nativeChoiceFigure,richText}:{})});
 const pages={'gate-tests':()=>series.render('gate'),'isro-tests':()=>series.render('isro'),aptitude:aptitudeStudy.render,'topic-lessons':topicStudy.render,'topic-quizzes':topicStudy.render,'topic-matching':topicStudy.render,'topic-plan':topicStudy.render,dashboard,roadmap,progress,gate:()=>pyq('gate'),isro:()=>pyq('isro'),drdo:()=>pyq('drdo'),practice,theory:()=>studyPage(false),formulas:()=>studyPage(true),revision,interview:interviewPage,mock:mockPage};
 function draw() {
   for(const link of nav.querySelectorAll('a')) {

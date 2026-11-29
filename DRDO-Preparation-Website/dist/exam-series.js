@@ -11,7 +11,7 @@ export function grade(item, answer) {
   }) ? 'Correct' : 'Incorrect';
 }
 
-export function setupExamSeries(main,{state,save,escape,section,ext,archiveLink,draw,tests=examSeries,discipline='EC',nativePrompt,nativeSolution,richText}) {
+export function setupExamSeries(main,{state,save,escape,section,ext,archiveLink,draw,tests=examSeries,discipline='EC',nativePrompt,nativeSolution,nativeChoiceFigure,richText}) {
   state.examSeries ??= {};
   let visible;
   const filters={gate:'all',isro:'all'};
@@ -57,7 +57,7 @@ export function setupExamSeries(main,{state,save,escape,section,ext,archiveLink,
         `<option ${answer===letter?'selected':''}>${letter}</option>`).join('')}</select></label>`;
     }
     return [...'ABCD'].map((letter,i)=>
-      `<label class="exam-option"><input data-answer name="${name}" type="${item.kind==='MSQ'?'checkbox':'radio'}" value="${letter}" ${answer?.includes(letter)?'checked':''}> ${letter}${item.choices?' · '+(item.nativeQuestion?richText(item.choices[i]):escape(item.choices[i])):''}</label>`
+      `${item.nativeQuestion?'<div class="native-test-option">':''}<label class="exam-option"><input data-answer name="${name}" type="${item.kind==='MSQ'?'checkbox':'radio'}" value="${letter}" ${answer?.includes(letter)?'checked':''}> ${letter}${item.choices?' · '+(item.nativeQuestion?richText(item.choices[i]):escape(item.choices[i])):''}</label>${item.nativeQuestion?nativeChoiceFigure(item.nativeQuestion,i)+'</div>':''}`
     ).join('')+(item.kind==='MCQ'?'<label class="exam-option"><input data-answer type="radio" name="'+name+'" value=""> Skip</label>':'');
   }
 
