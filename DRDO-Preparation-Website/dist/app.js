@@ -1,3 +1,4 @@
+import {setupThemePicker} from './theme-picker.js?v=20261130-theme1';
 import {nativeQuestionCard,nativeQuestionBrowser,nativePrompt,nativeSolution,nativeChoiceFigure,nativeChoices} from './me-question-view.js?v=20261130-allpapers1';
 import {richText,legacyFormula} from './me-typeset.js';
 const {nativeGatePapers}=isME?await import('./me-native-gate.js?v=20261130-allpapers1'):{nativeGatePapers:[]};
@@ -395,6 +396,7 @@ setupDeskControls();
 applyBackground(state.background);
 document.querySelector('#background').addEventListener('input',event=>{state.background=event.target.value;applyBackground(state.background);save();});
 document.querySelector('#reset-color').addEventListener('click',()=>{state.background='#ffffff';applyBackground(state.background);save();});
+setupThemePicker({state,save});
 document.querySelector('#menu').addEventListener('click',event=>{
   const open=document.querySelector('#sidebar').classList.toggle('open');
   event.currentTarget.setAttribute('aria-expanded',String(open));
