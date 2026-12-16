@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+globalThis.localStorage={getItem:()=>null};
+globalThis.sessionStorage={getItem:()=>JSON.stringify({profile:'legacy',branch:process.env.BRANCH||'ec'})};
+const {curriculum}=await import('../DRDO-Preparation-Website/dist/desk-course.js?v=20261130-allpapers1');
+const {getQuestions,topicKey,scoreQuiz,studyReport,revisionItems,nextStudyAction}=await import('../DRDO-Preparation-Website/dist/topic-progress.js');
+const state={seen:{},answers:{},scores:{},matches:{}};
+const subject=curriculum[0],key=topicKey(subject,0),qs=getQuestions(subject,0);
+let item=studyReport(state).recommend[0];
+assert.equal(nextStudyAction(item,state).label,'Start lesson');
+state.seen[key]=true;
+assert.equal(nextStudyAction(item,state).label,'Start quiz');
+state.answers[key]={[qs[0].id]:qs[0].distractors[0]};
+item=studyReport(state).recommend[0];
+assert.equal(nextStudyAction(item,state).label,'Resume quiz');
+assert.equal(revisionItems(state).length,1);
+state.answers[key]=Object.fromEntries(qs.map(q=>[q.id,q.correct]));
+state.answers[key][qs[0].id]=qs[0].distractors[0];
+state.scores[key]=scoreQuiz(qs,state.answers[key]);
+item=studyReport(state).recommend.find(i=>i.key===key);
+assert.equal(nextStudyAction(item,state).label,'Review mistakes');
+state.answers[key][qs[0].id]=qs[0].correct;
+assert.equal(revisionItems(state).length,0);
+// Legacy retained scores must not hide an unfinished retake.
+state.answers[key]={[qs[0].id]:qs[0].correct};
+assert.equal(studyReport(state).recommend[0].key,key);
+assert.equal(nextStudyAction(studyReport(state).recommend[0],state).label,'Resume quiz');
+assert.equal(new Set(studyReport(state).recommend.map(i=>i.key)).size,studyReport(state).recommend.length);
+console.log('PASS',process.env.BRANCH||'ec','planner, saved mistakes, corrected retries, legacy retake, unique recommendations');

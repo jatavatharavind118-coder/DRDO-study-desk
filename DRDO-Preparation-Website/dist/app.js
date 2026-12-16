@@ -12,7 +12,7 @@ const {meExamArchive,meExamSeries}=isME?await import('./me-data.js?v=20261130-al
 const examArchive=isME?meExamArchive:ecExamArchive;
 
 import {equationMarkup} from './math.js?v=20261124-gate-layout';
-import {setupTopicStudy} from './topic-study.js?v=20261130-allpapers1';
+import {setupTopicStudy} from './topic-study.js?v=20261216-flow1';
 import {setupAptitudeStudy,aptitudeQuestions} from './aptitude-study.js';
 
 const routes = {
@@ -292,7 +292,7 @@ function practice() {
 
 function revision() {
   const ids=[...new Set([...Object.keys(state.saved),...Object.keys(state.wrong)])].filter(id=>questionMap[id]);
-  return section('Revision session','Review bookmarked questions and practice mistakes.')+
+  return section('Revision session','Review bookmarked questions and practice mistakes.')+topicStudy.revision()+
     (ids.length?'<div class="stack">'+ids.map(id=>{
       const item=questionMap[id];
       return item.exam ? questionCard(item) :

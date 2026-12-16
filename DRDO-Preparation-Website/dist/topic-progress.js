@@ -43,9 +43,24 @@ export function studyReport(progress) {
   const weak=topics.filter(item=>item.level==='Weak').sort((a,b)=>percent(a)-percent(b));
   const developing=topics.filter(item=>item.level==='Developing').sort((a,b)=>percent(a)-percent(b));
   const strong=topics.filter(item=>item.level==='Strong').sort((a,b)=>percent(b)-percent(a));
-  const unfinished=topics.filter(item=>!item.score&&item.attempt.count);
+  const unfinished=topics.filter(item=>item.attempt.count>0&&item.attempt.count<item.attempt.total);
   const untested=topics.filter(item=>!item.score&&!item.attempt.count);
-  const recommend=[...weak,...developing,...unfinished,...untested].slice(0,3);
+  const mistakes=topics.filter(item=>getQuestions(item.subject,item.index).some(q=>Object.hasOwn(progress.answers[item.key]||{},q.id)&&progress.answers[item.key][q.id]!==q.correct));
+  const recommend=[...new Map([...unfinished,...mistakes,...weak,...developing,...untested].map(item=>[item.key,item])).values()].slice(0,3);
   if (!recommend.length) recommend.push(...strong.slice().reverse().slice(0,3));
   return {weak,developing,strong,untested:untested.length,unfinished:unfinished.length,recommend};
+}
+
+// Derive the queue from saved answers, including answers saved before this feature.
+export function revisionItems(progress) {
+  return allTopics.flatMap(item=>getQuestions(item.subject,item.index).filter(q=>
+    Object.hasOwn(progress.answers[item.key]||{},q.id) && progress.answers[item.key][q.id]!==q.correct
+  ).map(question=>({...item,question})));
+}
+export function nextStudyAction(item,progress) {
+  if (item.attempt.count>0 && item.attempt.count<item.attempt.total) return {mode:'topic-quizzes',label:'Resume quiz'};
+  if (revisionItems(progress).some(entry=>entry.key===item.key)) return {mode:'revision',label:'Review mistakes'};
+  if (!progress.seen[item.key]) return {mode:'topic-lessons',label:'Start lesson'};
+  if (!item.score) return {mode:'topic-quizzes',label:'Start quiz'};
+  return {mode:'topic-lessons',label:'Review lesson'};
 }
