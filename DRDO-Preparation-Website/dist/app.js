@@ -7,12 +7,12 @@ import {workedSolutionMarkup as ecWorkedSolutionMarkup,questionContextMarkup as 
 import {examArchive as ecExamArchive} from './exam-archive.js';
 import {setupExamSeries} from './exam-series.js?v=20261130-allpapers1';
 import {topics,papers,questions,drills,interview,formulaBank,lessons,questionPrep,calculations} from './desk-data.js?v=20261130-allpapers1';
-import {isME,storageKey,profileName,leaveDesk} from './desk-profile.js?v=20261130-allpapers1';
+import {isME,storageKey,profileName,leaveDesk} from './desk-profile.js?v=20261216-cs1';
 const {meExamArchive,meExamSeries}=isME?await import('./me-data.js?v=20261130-allpapers1'):{meExamArchive:{},meExamSeries:{}};
 const examArchive=isME?meExamArchive:ecExamArchive;
 
 import {equationMarkup} from './math.js?v=20261124-gate-layout';
-import {setupTopicStudy} from './topic-study.js?v=20261216-spaced1';
+import {setupTopicStudy} from './topic-study.js?v=20261216-cs1';
 import {setupAptitudeStudy,aptitudeQuestions} from './aptitude-study.js';
 
 const routes = {

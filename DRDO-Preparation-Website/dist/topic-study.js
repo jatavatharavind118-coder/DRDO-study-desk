@@ -1,8 +1,8 @@
 import {seedReviews,scheduleQuiz,recordReview,reviewQueue,addDays,validDay} from './spaced-revision.js?v=20261216-spaced1';
-import {curriculum,topicChecks,conceptExamples,meLesson} from './desk-course.js?v=20261130-allpapers1';
-import {isME} from './desk-profile.js?v=20261130-allpapers1';
+import {curriculum,topicChecks,conceptExamples,meLesson} from './desk-course.js?v=20261216-cs1';
+import {isME,isCS} from './desk-profile.js?v=20261216-cs1';
 import {electricalFundamentals} from './electrical-fundamentals.js';
-import {topicKey,getQuestions,scoreQuiz,mastery,studyReport,revisionItems,nextStudyAction} from './topic-progress.js?v=20261216-flow1';
+import {topicKey,getQuestions,scoreQuiz,mastery,studyReport,revisionItems,nextStudyAction} from './topic-progress.js?v=20261216-cs1';
 
 const sentenceSegments = new Intl.Segmenter('en', {granularity:'sentence'});
 const lessonStarters = {
@@ -200,11 +200,11 @@ export function setupTopicStudy(main, {state,save,today,escape}) {
   function lesson(selection) {
     const {mode,subject,index,topic,key}=selection;
     const seen=!!progress.seen[key];
-    const visuals=isME?'':visual(subject,index,key);
-    const terms=isME?'':conceptTerms(subject,index,topic.theory);
+    const visuals=isME||isCS?'':visual(subject,index,key);
+    const terms=isME||isCS?'':conceptTerms(subject,index,topic.theory);
     const starter=lessonStarters[subject.id]?.[index];
     const introduction=starter?'<p><strong>Start here.</strong> '+escape(starter)+'</p>':'';
-    const content=isME?meLesson(topic,escape,subject):key==='network-1'
+    const content=isCS?'<h3>Start with the basics</h3><p>'+escape(topic.theory)+'</p><h3>Worked example</h3><p>'+escape(topic.example)+'</p><h3>Key terms</h3><dl>'+topic.terms.map(([term,meaning])=>'<dt><strong>'+escape(term)+'</strong></dt><dd>'+escape(meaning)+'</dd>').join('')+'</dl>':isME?meLesson(topic,escape,subject):key==='network-1'
       ? electricalFundamentals()+visuals+terms
       : introduction+visuals+terms+theoryPoints(topic.theory)+
         '<p class="example-line"><strong>Worked example</strong> '+escape(topic.example)+'</p>';
