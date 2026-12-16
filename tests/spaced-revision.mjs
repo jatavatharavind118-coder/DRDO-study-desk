@@ -1,0 +1,53 @@
+import assert from 'node:assert/strict';
+import {addDays,seedReviews,scheduleQuiz,recordReview,reviewQueue,validDay} from '../DRDO-Preparation-Website/dist/spaced-revision.js';
+assert.equal(addDays('2028-02-28',1),'2028-02-29');
+assert.equal(addDays('2026-12-31',1),'2027-01-01');
+assert.equal(validDay('2026-02-30'),false);
+const p={seen:{old:true},scores:{quiz:{day:'2026-12-14'}}};
+assert.equal(seedReviews(p,'2026-12-16'),true);
+assert.equal(p.reviews.old.due,'2026-12-16');
+assert.equal(p.reviews.quiz.due,'2026-12-15');
+assert.equal(seedReviews(p,'2026-12-17'),false);
+const topics=[{key:'old'},{key:'quiz'}];
+assert.deepEqual(reviewQueue(p,topics,'2026-12-16').map(x=>x.key),['quiz','old']);
+assert.equal(recordReview(p,'old','good','2026-12-16'),true);
+assert.equal(p.reviews.old.due,'2026-12-19');
+assert.equal(recordReview(p,'old','good','2026-12-16'),false);
+assert.equal(recordReview(p,'old','good','2026-12-18'),false);
+for (const [day,next] of [['2026-12-19','2026-12-26'],['2026-12-26','2027-01-09'],['2027-01-09','2027-02-08'],['2027-02-08','2027-03-10']]) {
+ assert.equal(recordReview(p,'old','good',day),true);assert.equal(p.reviews.old.due,next);
+}
+assert.equal(recordReview(p,'old','again','2027-03-10'),true);
+assert.equal(p.reviews.old.due,'2027-03-11');assert.equal(p.reviews.old.stage,0);
+scheduleQuiz(p,'new','2026-12-16');assert.equal(p.reviews.new.due,'2026-12-17');
+scheduleQuiz(p,'quiz','2026-12-16');assert.equal(p.reviews.quiz.due,'2026-12-15');
+assert.equal(recordReview(p,'missing','good','2026-12-16'),false);
+assert.equal(recordReview(p,'quiz','invalid','2026-12-16'),false);
+assert.equal(reviewQueue({reviews:{}},topics,'2026-12-16').length,0);
+assert.equal(JSON.parse(JSON.stringify(p)).reviews.old.due,'2027-03-11');
+// Branch/profile state is held in independent progress objects.
+const other={seen:{},scores:{}};seedReviews(other,'2026-12-16');assert.deepEqual(other.reviews,{});
+console.log('PASS calendar boundaries, migration, overdue ordering, intervals, retry reset, duplicate/early guards, storage and isolation');
+// Exercise the actual renderer and rating handler with an existing undated lesson.
+globalThis.localStorage={getItem:()=>null};
+globalThis.sessionStorage={getItem:()=>JSON.stringify({profile:'legacy',branch:process.env.BRANCH||'ec'})};
+globalThis.location={hash:'#topic-plan'};
+globalThis.HashChangeEvent=class{constructor(type){this.type=type;}};
+const {curriculum}=await import('../DRDO-Preparation-Website/dist/desk-course.js?v=20261130-allpapers1');
+const {setupTopicStudy}=await import('../DRDO-Preparation-Website/dist/topic-study.js');
+const key=curriculum[0].id+'-1';
+const state={topicStudy:{seen:{[key]:true},answers:{},scores:{},matches:{}},attempts:{}};
+const handlers={};let saves=0;
+const main={innerHTML:'',addEventListener:(event,handler)=>handlers[event]=handler};
+const study=setupTopicStudy(main,{state,save:()=>saves++,today:()=> '2026-12-16',escape:s=>String(s)});
+globalThis.window={dispatchEvent:()=>{main.innerHTML=study.render();}};
+assert.match(study.render(),/1 topics due today/);
+assert.match(study.render(),/Recalled well/);
+const trigger={dataset:{courseAction:'rate-review',topic:key,rating:'good'}};
+handlers.click({target:{closest:()=>trigger}});
+assert.equal(state.topicStudy.reviews[key].due,'2026-12-19');
+assert.match(main.innerHTML,/0 topics due today/);
+assert.match(main.innerHTML,/Next review: 2026-12-19/);
+assert.ok(saves>=2);
+assert.match(study.revision(),/Spaced revision planner/);
+console.log('PASS',process.env.BRANCH||'ec','renderer, legacy migration, rating handler, saved feedback and revision integration');

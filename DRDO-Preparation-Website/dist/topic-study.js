@@ -1,3 +1,4 @@
+import {seedReviews,scheduleQuiz,recordReview,reviewQueue,addDays,validDay} from './spaced-revision.js?v=20261216-spaced1';
 import {curriculum,topicChecks,conceptExamples,meLesson} from './desk-course.js?v=20261130-allpapers1';
 import {isME} from './desk-profile.js?v=20261130-allpapers1';
 import {electricalFundamentals} from './electrical-fundamentals.js';
@@ -107,6 +108,10 @@ const illustrated = new Set('network-7 network-10 devices-4 devices-8 analog-8 a
 
 export function setupTopicStudy(main, {state,save,today,escape}) {
   const progress=state.topicStudy;
+  if(seedReviews(progress,today())) save();
+  let revisionDay=today();
+  let reviewNotice='';
+  const reviewTopics=curriculum.flatMap(subject=>subject.topics.map((topic,index)=>({subject,topic,index,key:topicKey(subject,index)})));
   for (const [key,previous] of Object.entries(progress.answers)) {
     if (typeof previous==='string') progress.answers[key]={base:previous};
   }
@@ -256,7 +261,7 @@ export function setupTopicStudy(main, {state,save,today,escape}) {
       item.level==='Developing'?'Revisit missed concepts · '+scoreText(item):
       item.level==='Strong'?'Refresh a completed topic · '+scoreText(item):
       item.attempt.count?'Finish the quiz · '+item.attempt.count+'/'+item.attempt.total+' answered':'Study the lesson and take its quiz';
-    return '<section class="card topic-today"><h2>Recommended for today</h2>'+
+    return spacedPlanner()+'<section class="card topic-today"><h2>Recommended for today</h2>'+
       '<ol>'+recommend.map(item=>{const next=nextStudyAction(item,progress);return '<li>'+itemLinks(item,reason(item))+(next.mode==='revision'?'<a class="btn" href="#revision/'+item.key+'">Review mistakes</a>':action(next.mode,item.subject,item.index,next.label,true))+'</li>';}).join('')+'</ol></section>'+
       '<p class="sub">Ratings use your latest completed quiz for each topic. Strong is 80% or above, developing is 60–79%, and weak is below 60%. '+untested+' topics untested · '+unfinished+' quizzes in progress.</p>'+
       '<div class="topic-assessments">'+group('Weak topics',weak,'No weak topics identified from completed quizzes yet.')+
@@ -264,10 +269,24 @@ export function setupTopicStudy(main, {state,save,today,escape}) {
       group('Strong topics',strong,'Complete a quiz to identify a strength.')+'</div>';
   }
 
+  function spacedPlanner() {
+    const queue=reviewQueue(progress,reviewTopics,revisionDay);
+    const dueToday=reviewQueue(progress,reviewTopics,today()).length;
+    const upcoming=reviewTopics.filter(item=>{const due=progress.reviews?.[item.key]?.due;return due>revisionDay&&due<=addDays(revisionDay,7);})
+      .sort((a,b)=>progress.reviews[a.key].due.localeCompare(progress.reviews[b.key].due));
+    const card=item=>'<li><h3>'+escape(item.topic.title)+'</h3><p class="meta">'+escape(item.subject.name)+' · Due '+escape(item.due)+(item.due<revisionDay?' · Overdue':'')+'</p><div class="actions">'+action('topic-lessons',item.subject,item.index,'Review lesson')+
+      '<a class="btn secondary" href="#revision/'+item.key+'">Review quiz mistakes</a></div>'+
+      (revisionDay===today()&&item.due<=today()?'<p>After reviewing, how well did you recall this topic?</p><button class="btn secondary" data-course-action="rate-review" data-topic="'+item.key+'" data-rating="again">Needs more practice</button> <button class="btn" data-course-action="rate-review" data-topic="'+item.key+'" data-rating="good">Recalled well</button>':'')+'</li>';
+    return '<section class="card spaced-planner"><h2>Spaced revision planner</h2><p>'+dueToday+' topics due today, including overdue topics.</p><label class="field">Revision date<input type="date" data-course-field="revision-date" value="'+revisionDay+'"></label><p class="sub">Review after 1, 3, 7, 14 and 30 days. Needs more practice brings the topic back tomorrow. Recalled well advances the interval. Ratings are available for today’s due topics.</p>'+
+      (reviewNotice?'<p role="status">'+escape(reviewNotice)+'</p>':'')+
+      '<h3>Due by '+revisionDay+'</h3>'+(queue.length?'<ul>'+queue.map(card).join('')+'</ul>':'<p>No topics due by this date. Study a lesson or complete a topic quiz to start your schedule.</p>')+
+      '<h3>Upcoming in the next 7 days</h3>'+(upcoming.length?'<ul>'+upcoming.map(item=>'<li>'+escape(progress.reviews[item.key].due)+' · '+escape(item.topic.title)+'</li>').join('')+'</ul>':'<p>No upcoming reviews in this window.</p>')+'</section>';
+  }
+
   function revision() {
     const key=location.hash.slice(1).split('/')[1];
     const entries=revisionItems(progress).filter(item=>!key||item.key===key);
-    return '<section class="card"><h2>Topic quiz mistakes</h2><p>Recall your answer, then check it. A correct retry clears this mistake and updates topic mastery.</p>'+
+    return spacedPlanner()+'<section class="card"><h2>Topic quiz mistakes</h2><p>Recall your answer, then check it. A correct retry clears this mistake and updates topic mastery.</p>'+
       (entries.length?entries.map(item=>'<article class="card"><h3>'+escape(item.topic.title)+'</h3><p>'+escape(item.question.question)+'</p><form data-course-form="review" data-topic="'+item.key+'" data-question="'+item.question.id+'"><label>Your answer<select name="answer" required><option value="">Choose an answer</option>'+choicesFor(item.question,item.index,item.question.id.length).map((value,i)=>'<option value="'+i+'">'+escape(value)+'</option>').join('')+'</select></label><button class="btn" type="submit">Check retry</button></form><details><summary>Explanation</summary><p>'+escape(item.question.reason)+'</p></details>'+action('topic-lessons',item.subject,item.index,'Review lesson')+'</article>').join(''):'<p>No topic mistakes remaining'+(key?' for this topic':'')+'.</p>')+
       '<a class="btn" href="#topic-plan">Continue learning</a></section>';
   }
@@ -320,6 +339,7 @@ export function setupTopicStudy(main, {state,save,today,escape}) {
   main.addEventListener('change',event=>{
     const field=event.target.dataset.courseField;
     if (!field) return;
+    if(field==='revision-date'){if(validDay(event.target.value)){revisionDay=event.target.value;reviewNotice='';window.dispatchEvent(new HashChangeEvent('hashchange'));}return;}
     const {mode,subject}=current();
     const target=field==='subject'?curriculum.find(item=>item.id===event.target.value):subject;
     location.hash=destination(mode,target,field==='topic'?Number(event.target.value):0);
@@ -328,13 +348,21 @@ export function setupTopicStudy(main, {state,save,today,escape}) {
   main.addEventListener('click',event=>{
     const trigger=event.target.closest('[data-course-action]');
     if (!trigger) return;
+    if(trigger.dataset.courseAction==='rate-review') {
+      const key=trigger.dataset.topic;
+      if(recordReview(progress,key,trigger.dataset.rating,today())) {
+        reviewNotice='Review saved. Next review: '+progress.reviews[key].due+'.';save();
+        window.dispatchEvent(new HashChangeEvent('hashchange'));
+      }
+      return;
+    }
     const {subject,key,questions,answers,questionIndex}=current();
     let focus='[data-course-action="study"]';
     if (trigger.dataset.courseAction==='study-quiz') {
-      progress.seen[key]=true; save(); location.hash=destination('topic-quizzes',subject,current().index); return;
+      progress.seen[key]=true; if(!progress.reviews[key]) scheduleQuiz(progress,key,today()); save(); location.hash=destination('topic-quizzes',subject,current().index); return;
     } else if (trigger.dataset.courseAction==='study') {
       if (progress.seen[key]) delete progress.seen[key];
-      else progress.seen[key]=true;
+      else {progress.seen[key]=true; if(!progress.reviews[key]) scheduleQuiz(progress,key,today());}
     } else if (trigger.dataset.courseAction==='retake') {
       delete progress.answers[key];
       delete progress.scores[key];
@@ -394,7 +422,7 @@ export function setupTopicStudy(main, {state,save,today,escape}) {
       progress.answers[key]={...answers,[quiz.id]:picked};
       (state.attempts[today()]??={})['topic-'+key+(quiz.id==='base'?'':'-'+quiz.id)]=picked===quiz.correct;
       const score=scoreQuiz(questions,progress.answers[key]);
-      if (score.count===score.total) progress.scores[key]={...score,day:today()};
+      if (score.count===score.total) {progress.scores[key]={...score,day:today()}; scheduleQuiz(progress,key,today());}
 
     } else {
       const selections=subject.matches.map((_,i)=>data.get('match-'+i));
