@@ -1,7 +1,7 @@
 import {curriculum,topicChecks,conceptExamples,meLesson} from './desk-course.js?v=20261130-allpapers1';
 import {isME} from './desk-profile.js?v=20261130-allpapers1';
 import {electricalFundamentals} from './electrical-fundamentals.js';
-import {topicKey,getQuestions,scoreQuiz,mastery,studyReport} from './topic-progress.js?v=20261130-allpapers1';
+import {topicKey,getQuestions,scoreQuiz,mastery,studyReport,revisionItems,nextStudyAction} from './topic-progress.js?v=20261216-flow1';
 
 const sentenceSegments = new Intl.Segmenter('en', {granularity:'sentence'});
 const lessonStarters = {
@@ -194,7 +194,7 @@ export function setupTopicStudy(main, {state,save,today,escape}) {
 
   function lesson(selection) {
     const {mode,subject,index,topic,key}=selection;
-    const seen=Object.hasOwn(progress.seen,key);
+    const seen=!!progress.seen[key];
     const visuals=isME?'':visual(subject,index,key);
     const terms=isME?'':conceptTerms(subject,index,topic.theory);
     const starter=lessonStarters[subject.id]?.[index];
@@ -205,7 +205,7 @@ export function setupTopicStudy(main, {state,save,today,escape}) {
         '<p class="example-line"><strong>Worked example</strong> '+escape(topic.example)+'</p>';
     return '<div class="course-body"><article class="card course-card"><p class="meta">Topic '+(index+1)+' of '+subject.topics.length+'</p>'+
       '<h2>'+escape(topic.title)+'</h2>'+content+'<div class="actions">'+
-      action('topic-quizzes',subject,index,'Take this topic’s quiz',true)+
+      '<button class="btn" type="button" data-course-action="study-quiz">'+(seen?'Continue to quiz':'Mark studied and start quiz')+'</button>'+
       '<button class="btn secondary" type="button" data-course-action="study" aria-pressed="'+seen+'">'+(seen?'Studied ✓':'Mark studied')+'</button></div>'+
       pager(mode,subject,index)+'</article>'+indexList(selection)+'</div>';
   }
@@ -229,7 +229,7 @@ export function setupTopicStudy(main, {state,save,today,escape}) {
     return '<div class="course-body"><article class="card course-card"><p class="meta">'+escape(topic.title)+'</p>'+
       '<p class="meta">Question '+(questionIndex+1)+' of '+questions.length+' · '+score.count+' answered</p>'+navigation+
       (finished?'<div class="answer-line" role="status"><strong>Quiz complete · '+score.correct+' of '+score.total+' correct · '+mastery(score)+'</strong>'+
-      '<div class="actions">'+action('topic-plan',subject,index,'What to study today',true)+
+      '<div class="actions">'+(score.correct<score.total?'<a class="btn" href="#revision/'+key+'">Review missed questions</a>':action('topic-plan',subject,index,'Choose next lesson',true))+
       '<button class="btn secondary" type="button" data-course-action="retake">Retake quiz</button></div></div>':'')+
       '<h2 class="quiz-question">'+escape(question)+'</h2><form data-course-form="quiz"><fieldset class="course-choices"><legend class="meta">Choose one answer.</legend>'+
       choices.map((item,i)=>'<label class="course-option'+(submitted&&item===correct?' right':submitted&&item===selected?' wrong':'')+
@@ -257,11 +257,19 @@ export function setupTopicStudy(main, {state,save,today,escape}) {
       item.level==='Strong'?'Refresh a completed topic · '+scoreText(item):
       item.attempt.count?'Finish the quiz · '+item.attempt.count+'/'+item.attempt.total+' answered':'Study the lesson and take its quiz';
     return '<section class="card topic-today"><h2>Recommended for today</h2>'+
-      '<ol>'+recommend.map(item=>'<li>'+itemLinks(item,reason(item))+action('topic-quizzes',item.subject,item.index,item.attempt.count&&!item.score?'Resume quiz':'Open quiz')+'</li>').join('')+'</ol></section>'+
+      '<ol>'+recommend.map(item=>{const next=nextStudyAction(item,progress);return '<li>'+itemLinks(item,reason(item))+(next.mode==='revision'?'<a class="btn" href="#revision/'+item.key+'">Review mistakes</a>':action(next.mode,item.subject,item.index,next.label,true))+'</li>';}).join('')+'</ol></section>'+
       '<p class="sub">Ratings use your latest completed quiz for each topic. Strong is 80% or above, developing is 60–79%, and weak is below 60%. '+untested+' topics untested · '+unfinished+' quizzes in progress.</p>'+
       '<div class="topic-assessments">'+group('Weak topics',weak,'No weak topics identified from completed quizzes yet.')+
       group('Developing topics',developing,'No developing topics identified yet.')+
       group('Strong topics',strong,'Complete a quiz to identify a strength.')+'</div>';
+  }
+
+  function revision() {
+    const key=location.hash.slice(1).split('/')[1];
+    const entries=revisionItems(progress).filter(item=>!key||item.key===key);
+    return '<section class="card"><h2>Topic quiz mistakes</h2><p>Recall your answer, then check it. A correct retry clears this mistake and updates topic mastery.</p>'+
+      (entries.length?entries.map(item=>'<article class="card"><h3>'+escape(item.topic.title)+'</h3><p>'+escape(item.question.question)+'</p><form data-course-form="review" data-topic="'+item.key+'" data-question="'+item.question.id+'"><label>Your answer<select name="answer" required><option value="">Choose an answer</option>'+choicesFor(item.question,item.index,item.question.id.length).map((value,i)=>'<option value="'+i+'">'+escape(value)+'</option>').join('')+'</select></label><button class="btn" type="submit">Check retry</button></form><details><summary>Explanation</summary><p>'+escape(item.question.reason)+'</p></details>'+action('topic-lessons',item.subject,item.index,'Review lesson')+'</article>').join(''):'<p>No topic mistakes remaining'+(key?' for this topic':'')+'.</p>')+
+      '<a class="btn" href="#topic-plan">Continue learning</a></section>';
   }
 
   function matching({subject,index}) {
@@ -322,11 +330,14 @@ export function setupTopicStudy(main, {state,save,today,escape}) {
     if (!trigger) return;
     const {subject,key,questions,answers,questionIndex}=current();
     let focus='[data-course-action="study"]';
-    if (trigger.dataset.courseAction==='study') {
+    if (trigger.dataset.courseAction==='study-quiz') {
+      progress.seen[key]=true; save(); location.hash=destination('topic-quizzes',subject,current().index); return;
+    } else if (trigger.dataset.courseAction==='study') {
       if (progress.seen[key]) delete progress.seen[key];
       else progress.seen[key]=true;
     } else if (trigger.dataset.courseAction==='retake') {
       delete progress.answers[key];
+      delete progress.scores[key];
       save();
       const next=destination('topic-quizzes',subject,current().index);
       if (location.hash!==next) {location.hash=next;return;}
@@ -351,6 +362,24 @@ export function setupTopicStudy(main, {state,save,today,escape}) {
     const form=event.target.dataset.courseForm;
     if (!form) return;
     event.preventDefault();
+    if (form==='review') {
+      const target=revisionItems(progress).find(item=>item.key===event.target.dataset.topic&&item.question.id===event.target.dataset.question);
+      if (!target) return;
+      const value=new FormData(event.target).get('answer');
+      if (value===null||value==='') return;
+      const q=target.question;
+      const picked=choicesFor(q,target.index,q.id.length)[Number(value)];
+      if (picked!==q.correct) {
+        let feedback=event.target.querySelector('[role="status"]');
+        if (!feedback) {feedback=document.createElement('p');feedback.setAttribute('role','status');event.target.append(feedback);}
+        feedback.textContent='Try again. '+q.reason; return;
+      }
+      progress.answers[target.key][q.id]=q.correct;
+      (state.attempts[today()]??={})['topic-'+target.key+(q.id==='base'?'':'-'+q.id)]=true;
+      const score=scoreQuiz(getQuestions(target.subject,target.index),progress.answers[target.key]);
+      if (score.count===score.total) progress.scores[target.key]={...score,day:today()};
+      save(); window.dispatchEvent(new HashChangeEvent('hashchange')); return;
+    }
     const {subject,index,key,questions,answers,questionIndex}=current();
     const data=new FormData(event.target);
     if (form==='quiz') {
@@ -376,5 +405,5 @@ export function setupTopicStudy(main, {state,save,today,escape}) {
     refresh(form==='quiz'?'.course-feedback':'[data-course-form="match"] button[type="submit"]');
   });
 
-  return {render};
+  return {render,revision};
 }
