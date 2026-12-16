@@ -12,7 +12,7 @@ const {meExamArchive,meExamSeries}=isME?await import('./me-data.js?v=20261130-al
 const examArchive=isME?meExamArchive:ecExamArchive;
 
 import {equationMarkup} from './math.js?v=20261124-gate-layout';
-import {setupTopicStudy} from './topic-study.js?v=20261216-flow1';
+import {setupTopicStudy} from './topic-study.js?v=20261216-spaced1';
 import {setupAptitudeStudy,aptitudeQuestions} from './aptitude-study.js';
 
 const routes = {
