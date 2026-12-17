@@ -1,5 +1,5 @@
-import {setupRoutines,startStudyClock,totalStudyMinutes,trackedDays} from './revision-routines.js?v=20261217-overview5';
-import {enhanceDashboard} from './desk-layout.js?v=20261217-overview5';
+import {setupRoutines,startStudyClock,totalStudyMinutes,trackedDays} from './revision-routines.js?v=20261217-reference6';
+import {enhanceDashboard} from './desk-layout.js?v=20261217-reference6';
 import {setupThemePicker} from './theme-picker.js?v=20261130-theme1';
 import {nativeQuestionCard,nativeQuestionBrowser,nativePrompt,nativeSolution,nativeChoiceFigure,nativeChoices} from './me-question-view.js?v=20261130-allpapers1';
 import {richText,legacyFormula} from './me-typeset.js';
