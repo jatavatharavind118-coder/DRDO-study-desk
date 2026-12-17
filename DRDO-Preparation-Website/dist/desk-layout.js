@@ -1,6 +1,6 @@
-import {automaticMinutes,localDay} from './revision-routines.js?v=20261217-study3';
+import {automaticMinutes,localDay} from './revision-routines.js?v=20261217-papers4';
 const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-export function mobileSection(hash){const route=hash.replace(/^#/,'').split('/')[0]||'dashboard';return route==='dashboard'?'home':route.startsWith('topic-')?'study':route==='gate'||route==='gate-tests'?'papers':route==='revision'||route==='cs-review'?'review':'menu';}
+export function mobileSection(hash){const route=hash.replace(/^#/,'').split('/')[0]||'dashboard';return route==='dashboard'?'home':route.startsWith('topic-')?'study':['gate','gate-tests','isro','isro-tests','drdo','cs-archive'].includes(route)?'papers':route==='revision'||route==='cs-review'?'review':'menu';}
 export function goalProgress(value,target){const current=Math.max(0,Number(value)||0),total=Math.max(1,Number(target)||1);return {current,total,percent:Math.min(100,Math.round(current/total*100))};}
 export function goalTrack(label,value,target,unit){const g=goalProgress(value,target);return `<div class="daily-track"><div><span>${escape(label)}</span><strong>${g.current} <span>/ ${g.total} ${escape(unit)}</span></strong></div><progress max="${g.total}" value="${Math.min(g.current,g.total)}" aria-label="${escape(label)}">${g.percent}%</progress></div>`;}
 // Enhance the common dashboard structure without changing or duplicating stored progress.
@@ -32,7 +32,7 @@ export function setupMobileNavigation(){
  more.addEventListener('click',()=>opened?close():open());closeButton.addEventListener('click',()=>close());backdrop.addEventListener('click',()=>close());
  sidebar.addEventListener('keydown',ev=>{if(!opened)return;if(ev.key==='Escape'){ev.preventDefault();close();return;}if(ev.key!=='Tab')return;const elements=[...sidebar.querySelectorAll('a[href],button:not([disabled]),input,select,[tabindex="0"]')].filter(el=>el.getClientRects().length);const first=elements[0],last=elements.at(-1);if(ev.shiftKey&&document.activeElement===first){ev.preventDefault();last.focus();}else if(!ev.shiftKey&&document.activeElement===last){ev.preventDefault();first.focus();}});
  function sync(){const wasOpen=opened;close(false);if(wasOpen)document.querySelector('#main')?.focus({preventScroll:true});const active=mobileSection(location.hash);for(const el of bar.querySelectorAll('[data-mobile]')){if(el.tagName==='A'&&el.dataset.mobile===active)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');}document.body.classList.toggle('has-mobile-nav',!document.body.classList.contains('branch-picker'));}
- const main=document.querySelector('#main');if(main){const refresh=()=>enhanceStudyPages(main);new MutationObserver(refresh).observe(main,{childList:true});refresh();}
+ const main=document.querySelector('#main');if(main){const refresh=()=>{enhanceStudyPages(main);enhancePaperPages(main);};new MutationObserver(refresh).observe(main,{childList:true});refresh();}
  window.addEventListener('hashchange',sync);mobile.addEventListener('change',()=>close());sync();
 }
 
@@ -49,4 +49,17 @@ export function enhanceStudyPages(main,hash=location.hash){
   const details=document.createElement('details');details.className=index.className;details.open=matchMedia('(min-width:901px)').matches;
   const summary=document.createElement('summary');summary.textContent=index.querySelector('h2')?.textContent||'Topics in this subject';index.querySelector('h2')?.remove();details.append(summary,...index.childNodes);index.replaceWith(details);
  }
+}
+
+export function enhancePaperPages(main,hash=location.hash){
+ const route=hash.replace(/^#/,'').split('/')[0];
+ const enabled=['gate','gate-tests','isro','isro-tests','drdo','cs-archive'].includes(route);
+ main.classList.toggle('desk-papers',enabled);if(!enabled)return;
+ main.dataset.paperPage=route;
+ const root=main.querySelector('.cs-paper')||main;
+ if(!root.querySelector('.paper-mode-nav')){
+  const heading=root.querySelector(':scope>.heading,:scope>h1');
+  if(heading){const nav=document.createElement('nav');nav.className='paper-mode-nav';nav.setAttribute('aria-label','Papers and tests');const modes=[['gate','GATE papers'],['gate-tests','GATE test series']];if(document.querySelector('#nav a[href="#isro"]'))modes.push(['isro','ISRO papers'],['isro-tests','ISRO test series'],['drdo','DRDO papers']);nav.innerHTML=modes.map(([id,label])=>`<a href="#${id}" ${route===id?'aria-current="page"':''}>${label}</a>`).join('');heading.after(nav);}
+ }
+ for(const card of main.querySelectorAll(':scope>.two>.card,.exam-catalog>.card')){card.classList.add('paper-catalog-card');const action=card.querySelector('.actions>.btn');action?.classList.remove('secondary');}
 }
