@@ -35,9 +35,11 @@ for(const p of csBankPapers){
   for(const region of [...q.regions,...q.contextRegions]){assert.ok(region.bottom>region.top);assert.ok(region.top>=0);assert.ok(region.bottom<=region.height);packs.add(region.bundle);}
   if(q.key){verified++;assert.equal(q.key.marks,q.marks);assert.equal(q.key.type,q.type);assert.ok(q.key.keySource);assert.ok(q.key.allMarks||q.key.answers?.length||q.key.ranges?.length);correct[q.id]=q.key.allMarks?null:q.type==='NAT'?String(q.key.ranges[0][0]):q.type==='MCQ'?[q.key.answers[0]]:q.key.answers;}
   if(q.solution){solutions++;assert.ok(q.solution.steps.length>=2);}
+  if(q.key?.keyStatus==='independently-reviewed'){assert.ok(q.solution?.steps.length>=2);assert.match(q.key.verification,/not an official/i);}
+  if(q.reviewNote){assert.equal(q.key,null);assert.ok(q.solution?.steps.length>=2);}
  }
  const result=scorePaper(qs,correct);assert.equal(result.score,result.possible,p.id);assert.equal(result.verified,p.scored);total+=qs.length;
 }
 for(const path of packs){const data=JSON.parse(gunzipSync(readFileSync(new URL('../DRDO-Preparation-Website/dist/'+path.replace('./',''),import.meta.url))));assert.ok(Object.keys(data).length);for(const xml of Object.values(data))assert.match(xml,/<svg/);}
 assert.equal(total,1985);assert.equal(csBankPapers.length,30);
-console.log(`PASS scoring rules, linked answers, partial scores, ${total} questions, ${verified} source keys, ${solutions} worked solutions, ${packs.size} lossless artwork bundles`);
+console.log(`PASS scoring rules, linked answers, partial scores, ${total} questions, ${verified} scoring keys, ${solutions} worked solutions, ${packs.size} lossless artwork bundles`);

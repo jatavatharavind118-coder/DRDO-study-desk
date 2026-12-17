@@ -1,29 +1,51 @@
 # CS question practice coverage
 
-The 24 supplied original PDFs produce 30 distinct sessions and 1,985 questions. The four booklet orders in 2013 are alternate orders of one paper; only the first booklet is counted. The original PDFs are unchanged.
+The 24 supplied original PDFs produce 30 distinct sessions and 1,985 questions. The four 2013 booklet orders represent one paper; only the first order is counted. Original PDFs and source-artwork bundles are unchanged by this content release.
 
-## Current release
+## Current content
 
-- Individual source-artwork question views: 1,985.
-- Source-key scoring: 1,690 questions. All 2011–2026 sessions have complete keys; the 295 questions from 2007–2010 remain unscored pending reliable verification.
-- Independently written on-site worked solutions: 132 (both 2026 sessions and two 2021 questions).
-- Other question-specific discussions are outgoing links, explicitly labelled external. Their text has not been copied into the website. A discussion link is not proof that its answer is the scoring key.
-- The UI reports key and solution coverage for each paper. A partial score excludes unverified questions from both numerator and denominator.
+- 1,985 individual source-artwork questions.
+- 1,977 scoring keys: 1,690 published/archived source-key entries for 2011–2026 and 287 independently derived entries for 2007–2010.
+- 622 original on-site worked solutions/analyses: every question in 2007–2013 (490), both 2026 sessions (130), and two 2021 questions.
+- 1,363 questions still need an on-site worked solution, across 2014–2025. Question-specific external discussion links remain clearly labelled; a link does not count as an on-site solution.
 
-This release does not claim complete worked solutions for the whole archive. Remaining explanations need question-by-question authoring and review.
+This is not complete worked-solution coverage of the entire archive. No claim of a published official 2007–2010 key is made. Their keys are independent mathematical/programmatic derivations from the supplied master questions, labelled separately from published source keys.
 
-## Data and source quality
+## Eight reviewed, unscored source issues
 
-`cs-bank/*.json` holds stable session/question IDs, source page coordinates, response types, marks, negative marks, source-key references, and reviewed explanation steps where available. The page artwork is generated losslessly from the supplied PDFs as native SVG with embedded original raster images. JSON bundles use lossless gzip; source PDFs and existing images are not recompressed or overwritten. Every question links to the original PDF and full-size source artwork.
+All 295 questions from 2007–2010 now have worked analyses. The following eight do not have a sufficiently justified automatic key. They stay outside both numerator and denominator; no unofficial marks-to-all award is invented.
 
-Scanned transcriptions can have OCR errors; the source artwork is the primary question display. Answer markers in the supplied 2015 document are excluded from the question crops, including markers continuing over page breaks.
+| Paper | Question | Issue |
+| --- | --- | --- |
+| 2007 | 15 | Exact loop-test count is floor(log2(n))+2; printed options omit it. |
+| 2008 | 3 | Unique-solution condition is alpha != 5; no option states the complete set. |
+| 2008 | 30 | The printed first-order formulas have incorrect quantifier scopes/predicates. |
+| 2008 | 74 | Recursive runtime is Theta(phi^n), while the offered exponential pair prints Theta(2^n). |
+| 2008 | 79 | Source asks x5=13; choices omit 13 (8 would be x4). |
+| 2008 | 85 | Intended boundary-update repair alone still fails at the last endpoint. |
+| 2009 | 47 | TCP minimum-rate wording does not uniquely follow from the given clock/lifetime model. |
+| 2009 | 55 | Nested NOT IN query means no blue supplies; none of the printed choices exactly expresses it. |
 
-The 2021 scanned key leaves CS-1 Q35 and Q36 blank. These entries were checked against the institute-hosted final key at https://gate.iitk.ac.in/GATE2023/doc/papers/2021/cs_2021.pdf#page=44 and independently solved. Alternative accepted MCQ answers and disjoint NAT intervals are preserved.
+Historical conventions and modelling assumptions are stated within the affected worked solutions, including obsolete subnet exclusion, pipeline buffering, and go-back-N sequence-space accounting. These derivations are not represented as an official exam ruling.
 
-## Student flow
+## Published-key discrepancies
 
-Practice answers, checked mistakes and bookmarks are separate from timed attempts. Each timed attempt starts with empty answers, autosaves with an absolute 180-minute deadline, locks on submission/expiry, and preserves result history. Incorrect timed answers join paper revision. A checked correct practice retry clears the revision mistake. All state uses the existing branch/profile storage key. Existing PDF response notes remain accessible from the original archive.
+Published source-key answers and marks-to-all decisions are preserved. For example, 2012 Code-A Q15 is C in the supplied key, while ordinary modern SQL gives P and S (B). Its worked solution explicitly explains the discrepancy and that the score follows the published key. It must not teach that historical answer as a modern SQL rule. Other officially awarded items show the award alongside the mathematical analysis.
 
-## Verification
+The 2021 scanned key leaves CS-1 Q35/Q36 blank; those entries were checked against https://gate.iitk.ac.in/GATE2023/doc/papers/2021/cs_2021.pdf#page=44 and independently solved. Alternative accepted answers and disjoint NAT intervals remain intact.
 
-Run `node tests/cs-scoring.mjs`, `node tests/cs-branch.mjs`, `node tests/study-flow.mjs`, and `node tests/spaced-revision.mjs`. The scoring suite checks historical penalties, exact-set MSQs, MCQ alternative answers, blank/invalid NAT values, multiple numerical intervals, marks-to-all, linked-question dependencies, incomplete-key denominators, timer expiry and frozen answer snapshots. It also checks question counts, paper marks, key metadata and every lossless source bundle.
+## Student flow and preservation
+
+Stable question IDs, PDF links, full-size zoom views and original artwork are preserved. Practice answers/bookmarks and checked mistakes remain separate from timed attempts. Timed attempts start blank, autosave with absolute deadlines, lock on submission/expiry and preserve frozen historical results. New keys apply to new grading; saved historical attempt totals are not silently rewritten. Wrong scored answers enter revision; a checked correct practice retry clears the mistake. Unscored source issues do not become incorrect-answer penalties.
+
+## Checks
+
+Run:
+
+- `node tests/cs-scoring.mjs`
+- `python3 tests/cs-old-content.py`
+- `node tests/cs-branch.mjs`
+- `node tests/study-flow.mjs`
+- `node tests/spaced-revision.mjs`
+
+The content check independently calculates truth tables, parse-tree counts, finite-state transitions, cache/page replacement, CRC division, shortest paths, hashing permutations, digit counts and source-defect counterexamples. It checks mathematical results against the shipped records rather than simply echoing their answer letters. This catches concrete content errors but is not a substitute for an independent human editorial review of every derivation.
