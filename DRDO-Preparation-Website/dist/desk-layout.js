@@ -1,4 +1,4 @@
-import {automaticMinutes,localDay} from './revision-routines.js?v=20261217-ui2';
+import {automaticMinutes,localDay} from './revision-routines.js?v=20261217-study3';
 const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function mobileSection(hash){const route=hash.replace(/^#/,'').split('/')[0]||'dashboard';return route==='dashboard'?'home':route.startsWith('topic-')?'study':route==='gate'||route==='gate-tests'?'papers':route==='revision'||route==='cs-review'?'review':'menu';}
 export function goalProgress(value,target){const current=Math.max(0,Number(value)||0),total=Math.max(1,Number(target)||1);return {current,total,percent:Math.min(100,Math.round(current/total*100))};}
@@ -32,5 +32,21 @@ export function setupMobileNavigation(){
  more.addEventListener('click',()=>opened?close():open());closeButton.addEventListener('click',()=>close());backdrop.addEventListener('click',()=>close());
  sidebar.addEventListener('keydown',ev=>{if(!opened)return;if(ev.key==='Escape'){ev.preventDefault();close();return;}if(ev.key!=='Tab')return;const elements=[...sidebar.querySelectorAll('a[href],button:not([disabled]),input,select,[tabindex="0"]')].filter(el=>el.getClientRects().length);const first=elements[0],last=elements.at(-1);if(ev.shiftKey&&document.activeElement===first){ev.preventDefault();last.focus();}else if(!ev.shiftKey&&document.activeElement===last){ev.preventDefault();first.focus();}});
  function sync(){const wasOpen=opened;close(false);if(wasOpen)document.querySelector('#main')?.focus({preventScroll:true});const active=mobileSection(location.hash);for(const el of bar.querySelectorAll('[data-mobile]')){if(el.tagName==='A'&&el.dataset.mobile===active)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');}document.body.classList.toggle('has-mobile-nav',!document.body.classList.contains('branch-picker'));}
+ const main=document.querySelector('#main');if(main){const refresh=()=>enhanceStudyPages(main);new MutationObserver(refresh).observe(main,{childList:true});refresh();}
  window.addEventListener('hashchange',sync);mobile.addEventListener('change',()=>close());sync();
+}
+
+// Apply the dashboard's visual hierarchy after each route or answer redraw.
+export function enhanceStudyPages(main,hash=location.hash){
+ const route=hash.replace(/^#/,'').split('/')[0];
+ const enabled=['topic-lessons','topic-quizzes','topic-matching','topic-plan','revision','cs-review'].includes(route);
+ main.classList.toggle('desk-study',enabled);if(!enabled)return;
+ main.dataset.studyPage=route;
+ let tabs=main.querySelector('.course-tabs');
+ if(!tabs){tabs=document.createElement('nav');tabs.className='course-tabs study-flow-tabs';tabs.setAttribute('aria-label','Study flow');tabs.innerHTML=[['topic-plan','Plan your day'],['topic-lessons','Learn'],['topic-quizzes','Practise'],['revision','Revise']].map(([id,label])=>`<a href="#${id}" ${id===route?'aria-current="page"':''}>${label}</a>`).join('');const heading=main.querySelector(':scope>h1,:scope>.heading');heading?.after(tabs);}
+ if(!tabs.querySelector('[href="#revision"]')){const link=document.createElement('a');link.href='#revision';link.textContent='Revision';tabs.append(link);}
+ for(const index of main.querySelectorAll('section.course-index')){
+  const details=document.createElement('details');details.className=index.className;details.open=matchMedia('(min-width:901px)').matches;
+  const summary=document.createElement('summary');summary.textContent=index.querySelector('h2')?.textContent||'Topics in this subject';index.querySelector('h2')?.remove();details.append(summary,...index.childNodes);index.replaceWith(details);
+ }
 }
