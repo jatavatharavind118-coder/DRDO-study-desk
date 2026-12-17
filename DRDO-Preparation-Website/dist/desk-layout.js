@@ -1,4 +1,4 @@
-import {automaticMinutes,localDay} from './revision-routines.js?v=20261217-papers4';
+import {automaticMinutes,localDay} from './revision-routines.js?v=20261217-overview5';
 const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function mobileSection(hash){const route=hash.replace(/^#/,'').split('/')[0]||'dashboard';return route==='dashboard'?'home':route.startsWith('topic-')?'study':['gate','gate-tests','isro','isro-tests','drdo','cs-archive'].includes(route)?'papers':route==='revision'||route==='cs-review'?'review':'menu';}
 export function goalProgress(value,target){const current=Math.max(0,Number(value)||0),total=Math.max(1,Number(target)||1);return {current,total,percent:Math.min(100,Math.round(current/total*100))};}
@@ -32,7 +32,7 @@ export function setupMobileNavigation(){
  more.addEventListener('click',()=>opened?close():open());closeButton.addEventListener('click',()=>close());backdrop.addEventListener('click',()=>close());
  sidebar.addEventListener('keydown',ev=>{if(!opened)return;if(ev.key==='Escape'){ev.preventDefault();close();return;}if(ev.key!=='Tab')return;const elements=[...sidebar.querySelectorAll('a[href],button:not([disabled]),input,select,[tabindex="0"]')].filter(el=>el.getClientRects().length);const first=elements[0],last=elements.at(-1);if(ev.shiftKey&&document.activeElement===first){ev.preventDefault();last.focus();}else if(!ev.shiftKey&&document.activeElement===last){ev.preventDefault();first.focus();}});
  function sync(){const wasOpen=opened;close(false);if(wasOpen)document.querySelector('#main')?.focus({preventScroll:true});const active=mobileSection(location.hash);for(const el of bar.querySelectorAll('[data-mobile]')){if(el.tagName==='A'&&el.dataset.mobile===active)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');}document.body.classList.toggle('has-mobile-nav',!document.body.classList.contains('branch-picker'));}
- const main=document.querySelector('#main');if(main){const refresh=()=>{enhanceStudyPages(main);enhancePaperPages(main);};new MutationObserver(refresh).observe(main,{childList:true});refresh();}
+ const main=document.querySelector('#main');if(main){const refresh=()=>{enhanceStudyPages(main);enhancePaperPages(main);enhanceOverviewPages(main);};new MutationObserver(refresh).observe(main,{childList:true});refresh();}
  window.addEventListener('hashchange',sync);mobile.addEventListener('change',()=>close());sync();
 }
 
@@ -62,4 +62,11 @@ export function enhancePaperPages(main,hash=location.hash){
   if(heading){const nav=document.createElement('nav');nav.className='paper-mode-nav';nav.setAttribute('aria-label','Papers and tests');const modes=[['gate','GATE papers'],['gate-tests','GATE test series']];if(document.querySelector('#nav a[href="#isro"]'))modes.push(['isro','ISRO papers'],['isro-tests','ISRO test series'],['drdo','DRDO papers']);nav.innerHTML=modes.map(([id,label])=>`<a href="#${id}" ${route===id?'aria-current="page"':''}>${label}</a>`).join('');heading.after(nav);}
  }
  for(const card of main.querySelectorAll(':scope>.two>.card,.exam-catalog>.card')){card.classList.add('paper-catalog-card');const action=card.querySelector('.actions>.btn');action?.classList.remove('secondary');}
+}
+
+export function enhanceOverviewPages(main,hash=location.hash){
+ const route=hash.replace(/^#/,'').split('/')[0],enabled=['roadmap','progress'].includes(route);
+ main.classList.toggle('desk-overview',enabled);if(!enabled)return;main.dataset.overviewPage=route;
+ if(!main.querySelector('.overview-tabs')){const heading=main.querySelector(':scope>.heading,:scope>h1');if(heading){const nav=document.createElement('nav');nav.className='overview-tabs';nav.setAttribute('aria-label','Your preparation');nav.innerHTML=[['dashboard','Dashboard'],['roadmap','Roadmap'],['progress','Daily progress']].map(([id,label])=>`<a href="#${id}" ${route===id?'aria-current="page"':''}>${label}</a>`).join('');heading.after(nav);}}
+ if(route==='progress'){const total=main.querySelector('.stats .stat strong');if(total)total.dataset.studyTotal='';}
 }
