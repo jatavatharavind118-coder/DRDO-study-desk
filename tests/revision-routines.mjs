@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 // Browser context is absent during module imports in the existing test harness.
-import {periodKey,reminderDue,splitTime} from '../DRDO-Preparation-Website/dist/revision-routines.js';
+import {periodKey,reminderDue,splitTime,calendarStamp} from '../DRDO-Preparation-Website/dist/revision-routines.js';
 assert.equal(periodKey('weekly','2026-12-20'),'2026-12-14');
 assert.equal(periodKey('weekly','2026-12-21'),'2026-12-21');
 assert.equal(periodKey('monthly','2027-01-01'),'2027-01');
@@ -18,3 +18,5 @@ document.visibilityState='hidden';events.visibilitychange();now+=600000;interval
 document.visibilityState='visible';events.visibilitychange();for(let i=0;i<12;i++){now+=5000;interval();}assert.equal(automaticMinutes('2026-12-17'),2);
 windows.pagehide();now+=600000;windows.pageshow();interval();assert.equal(automaticMinutes('2026-12-17'),2,'closed time excluded');
 Date.now=originalNow;globalThis.setInterval=originalInterval;console.log('PASS automatic timer persistence, hidden pause, resume and close/reopen');
+
+assert.equal(calendarStamp(new Date('2026-12-17T16:45:54.125Z')),'20261217T164554Z');
