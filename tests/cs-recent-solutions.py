@@ -13,7 +13,7 @@ for stem in ['2023-1','2024-1','2024-2','2025-1','2025-2']:
  for n in range(1,66):
   sol=qs[f'{stem}-{n}']['solution'];assert sol['method']=='independent-derivation' and len(sol['steps'])>=2
   assert all(step.strip() for step in sol['steps'])
-assert sum(bool(q['solution'])for q in qs.values())==947
+assert sum(bool(q['solution'])for q in qs.values())==1205
 for start in product([0,1],repeat=4):
  state=start;seen=set()
  while state not in seen:seen.add(state);state=(1-state[3],state[0],state[1],state[2])
