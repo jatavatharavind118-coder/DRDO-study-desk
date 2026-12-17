@@ -6,8 +6,8 @@ The 24 supplied original PDFs produce 30 distinct sessions and 1,985 questions. 
 
 - 1,985 individual source-artwork questions.
 - 1,977 scoring keys: 1,690 published/archived source-key entries for 2011–2026 and 287 independently derived entries for 2007–2010.
-- 947 original on-site worked solutions/analyses: every question in 2007–2013 (490), both 2026 sessions (130), all 2023–2025 papers (325), and two 2021 questions.
-- 1,038 questions still need an on-site worked solution, across 2014–2022. Question-specific external discussion links remain clearly labelled; a link does not count as an on-site solution.
+- 1,205 original on-site worked solutions/analyses: every question in 2007–2013 (490), both 2026 sessions (130), all 2020–2025 papers (585).
+- 780 questions still need an on-site worked solution, across 2014–2019. Question-specific external discussion links remain clearly labelled; a link does not count as an on-site solution.
 
 This is not complete worked-solution coverage of the entire archive. No claim of a published official 2007–2010 key is made. Their keys are independent mathematical/programmatic derivations from the supplied master questions, labelled separately from published source keys.
 
@@ -45,8 +45,18 @@ Run:
 - `node tests/cs-scoring.mjs`
 - `python3 tests/cs-old-content.py`
 - `python3 tests/cs-recent-solutions.py`
+- `python3 tests/cs-2020-2022.py`
+- `node tests/cs-desk-view.mjs`
 - `node tests/cs-branch.mjs`
 - `node tests/study-flow.mjs`
 - `node tests/spaced-revision.mjs`
 
 The content check independently calculates truth tables, parse-tree counts, finite-state transitions, cache/page replacement, CRC division, shortest paths, hashing permutations, digit counts and source-defect counterexamples. It checks mathematical results against the shipped records rather than simply echoing their answer letters. This catches concrete content errors but is not a substitute for an independent human editorial review of every derivation.
+
+## CS interface alignment
+
+The CS dashboard now uses the same shared hero, statistic cards, grouped/icon navigation, route cards and profile controls as ECE and ME. Its statistics use CS checked answers and profile-specific study logs. Daily goals persist for the selected profile/branch. Only available CS destinations are shown.
+
+Continued question artwork starts at the top of its next source page, restoring introductory lines previously hidden by a 55-point continuation crop. Original PDFs and lossless artwork bundles are unchanged. Browser verification covered the restored 2020 CS Q2 statement, correct-answer feedback, and goal saving.
+
+New 2020–2022 checks independently calculate 61 answers and verify truth tables, exact SOP minimization, CRC, LRU, scheduling, and preserved alternative key ranges. The 780 remaining questions are twelve sessions from 2014–2019; this release is not full archive completion.

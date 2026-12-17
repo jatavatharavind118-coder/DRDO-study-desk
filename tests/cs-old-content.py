@@ -157,7 +157,7 @@ for y,count in [(2007,85),(2008,85),(2009,60),(2010,65)]:
  assert all(f'{y}-1-{n}' in sol for n in range(1,count+1))
 # Verify worked numerical results in the later fully explained papers too.
 for y in [2011,2012,2013]:assert all(f'{y}-1-{n}' in sol for n in range(1,66))
-assert len(keys)==1977 and len(sol)==947
+assert len(keys)==1977 and len(sol)==1205
 assert sum(q.get('reviewNote') is not None for q in questions)==8
 # A fresh optimal-policy simulation of the 2012 trace gives 5 faults; FIFO 6; LRU 9.
 seq=[1,2,3,2,4,1,3,2,4,1]
@@ -184,4 +184,4 @@ assert 'modern' in ' '.join(sol['2012-1-15']['steps'])
 assert all(keys[f'2012-1-{n}'].get('allMarks') for n in [3,29,38,39,45,60])
 assert keys['2014-1-56']['ranges']==[[-2,-2]]
 assert keys['2020-1-31']['ranges']==[[13.3,13.3],[13.5,13.5]]
-print(f'PASS {len(checked)} executable answer checks; 490 worked analyses for 2007–2013; 947 total solutions; 8 source-defect counterexamples/provenance checks')
+print(f'PASS {len(checked)} executable answer checks; 490 worked analyses for 2007–2013; 1205 total solutions; 8 source-defect counterexamples/provenance checks')

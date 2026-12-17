@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {csNavigation,csDashboard,csDashboardMetrics,csRoutes} from '../DRDO-Preparation-Website/dist/cs-desk-view.js';
+const day='2026-12-17';
+const state={logs:{[day]:{minutes:45}},topicStudy:{seen:{'cs-programming-1':true,'invalid-id':true}},csPractice:{a:{checked:true,checkedAt:Date.parse('2026-12-16T20:00:00Z'),status:'correct'},b:{checked:true,checkedAt:Date.parse('2026-12-17T05:00:00Z'),status:'incorrect'},c:{checked:false,checkedAt:Date.parse('2026-12-17T05:00:00Z'),status:'correct'},d:{checked:true,checkedAt:Date.parse('2026-12-16T02:00:00Z'),status:'correct'},e:{checked:true,checkedAt:Date.parse('2026-12-17T05:00:00Z'),status:'unverified'}}};
+const before=JSON.stringify(state),m=csDashboardMetrics(state,day);
+assert.equal(m.minutes,45);assert.equal(m.checked,2);assert.equal(m.accuracy,50);assert.equal(m.totalTopics,22);assert.equal(m.questions,1985);
+assert.equal(csDashboardMetrics({},day).accuracy,null);assert.equal(csDashboardMetrics({},day).checked,0);
+const nav=csNavigation('<img src=x onerror=alert(1)>');assert.ok(!nav.includes('<img'));assert.ok(nav.includes('&lt;img'));
+for(const label of ['Overview','Questions','Topic study','Study','Your desk'])assert.ok(nav.includes('>'+label+'<'));
+for(const route of Object.keys(csRoutes))assert.ok(nav.includes('href="#'+route+'"'));
+for(const bad of ['href="#isro"','href="#drdo"'])assert.ok(!nav.includes(bad));
+const html=csDashboard(state,day);for(const cls of ['hero','stats','card stat','route-grid','countdown'])assert.ok(html.includes('class="'+cls+'"'));
+assert.ok(html.includes('50%'));assert.ok(html.includes('45 / 60 minutes'));assert.ok(html.includes('id="cs-goal-form"'));
+assert.equal(JSON.stringify(state),before,'Rendering must not mutate saved progress');
+console.log('PASS CS shared layout, navigation, escape handling, IST metrics, checked-score filtering, goals and state preservation');
