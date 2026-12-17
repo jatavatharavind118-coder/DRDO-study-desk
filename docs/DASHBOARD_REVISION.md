@@ -17,3 +17,9 @@ Lessons, topic quizzes, matching practice, the daily study planner and revision 
 Verified in-browser: desktop lesson; 390px quiz and revision without page overflow; lesson-to-quiz transition; wrong-answer feedback; correct revision retry clearing the mistake; collapsed mobile topic navigation. Existing study-flow, spaced-revision, timer, CS branch and scoring checks pass.
 
 The timer also listens for browser offline/online events: disconnecting pauses counting immediately, and reconnecting starts a new elapsed-time interval without adding the offline gap. This uses the browser connection signal; it does not claim to verify Internet reachability beyond that signal.
+
+## Matching papers and test series
+
+GATE/ISRO past papers and test series, DRDO papers, the CS original archive and CS question/attempt screens now share the same palette-aware page headers, navigation tabs, cards, filters, buttons and result styling. Catalogs use two columns on wide desktops and one column on smaller screens. Mobile answer options, test toolbars, question navigation and PDF links use larger touch targets. The mobile Papers tab covers these routes. Original source images, PDF files, question IDs, answer keys, timers and scoring logic are unchanged.
+
+Validation: existing scoring, storage isolation, study flow, revision and offline timer checks. Browser checks in a QA profile cover CS desktop catalog; timed start, selected answer persistence after refresh, submission, negative marking and answer locking; CS mobile attempt/result without horizontal overflow; ECE test filtering and a nine-question timed practice screen at 390px; and the ME desktop test catalog. No browser console errors were observed.
