@@ -11,12 +11,15 @@ assert.deepEqual(splitTime(Date.parse('2026-12-17T23:59:50+05:30'),Date.parse('2
 console.log('Revision periods, reminders and midnight timer split passed');
 const {startStudyClock,automaticMinutes}=await import('../DRDO-Preparation-Website/dist/revision-routines.js');
 const memory=new Map();globalThis.localStorage={getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v),removeItem:k=>memory.delete(k)};
+Object.defineProperty(globalThis,'navigator',{value:{onLine:true},configurable:true});
 const events={},windows={};globalThis.document={visibilityState:'visible',addEventListener:(k,f)=>events[k]=f};globalThis.window={addEventListener:(k,f)=>windows[k]=f};
 const originalNow=Date.now,originalInterval=globalThis.setInterval;let now=Date.parse('2026-12-17T10:00:00+05:30');Date.now=()=>now;let interval;globalThis.setInterval=f=>{interval=f;};
 startStudyClock({querySelector:()=>null});for(let i=0;i<12;i++){now+=5000;interval();}assert.equal(automaticMinutes('2026-12-17'),1);
 document.visibilityState='hidden';events.visibilitychange();now+=600000;interval();assert.equal(automaticMinutes('2026-12-17'),1,'hidden time excluded');
 document.visibilityState='visible';events.visibilitychange();for(let i=0;i<12;i++){now+=5000;interval();}assert.equal(automaticMinutes('2026-12-17'),2);
 windows.pagehide();now+=600000;windows.pageshow();interval();assert.equal(automaticMinutes('2026-12-17'),2,'closed time excluded');
-Date.now=originalNow;globalThis.setInterval=originalInterval;console.log('PASS automatic timer persistence, hidden pause, resume and close/reopen');
+navigator.onLine=false;windows.offline();now+=600000;interval();assert.equal(automaticMinutes('2026-12-17'),2,'offline time excluded');
+navigator.onLine=true;windows.online();for(let i=0;i<12;i++){now+=5000;interval();}assert.equal(automaticMinutes('2026-12-17'),3,'online resumes without adding offline gap');
+Date.now=originalNow;globalThis.setInterval=originalInterval;console.log('PASS automatic timer persistence, hidden/offline pause, reconnect and close/reopen');
 
 assert.equal(calendarStamp(new Date('2026-12-17T16:45:54.125Z')),'20261217T164554Z');
