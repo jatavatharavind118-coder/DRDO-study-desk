@@ -6,8 +6,8 @@ The 24 supplied original PDFs produce 30 distinct sessions and 1,985 questions. 
 
 - 1,985 individual source-artwork questions.
 - 1,977 scoring keys: 1,690 published/archived source-key entries for 2011–2026 and 287 independently derived entries for 2007–2010.
-- 622 original on-site worked solutions/analyses: every question in 2007–2013 (490), both 2026 sessions (130), and two 2021 questions.
-- 1,363 questions still need an on-site worked solution, across 2014–2025. Question-specific external discussion links remain clearly labelled; a link does not count as an on-site solution.
+- 947 original on-site worked solutions/analyses: every question in 2007–2013 (490), both 2026 sessions (130), all 2023–2025 papers (325), and two 2021 questions.
+- 1,038 questions still need an on-site worked solution, across 2014–2022. Question-specific external discussion links remain clearly labelled; a link does not count as an on-site solution.
 
 This is not complete worked-solution coverage of the entire archive. No claim of a published official 2007–2010 key is made. Their keys are independent mathematical/programmatic derivations from the supplied master questions, labelled separately from published source keys.
 
@@ -44,6 +44,7 @@ Run:
 
 - `node tests/cs-scoring.mjs`
 - `python3 tests/cs-old-content.py`
+- `python3 tests/cs-recent-solutions.py`
 - `node tests/cs-branch.mjs`
 - `node tests/study-flow.mjs`
 - `node tests/spaced-revision.mjs`
