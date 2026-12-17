@@ -7,11 +7,14 @@ export const csBankPapers = [
     "file": "2007_CS.pdf",
     "path": "./papers/cs/2007_CS.pdf",
     "count": 85,
-    "scored": 0,
-    "solutions": 0,
+    "scored": 84,
+    "solutions": 85,
     "discussions": 82,
     "marks": 150,
-    "data": "./cs-bank/cs-paper-2007-1.json"
+    "data": "./cs-bank/cs-paper-2007-1.json",
+    "sourceKeys": 0,
+    "reviewedKeys": 84,
+    "reviewedUnscored": 1
   },
   {
     "id": "cs-paper-2008-1",
@@ -21,11 +24,14 @@ export const csBankPapers = [
     "file": "2008_CS.pdf",
     "path": "./papers/cs/2008_CS.pdf",
     "count": 85,
-    "scored": 0,
-    "solutions": 0,
+    "scored": 80,
+    "solutions": 85,
     "discussions": 82,
     "marks": 150,
-    "data": "./cs-bank/cs-paper-2008-1.json"
+    "data": "./cs-bank/cs-paper-2008-1.json",
+    "sourceKeys": 0,
+    "reviewedKeys": 80,
+    "reviewedUnscored": 5
   },
   {
     "id": "cs-paper-2009-1",
@@ -35,11 +41,14 @@ export const csBankPapers = [
     "file": "2009_CS.pdf",
     "path": "./papers/cs/2009_CS.pdf",
     "count": 60,
-    "scored": 0,
-    "solutions": 0,
+    "scored": 58,
+    "solutions": 60,
     "discussions": 58,
     "marks": 100,
-    "data": "./cs-bank/cs-paper-2009-1.json"
+    "data": "./cs-bank/cs-paper-2009-1.json",
+    "sourceKeys": 0,
+    "reviewedKeys": 58,
+    "reviewedUnscored": 2
   },
   {
     "id": "cs-paper-2010-1",
@@ -49,11 +58,14 @@ export const csBankPapers = [
     "file": "2010_CS.pdf",
     "path": "./papers/cs/2010_CS.pdf",
     "count": 65,
-    "scored": 0,
-    "solutions": 0,
+    "scored": 65,
+    "solutions": 65,
     "discussions": 64,
     "marks": 100,
-    "data": "./cs-bank/cs-paper-2010-1.json"
+    "data": "./cs-bank/cs-paper-2010-1.json",
+    "sourceKeys": 0,
+    "reviewedKeys": 65,
+    "reviewedUnscored": 0
   },
   {
     "id": "cs-paper-2011-1",
@@ -64,10 +76,13 @@ export const csBankPapers = [
     "path": "./papers/cs/2011_CS.pdf",
     "count": 65,
     "scored": 65,
-    "solutions": 0,
+    "solutions": 65,
     "discussions": 63,
     "marks": 100,
-    "data": "./cs-bank/cs-paper-2011-1.json"
+    "data": "./cs-bank/cs-paper-2011-1.json",
+    "sourceKeys": 65,
+    "reviewedKeys": 0,
+    "reviewedUnscored": 0
   },
   {
     "id": "cs-paper-2012-1",
@@ -78,10 +93,13 @@ export const csBankPapers = [
     "path": "./papers/cs/2012_CS.pdf",
     "count": 65,
     "scored": 65,
-    "solutions": 0,
+    "solutions": 65,
     "discussions": 64,
     "marks": 100,
-    "data": "./cs-bank/cs-paper-2012-1.json"
+    "data": "./cs-bank/cs-paper-2012-1.json",
+    "sourceKeys": 65,
+    "reviewedKeys": 0,
+    "reviewedUnscored": 0
   },
   {
     "id": "cs-paper-2013-1",
@@ -92,10 +110,13 @@ export const csBankPapers = [
     "path": "./papers/cs/2013_CS.pdf",
     "count": 65,
     "scored": 65,
-    "solutions": 0,
+    "solutions": 65,
     "discussions": 63,
     "marks": 100,
-    "data": "./cs-bank/cs-paper-2013-1.json"
+    "data": "./cs-bank/cs-paper-2013-1.json",
+    "sourceKeys": 65,
+    "reviewedKeys": 0,
+    "reviewedUnscored": 0
   },
   {
     "id": "cs-paper-2014-1",
@@ -109,7 +130,10 @@ export const csBankPapers = [
     "solutions": 0,
     "discussions": 65,
     "marks": 100,
-    "data": "./cs-bank/cs-paper-2014-1.json"
+    "data": "./cs-bank/cs-paper-2014-1.json",
+    "sourceKeys": 65,
+    "reviewedKeys": 0,
+    "reviewedUnscored": 0
   },
   {
     "id": "cs-paper-2014-2",
@@ -123,7 +147,10 @@ export const csBankPapers = [
     "solutions": 0,
     "discussions": 63,
     "marks": 100,
-    "data": "./cs-bank/cs-paper-2014-2.json"
+    "data": "./cs-bank/cs-paper-2014-2.json",
+    "sourceKeys": 65,
+    "reviewedKeys": 0,
+    "reviewedUnscored": 0
   },
   {
     "id": "cs-paper-2014-3",
@@ -137,7 +164,10 @@ export const csBankPapers = [
     "solutions": 0,
     "discussions": 65,
     "marks": 100,
-    "data": "./cs-bank/cs-paper-2014-3.json"
+    "data": "./cs-bank/cs-paper-2014-3.json",
+    "sourceKeys": 65,
+    "reviewedKeys": 0,
+    "reviewedUnscored": 0
   },
   {
     "id": "cs-paper-2015-1",
@@ -151,7 +181,10 @@ export const csBankPapers = [
     "solutions": 0,
     "discussions": 65,
     "marks": 100,
-    "data": "./cs-bank/cs-paper-2015-1.json"
+    "data": "./cs-bank/cs-paper-2015-1.json",
+    "sourceKeys": 65,
+    "reviewedKeys": 0,
+    "reviewedUnscored": 0
   },
   {
     "id": "cs-paper-2015-2",
@@ -165,7 +198,10 @@ export const csBankPapers = [
     "solutions": 0,
     "discussions": 64,
     "marks": 100,
-    "data": "./cs-bank/cs-paper-2015-2.json"
+    "data": "./cs-bank/cs-paper-2015-2.json",
+    "sourceKeys": 65,
+    "reviewedKeys": 0,
+    "reviewedUnscored": 0
   },
   {
     "id": "cs-paper-2015-3",
@@ -179,7 +215,10 @@ export const csBankPapers = [
     "solutions": 0,
     "discussions": 63,
     "marks": 100,
-    "data": "./cs-bank/cs-paper-2015-3.json"
+    "data": "./cs-bank/cs-paper-2015-3.json",
+    "sourceKeys": 65,
+    "reviewedKeys": 0,
+    "reviewedUnscored": 0
   },
   {
     "id": "cs-paper-2016-1",
@@ -193,7 +232,10 @@ export const csBankPapers = [
     "solutions": 0,
     "discussions": 65,
     "marks": 100,
-    "data": "./cs-bank/cs-paper-2016-1.json"
+    "data": "./cs-bank/cs-paper-2016-1.json",
+    "sourceKeys": 65,
+    "reviewedKeys": 0,
+    "reviewedUnscored": 0
   },
   {
     "id": "cs-paper-2016-2",
@@ -207,7 +249,10 @@ export const csBankPapers = [
     "solutions": 0,
     "discussions": 64,
     "marks": 100,
-    "data": "./cs-bank/cs-paper-2016-2.json"
+    "data": "./cs-bank/cs-paper-2016-2.json",
+    "sourceKeys": 65,
+    "reviewedKeys": 0,
+    "reviewedUnscored": 0
   },
   {
     "id": "cs-paper-2017-1",
@@ -221,7 +266,10 @@ export const csBankPapers = [
     "solutions": 0,
     "discussions": 65,
     "marks": 100,
-    "data": "./cs-bank/cs-paper-2017-1.json"
+    "data": "./cs-bank/cs-paper-2017-1.json",
+    "sourceKeys": 65,
+    "reviewedKeys": 0,
+    "reviewedUnscored": 0
   },
   {
     "id": "cs-paper-2017-2",
@@ -235,7 +283,10 @@ export const csBankPapers = [
     "solutions": 0,
     "discussions": 65,
     "marks": 100,
-    "data": "./cs-bank/cs-paper-2017-2.json"
+    "data": "./cs-bank/cs-paper-2017-2.json",
+    "sourceKeys": 65,
+    "reviewedKeys": 0,
+    "reviewedUnscored": 0
   },
   {
     "id": "cs-paper-2018-1",
@@ -249,7 +300,10 @@ export const csBankPapers = [
     "solutions": 0,
     "discussions": 65,
     "marks": 100,
-    "data": "./cs-bank/cs-paper-2018-1.json"
+    "data": "./cs-bank/cs-paper-2018-1.json",
+    "sourceKeys": 65,
+    "reviewedKeys": 0,
+    "reviewedUnscored": 0
   },
   {
     "id": "cs-paper-2019-1",
@@ -263,7 +317,10 @@ export const csBankPapers = [
     "solutions": 0,
     "discussions": 65,
     "marks": 100,
-    "data": "./cs-bank/cs-paper-2019-1.json"
+    "data": "./cs-bank/cs-paper-2019-1.json",
+    "sourceKeys": 65,
+    "reviewedKeys": 0,
+    "reviewedUnscored": 0
   },
   {
     "id": "cs-paper-2020-1",
@@ -277,7 +334,10 @@ export const csBankPapers = [
     "solutions": 0,
     "discussions": 64,
     "marks": 100,
-    "data": "./cs-bank/cs-paper-2020-1.json"
+    "data": "./cs-bank/cs-paper-2020-1.json",
+    "sourceKeys": 65,
+    "reviewedKeys": 0,
+    "reviewedUnscored": 0
   },
   {
     "id": "cs-paper-2021-1",
@@ -291,7 +351,10 @@ export const csBankPapers = [
     "solutions": 2,
     "discussions": 65,
     "marks": 100,
-    "data": "./cs-bank/cs-paper-2021-1.json"
+    "data": "./cs-bank/cs-paper-2021-1.json",
+    "sourceKeys": 65,
+    "reviewedKeys": 0,
+    "reviewedUnscored": 0
   },
   {
     "id": "cs-paper-2021-2",
@@ -305,7 +368,10 @@ export const csBankPapers = [
     "solutions": 0,
     "discussions": 64,
     "marks": 100,
-    "data": "./cs-bank/cs-paper-2021-2.json"
+    "data": "./cs-bank/cs-paper-2021-2.json",
+    "sourceKeys": 65,
+    "reviewedKeys": 0,
+    "reviewedUnscored": 0
   },
   {
     "id": "cs-paper-2022-1",
@@ -319,7 +385,10 @@ export const csBankPapers = [
     "solutions": 0,
     "discussions": 65,
     "marks": 100,
-    "data": "./cs-bank/cs-paper-2022-1.json"
+    "data": "./cs-bank/cs-paper-2022-1.json",
+    "sourceKeys": 65,
+    "reviewedKeys": 0,
+    "reviewedUnscored": 0
   },
   {
     "id": "cs-paper-2023-1",
@@ -333,7 +402,10 @@ export const csBankPapers = [
     "solutions": 0,
     "discussions": 65,
     "marks": 100,
-    "data": "./cs-bank/cs-paper-2023-1.json"
+    "data": "./cs-bank/cs-paper-2023-1.json",
+    "sourceKeys": 65,
+    "reviewedKeys": 0,
+    "reviewedUnscored": 0
   },
   {
     "id": "cs-paper-2024-1",
@@ -347,7 +419,10 @@ export const csBankPapers = [
     "solutions": 0,
     "discussions": 64,
     "marks": 100,
-    "data": "./cs-bank/cs-paper-2024-1.json"
+    "data": "./cs-bank/cs-paper-2024-1.json",
+    "sourceKeys": 65,
+    "reviewedKeys": 0,
+    "reviewedUnscored": 0
   },
   {
     "id": "cs-paper-2024-2",
@@ -361,7 +436,10 @@ export const csBankPapers = [
     "solutions": 0,
     "discussions": 65,
     "marks": 100,
-    "data": "./cs-bank/cs-paper-2024-2.json"
+    "data": "./cs-bank/cs-paper-2024-2.json",
+    "sourceKeys": 65,
+    "reviewedKeys": 0,
+    "reviewedUnscored": 0
   },
   {
     "id": "cs-paper-2025-1",
@@ -375,7 +453,10 @@ export const csBankPapers = [
     "solutions": 0,
     "discussions": 65,
     "marks": 100,
-    "data": "./cs-bank/cs-paper-2025-1.json"
+    "data": "./cs-bank/cs-paper-2025-1.json",
+    "sourceKeys": 65,
+    "reviewedKeys": 0,
+    "reviewedUnscored": 0
   },
   {
     "id": "cs-paper-2025-2",
@@ -389,7 +470,10 @@ export const csBankPapers = [
     "solutions": 0,
     "discussions": 65,
     "marks": 100,
-    "data": "./cs-bank/cs-paper-2025-2.json"
+    "data": "./cs-bank/cs-paper-2025-2.json",
+    "sourceKeys": 65,
+    "reviewedKeys": 0,
+    "reviewedUnscored": 0
   },
   {
     "id": "cs-paper-2026-1",
@@ -403,7 +487,10 @@ export const csBankPapers = [
     "solutions": 65,
     "discussions": 64,
     "marks": 100,
-    "data": "./cs-bank/cs-paper-2026-1.json"
+    "data": "./cs-bank/cs-paper-2026-1.json",
+    "sourceKeys": 65,
+    "reviewedKeys": 0,
+    "reviewedUnscored": 0
   },
   {
     "id": "cs-paper-2026-2",
@@ -417,6 +504,9 @@ export const csBankPapers = [
     "solutions": 65,
     "discussions": 65,
     "marks": 100,
-    "data": "./cs-bank/cs-paper-2026-2.json"
+    "data": "./cs-bank/cs-paper-2026-2.json",
+    "sourceKeys": 65,
+    "reviewedKeys": 0,
+    "reviewedUnscored": 0
   }
 ];
