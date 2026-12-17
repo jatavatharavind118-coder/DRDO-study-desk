@@ -1,3 +1,5 @@
+import {setupRoutines,startStudyClock,totalStudyMinutes,trackedDays} from './revision-routines.js?v=20261217-ui2';
+import {enhanceDashboard} from './desk-layout.js?v=20261217-ui2';
 import {setupThemePicker} from './theme-picker.js?v=20261130-theme1';
 import {nativeQuestionCard,nativeQuestionBrowser,nativePrompt,nativeSolution,nativeChoiceFigure,nativeChoices} from './me-question-view.js?v=20261130-allpapers1';
 import {richText,legacyFormula} from './me-typeset.js';
@@ -74,8 +76,8 @@ const main = document.querySelector('#main');
 const nav = document.querySelector('#nav');
 
 function save() {
-  try { localStorage.setItem(storageKey, JSON.stringify(state)); }
-  catch { toast('This browser could not save your changes.'); }
+  try { localStorage.setItem(storageKey, JSON.stringify(state)); return true; }
+  catch { toast('This browser could not save your changes.'); return false; }
 }
 function toast(message) {
   const target = document.querySelector('#toast');
@@ -101,7 +103,7 @@ const button = (action,text,secondary=false,extra='') => '<button class="btn'+(s
 const currentTopic = route => filters[route] || '';
 const topicSelect = route => '<label class="field">Topic<select id="topic-filter"><option value="">All topics</option>'+topics.map(t=>'<option value="'+t.id+'" '+(currentTopic(route)===t.id?'selected':'')+'>'+t.name+'</option>').join('')+'</select></label>';
 const matchTopic = item => !currentTopic(active) || currentTopic(active)===item.topic;
-const minutes = day => state.logs[day]?.minutes || 0;
+const minutes = day => totalStudyMinutes(state,day);
 const attempts = day => state.attempts[day] || {};
 const accuracy = day => {
   const values=Object.values(attempts(day));
@@ -315,10 +317,10 @@ function progress() {
   const delta=now!==null&&yesterday!==null?(now-yesterday>=0?'+':'')+(now-yesterday)+' pp vs yesterday':'Compare once you have practice on both days';
   const days=Array.from({length:7},(_,i)=>dayOffset(i-6));
   const maximum=Math.max(1,...days.map(minutes));
-  const logDays=[...new Set([...Object.keys(state.logs),...Object.keys(state.attempts),...Object.values(state.solved)])].sort().reverse();
-  return section('Daily progress','Track your improvements and give today’s study a rating out of ten.')+
+  const logDays=[...new Set([...trackedDays(),...Object.keys(state.logs),...Object.keys(state.attempts),...Object.values(state.solved)])].sort().reverse();
+  return section('Daily progress','Study time saves automatically while this website is visible. Add extra offline study below and rate your day.')+
     '<div class="stats">'+stat('Time studied',minutes(date)+' min','Today')+stat('Practice accuracy',now===null?'—':now+'%',delta)+stat('Worked PYQs completed',solvedOn(date),'Today')+'</div>'+
-    '<div class="two"><form class="card" id="log-form"><h2>Log today · '+dateLabel(date)+'</h2><div class="toolbar"><label class="field">Study minutes<input name="minutes" type="number" min="0" max="1440" required value="'+(log.minutes ?? '')+'"></label><label class="field">Your rating / 10<input name="rating" type="number" min="1" max="10" required value="'+(log.rating ?? '')+'"></label></div><label class="field">What improved today?<textarea name="note" maxlength="500">'+escape(log.note)+'</textarea></label><div class="actions"><button class="btn" type="submit">Save daily log</button></div></form>'+
+    '<div class="two"><form class="card" id="log-form"><h2>Log today · '+dateLabel(date)+'</h2><div class="toolbar"><label class="field">Additional offline minutes<input name="minutes" type="number" min="0" max="1440" required value="'+(log.minutes ?? '')+'"></label><label class="field">Your rating / 10<input name="rating" type="number" min="1" max="10" required value="'+(log.rating ?? '')+'"></label></div><label class="field">What improved today?<textarea name="note" maxlength="500">'+escape(log.note)+'</textarea></label><div class="actions"><button class="btn" type="submit">Save daily log</button></div></form>'+
     '<div class="card"><h2>Last seven days</h2><p class="sub">Study minutes logged</p><div class="bars" aria-label="Study minutes by day">'+days.map(day=>'<div><strong>'+minutes(day)+'</strong><i aria-hidden="true"><b style="height:'+Math.round(100*minutes(day)/maximum)+'%"></b></i><span>'+day.slice(8)+'</span></div>').join('')+'</div><h3 class="section">Daily history</h3>'+ (logDays.length?logDays.slice(0,30).map(day=>'<div class="log-row"><strong>'+dateLabel(day)+'</strong><span>'+minutes(day)+' min · '+(state.logs[day]?.rating?state.logs[day].rating+'/10':'No rating')+' · '+(accuracy(day)===null?'No quiz':accuracy(day)+'% quiz')+'</span>'+(state.logs[day]?.note?'<p class="meta">'+escape(state.logs[day].note)+'</p>':'')+'</div>').join(''):'<p class="sub">Your activity will appear here.</p>')+'</div></div>'+
     '<p class="notice">Progress, ratings and study notes are saved in this browser. Quiz accuracy uses your latest answer for each question that day.</p>';
 }
@@ -359,6 +361,7 @@ function mockPage() {
     '<div class="actions">'+(mock.index?button('mock-prev','Previous',true):'')+button('mock-next',mock.index===mock.items.length-1?'Finish interview':'Next question')+button('mock-erase','Erase',true)+ (mock.index<mock.items.length-1?button('mock-finish','Finish early',true):'')+'</div></article>';
 }
 
+setupRoutines(main,{state,save});startStudyClock(main);
 const topicStudy=setupTopicStudy(main,{state,save,today,escape});
 const series=setupExamSeries(main,{state,save,escape,section,ext,archiveLink,draw,...(isME?{tests:meExamSeries,discipline:'ME',nativePrompt,nativeSolution,nativeChoiceFigure,nativeChoices,richText}:{})});
 const pages={'gate-tests':()=>series.render('gate'),'isro-tests':()=>series.render('isro'),aptitude:aptitudeStudy.render,'topic-lessons':topicStudy.render,'topic-quizzes':topicStudy.render,'topic-matching':topicStudy.render,'topic-plan':topicStudy.render,dashboard,roadmap,progress,gate:()=>pyq('gate'),isro:()=>pyq('isro'),drdo:()=>pyq('drdo'),practice,theory:()=>studyPage(false),formulas:()=>studyPage(true),revision,interview:interviewPage,mock:mockPage};
@@ -372,6 +375,7 @@ function draw() {
   main.innerHTML=pages[active]();
   if(active==='dashboard')main.insertAdjacentHTML('beforeend',dailyGoalMarkup());
   if(isME) adaptMechanicalLabels();
+  if(active==='dashboard')enhanceDashboard(main);else main.classList.remove('desk-dashboard');
   applyFormulaSearch();
   series.tick();
   updateClock();

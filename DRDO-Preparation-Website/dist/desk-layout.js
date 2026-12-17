@@ -1,0 +1,36 @@
+import {automaticMinutes,localDay} from './revision-routines.js?v=20261217-ui2';
+const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+export function mobileSection(hash){const route=hash.replace(/^#/,'').split('/')[0]||'dashboard';return route==='dashboard'?'home':route.startsWith('topic-')?'study':route==='gate'||route==='gate-tests'?'papers':route==='revision'||route==='cs-review'?'review':'menu';}
+export function goalProgress(value,target){const current=Math.max(0,Number(value)||0),total=Math.max(1,Number(target)||1);return {current,total,percent:Math.min(100,Math.round(current/total*100))};}
+export function goalTrack(label,value,target,unit){const g=goalProgress(value,target);return `<div class="daily-track"><div><span>${escape(label)}</span><strong>${g.current} <span>/ ${g.total} ${escape(unit)}</span></strong></div><progress max="${g.total}" value="${Math.min(g.current,g.total)}" aria-label="${escape(label)}">${g.percent}%</progress></div>`;}
+// Enhance the common dashboard structure without changing or duplicating stored progress.
+export function enhanceDashboard(main){
+ const hero=main.querySelector('.hero');main.classList.toggle('desk-dashboard',!!hero);if(!hero)return;
+ hero.querySelector('h1').textContent='Ready for today?';const statCaption=main.querySelector('.stat>span:last-child');if(statCaption)statCaption.textContent='Automatic + offline study';hero.querySelector('.sub').textContent='Your study plan, progress and revision — one step at a time.';
+ const actions=hero.querySelector('.actions'),plan=actions?.querySelector('[href="#topic-plan"]'),papers=actions?.querySelector('[href="#gate"]');
+ if(actions&&plan&&papers){plan.className='btn';plan.textContent='What to study today';papers.className='btn secondary';papers.textContent='Practise past questions';actions.replaceChildren(plan,papers);}
+ const stat=main.querySelector('.stat strong');if(stat)stat.dataset.manual=Math.max(0,(parseFloat(stat.textContent)||0)-automaticMinutes(localDay()));
+ const goals=main.querySelector('#daily-goal-form,#cs-goal-form');if(goals&&!goals.closest('.dashboard-goals')){
+  const section=goals.closest('section'),summary=section.querySelector('.sub');section.classList.add('dashboard-goals');section.classList.remove('section');
+  const nums=(summary?.textContent.match(/\d+/g)||[]).map(Number);
+  if(nums.length>=4){const tracks=document.createElement('div');tracks.className='daily-tracks';tracks.dataset.manual=stat?.dataset.manual||'0';tracks.innerHTML=goalTrack('Study time',nums[0],nums[1],'min')+goalTrack('Practice',nums[2],nums[3],'questions');summary.replaceWith(tracks);}
+  const details=document.createElement('details');details.className='goal-editor';const toggle=document.createElement('summary');toggle.textContent='Edit daily goals';details.append(toggle,goals);section.append(details);
+  const timer=document.createElement('p');timer.className='meta auto-time';timer.dataset.autoTime='';timer.textContent='Study timer running · saves automatically';section.prepend(timer);const stats=main.querySelector('.stats');stats?.after(section);
+ }
+}
+export function setupMobileNavigation(){
+ if(document.querySelector('.mobile-nav'))return;
+ const sidebar=document.querySelector('#sidebar'),workspace=document.querySelector('.workspace'),menu=document.querySelector('#menu');if(!sidebar||!workspace||!menu)return;
+ const mobile=matchMedia('(max-width:700px)');let previous=null,opened=false;
+ const bar=document.createElement('nav');bar.className='mobile-nav';bar.setAttribute('aria-label','Quick navigation');
+ bar.innerHTML=[['home','dashboard','⊞','Home'],['study','topic-plan','☷','Study'],['papers','gate','◇','Papers'],['review','revision','↻','Review']].map(([id,route,icon,label])=>`<a href="#${route}" data-mobile="${id}"><span aria-hidden="true">${icon}</span><span>${label}</span></a>`).join('')+'<button type="button" data-mobile="menu" aria-controls="sidebar" aria-expanded="false"><span aria-hidden="true">☰</span><span>Menu</span></button>';
+ const more=bar.querySelector('button'),backdrop=document.createElement('button');backdrop.type='button';backdrop.className='nav-backdrop';backdrop.hidden=true;backdrop.setAttribute('aria-label','Close navigation');backdrop.tabIndex=-1;
+ const closeButton=document.createElement('button');closeButton.type='button';closeButton.className='sidebar-close';closeButton.innerHTML='Close menu <span aria-hidden="true">×</span>';sidebar.prepend(closeButton);document.body.append(backdrop,bar);
+ function close(restore=true){const wasOpen=opened;opened=false;sidebar.classList.remove('open');document.body.classList.remove('nav-open');backdrop.hidden=true;workspace.inert=false;bar.inert=false;menu.setAttribute('aria-expanded','false');more.setAttribute('aria-expanded','false');sidebar.removeAttribute('role');sidebar.removeAttribute('aria-modal');if(wasOpen&&restore&&previous?.isConnected)previous.focus();}
+ function open(){if(!mobile.matches)return;previous=document.activeElement;opened=true;sidebar.classList.add('open');document.body.classList.add('nav-open');backdrop.hidden=false;workspace.inert=true;bar.inert=true;menu.setAttribute('aria-expanded','true');more.setAttribute('aria-expanded','true');sidebar.setAttribute('role','dialog');sidebar.setAttribute('aria-modal','true');closeButton.focus();}
+ menu.addEventListener('click',ev=>{ev.preventDefault();ev.stopImmediatePropagation();opened?close():open();},true);
+ more.addEventListener('click',()=>opened?close():open());closeButton.addEventListener('click',()=>close());backdrop.addEventListener('click',()=>close());
+ sidebar.addEventListener('keydown',ev=>{if(!opened)return;if(ev.key==='Escape'){ev.preventDefault();close();return;}if(ev.key!=='Tab')return;const elements=[...sidebar.querySelectorAll('a[href],button:not([disabled]),input,select,[tabindex="0"]')].filter(el=>el.getClientRects().length);const first=elements[0],last=elements.at(-1);if(ev.shiftKey&&document.activeElement===first){ev.preventDefault();last.focus();}else if(!ev.shiftKey&&document.activeElement===last){ev.preventDefault();first.focus();}});
+ function sync(){const wasOpen=opened;close(false);if(wasOpen)document.querySelector('#main')?.focus({preventScroll:true});const active=mobileSection(location.hash);for(const el of bar.querySelectorAll('[data-mobile]')){if(el.tagName==='A'&&el.dataset.mobile===active)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');}document.body.classList.toggle('has-mobile-nav',!document.body.classList.contains('branch-picker'));}
+ window.addEventListener('hashchange',sync);mobile.addEventListener('change',()=>close());sync();
+}
