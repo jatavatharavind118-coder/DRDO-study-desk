@@ -1,4 +1,4 @@
-import {automaticMinutes,localDay} from './revision-routines.js?v=20261217-reference6';
+import {automaticMinutes,localDay} from './revision-routines.js?v=20261217-interview7';
 const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function mobileSection(hash){const route=hash.replace(/^#/,'').split('/')[0]||'dashboard';return route==='dashboard'?'home':route.startsWith('topic-')?'study':['gate','gate-tests','isro','isro-tests','drdo','cs-archive'].includes(route)?'papers':route==='revision'||route==='cs-review'?'review':'menu';}
 export function goalProgress(value,target){const current=Math.max(0,Number(value)||0),total=Math.max(1,Number(target)||1);return {current,total,percent:Math.min(100,Math.round(current/total*100))};}
@@ -32,7 +32,7 @@ export function setupMobileNavigation(){
  more.addEventListener('click',()=>opened?close():open());closeButton.addEventListener('click',()=>close());backdrop.addEventListener('click',()=>close());
  sidebar.addEventListener('keydown',ev=>{if(!opened)return;if(ev.key==='Escape'){ev.preventDefault();close();return;}if(ev.key!=='Tab')return;const elements=[...sidebar.querySelectorAll('a[href],button:not([disabled]),input,select,[tabindex="0"]')].filter(el=>el.getClientRects().length);const first=elements[0],last=elements.at(-1);if(ev.shiftKey&&document.activeElement===first){ev.preventDefault();last.focus();}else if(!ev.shiftKey&&document.activeElement===last){ev.preventDefault();first.focus();}});
  function sync(){const wasOpen=opened;close(false);if(wasOpen)document.querySelector('#main')?.focus({preventScroll:true});const active=mobileSection(location.hash);for(const el of bar.querySelectorAll('[data-mobile]')){if(el.tagName==='A'&&el.dataset.mobile===active)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');}document.body.classList.toggle('has-mobile-nav',!document.body.classList.contains('branch-picker'));}
- const main=document.querySelector('#main');if(main){const refresh=()=>{enhanceStudyPages(main);enhancePaperPages(main);enhanceOverviewPages(main);enhanceReferencePages(main);};new MutationObserver(refresh).observe(main,{childList:true});refresh();}
+ const main=document.querySelector('#main');if(main){const refresh=()=>{enhanceStudyPages(main);enhancePaperPages(main);enhanceOverviewPages(main);enhanceReferencePages(main);enhanceInterviewPages(main);};new MutationObserver(refresh).observe(main,{childList:true});refresh();}
  window.addEventListener('hashchange',sync);mobile.addEventListener('change',()=>close());sync();
 }
 
@@ -75,4 +75,11 @@ export function enhanceReferencePages(main,hash=location.hash){
  const route=hash.replace(/^#/,'').split('/')[0],enabled=['theory','formulas'].includes(route);
  main.classList.toggle('desk-reference',enabled);if(!enabled)return;main.dataset.referencePage=route;
  if(!main.querySelector('.reference-tabs')){const heading=main.querySelector(':scope>.heading,:scope>h1');if(heading){const nav=document.createElement('nav');nav.className='reference-tabs';nav.setAttribute('aria-label','Study reference');nav.innerHTML=[['theory','Theory notes'],['formulas','Formula revision'],['topic-lessons','Topic lessons']].map(([id,label])=>`<a href="#${id}" ${route===id?'aria-current="page"':''}>${label}</a>`).join('');heading.after(nav);}}
+}
+
+export function enhanceInterviewPages(main,hash=location.hash){
+ const route=hash.replace(/^#/,'').split('/')[0],enabled=['interview','mock'].includes(route);
+ main.classList.toggle('desk-interview',enabled);if(!enabled)return;main.dataset.interviewPage=route;
+ if(!main.querySelector('.interview-tabs')){const heading=main.querySelector(':scope>.heading,:scope>h1');if(heading){const nav=document.createElement('nav');nav.className='interview-tabs';nav.setAttribute('aria-label','Interview practice');nav.innerHTML=[['interview','Interview prep'],['mock','Mock interview'],['topic-lessons','Topic lessons']].map(([id,label])=>`<a href="#${id}" ${route===id?'aria-current="page"':''}>${label}</a>`).join('');heading.after(nav);}}
+ const clock=main.querySelector('#mock-clock');if(clock){clock.setAttribute('role','timer');clock.setAttribute('aria-label','Time remaining');const meta=clock.closest('.meta'),numbers=meta.textContent.match(/Question (\d+) of (\d+)/);if(numbers&&!main.querySelector('.mock-progress')){const bar=document.createElement('progress');bar.className='mock-progress';bar.max=Number(numbers[2]);bar.value=Number(numbers[1]);bar.setAttribute('aria-label','Interview question progress');meta.after(bar);}}
 }
