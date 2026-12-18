@@ -1,12 +1,12 @@
-import {setupRoutines,startStudyClock,totalStudyMinutes,trackedDays,automaticMinutes} from './revision-routines.js?v=20261218-gateblitzz3';
-import {enhanceDashboard} from './desk-layout.js?v=20261218-gateblitzz3';
-import {csRoutes,csNavigation,csDashboard} from './cs-desk-view.js?v=20261218-gateblitzz3';
+import {setupRoutines,startStudyClock,totalStudyMinutes,trackedDays,automaticMinutes} from './revision-routines.js?v=20261218-gateblitzz4';
+import {enhanceDashboard} from './desk-layout.js?v=20261218-gateblitzz4';
+import {csRoutes,csNavigation,csDashboard} from './cs-desk-view.js?v=20261218-gateblitzz4';
 import {setupCSPapers} from './cs-paper-study.js?v=20261217-csbank4';
 import {storageKey,profileName,leaveDesk} from './desk-profile.js?v=20261216-cs1';
 import {csSubjects} from './cs-content.js';
 import {csPapers} from './cs-papers.js';
 import {setupTopicStudy} from './topic-study.js?v=20261216-cs1';
-import {setupThemePicker} from './theme-picker.js?v=20261218-themeicon1';
+import {setupThemePicker} from './theme-picker.js?v=20261218-themeicon2';
 const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 let state;try{state=JSON.parse(localStorage.getItem(storageKey)||'{}');}catch{state={};}
@@ -33,7 +33,6 @@ function updateTimer(){const target=document.querySelector('#cs-timer');if(!targ
 nav.innerHTML=csNavigation(profileName);
 document.querySelector('.brand').innerHTML='<img class="gateblitzz-logo" src="./assets/gateblitzz.png" width="1254" height="1254" alt=""><span>GATEBlitzz<small>GATE CS</small></span>';
 document.querySelector('#cs-switch').onclick=leaveDesk;
-document.querySelector('.desk-theme').addEventListener('click',()=>{state.dark=!state.dark;});
 const background=document.querySelector('#background');setupThemePicker({state,save,toast:message=>document.querySelector('#toast').textContent=message,backgroundInput:background});
 document.querySelector('#menu').onclick=()=>{const open=document.querySelector('#sidebar').classList.toggle('open');document.querySelector('#menu').setAttribute('aria-expanded',open);};
 main.addEventListener('submit',e=>{if(!['cs-paper-form','cs-log','cs-goal-form'].includes(e.target.id))return;e.preventDefault();const data=new FormData(e.target);if(e.target.id==='cs-goal-form'){state.goals??={};state.goals[today()]={minutes:Number(data.get('minutes')),questions:Number(data.get('questions'))};save();route();document.querySelector('#toast').textContent='Daily goals saved.';return;}if(e.target.id==='cs-log'){state.logs[today()]={minutes:Number(data.get('minutes')),notes:data.get('notes')};}else{const id=e.target.dataset.id;state.paperWork[id]={...state.paperWork[id],session:data.get('session'),responses:data.get('responses'),notes:data.get('notes'),completed:data.get('completed')==='on'};}save();if(e.target.id==='cs-log')route();document.querySelector('#toast').textContent='Saved';});
