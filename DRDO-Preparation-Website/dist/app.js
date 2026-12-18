@@ -1,5 +1,5 @@
-import {setupRoutines,startStudyClock,totalStudyMinutes,trackedDays} from './revision-routines.js?v=20261217-welcome9';
-import {enhanceDashboard} from './desk-layout.js?v=20261217-welcome9';
+import {setupRoutines,startStudyClock,totalStudyMinutes,trackedDays} from './revision-routines.js?v=20261218-gateblitzz1';
+import {enhanceDashboard} from './desk-layout.js?v=20261218-gateblitzz1';
 import {setupThemePicker} from './theme-picker.js?v=20261130-theme1';
 import {nativeQuestionCard,nativeQuestionBrowser,nativePrompt,nativeSolution,nativeChoiceFigure,nativeChoices} from './me-question-view.js?v=20261130-allpapers1';
 import {richText,legacyFormula} from './me-typeset.js';
@@ -125,7 +125,7 @@ function countdown() {
 }
 function dashboard() {
   const date=today(), score=accuracy(date), completed=Object.keys(state.done).length;
-  return '<section class="hero"><div><p class="eyebrow">GATE 2027 · Electronics &amp; Communication</p><h1>Your GATE ECE Study Desk</h1><p class="sub">Work through past questions, study the theory behind them, and track your preparation each day.</p><div class="actions">'+link('gate','Open GATE PYQs')+link('topic-lessons','Study by topic',true)+link('topic-plan','What to study today',true)+link('practice','Start practice',true)+'</div></div>'+countdown()+'</section>'+
+  return '<section class="hero"><div><p class="eyebrow">GATE 2027 · Electronics &amp; Communication</p><h1>Your GATEBlitzz · GATE ECE</h1><p class="sub">Work through past questions, study the theory behind them, and track your preparation each day.</p><div class="actions">'+link('gate','Open GATE PYQs')+link('topic-lessons','Study by topic',true)+link('topic-plan','What to study today',true)+link('practice','Start practice',true)+'</div></div>'+countdown()+'</section>'+
     '<div class="stats">'+stat('Study time today',minutes(date)+' min','Logged study time')+
     stat('Practice accuracy',score===null?'—':score+'%',Object.keys(attempts(date)).length+' distinct questions today')+
     stat('Roadmap progress',completed+' / '+topics.length,'Subjects marked complete')+'</div>'+
@@ -370,8 +370,8 @@ function draw() {
     if (link.hash==='#'+active) link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
   }
-  document.querySelector('#breadcrumb').textContent='Study desk / '+routes[active][1];
-  document.title=routes[active][1]+' · GATE ECE Study Desk';
+  document.querySelector('#breadcrumb').textContent='GATEBlitzz / '+routes[active][1];
+  document.title=routes[active][1]+' · GATEBlitzz · GATE ECE';
   main.innerHTML=pages[active]();
   if(active==='dashboard')main.insertAdjacentHTML('beforeend',dailyGoalMarkup());
   if(isME) adaptMechanicalLabels();
@@ -393,9 +393,9 @@ function route() {
   main.focus({preventScroll:true});
 }
 
-document.querySelector('.brand').innerHTML='<span class="brand-icon" aria-hidden="true">'+(isME?'⚙':'∿')+'</span><span>GATE '+(isME?'ME':'ECE')+'<small>STUDY DESK</small></span>';
+document.querySelector('.brand').innerHTML='<img class="gateblitzz-logo" src="./assets/gateblitzz.png" width="1254" height="1254" alt=""><span>GATEBlitzz<small>GATE '+(isME?'ME':'ECE')+'</small></span>';
 nav.innerHTML=groups.map(([name,ids])=>'<div class="nav-group"><p class="nav-label">'+name+'</p>'+ids.map(id=>'<a class="nav-link" href="#'+id+'"><span aria-hidden="true">'+routes[id][0]+'</span>'+routes[id][1]+'</a>').join('')+'</div>').join('');
-nav.insertAdjacentHTML('beforeend','<div class="nav-group"><p class="nav-label">Your desk</p><p class="profile-label"></p><button class="nav-link desk-switch" type="button">Switch Branch / Profile</button><button class="nav-link desk-theme" type="button">Toggle light / dark</button></div>');
+nav.insertAdjacentHTML('beforeend','<div class="nav-group"><p class="nav-label">Your desk</p><p class="profile-label"></p><button class="nav-link desk-switch" type="button">Switch branch</button><button class="nav-link desk-theme" type="button">Toggle light / dark</button></div>');
 setupDeskControls();
 applyBackground(state.background);
 document.querySelector('#background').addEventListener('input',event=>{state.background=event.target.value;applyBackground(state.background);save();});
@@ -516,7 +516,7 @@ window.addEventListener('pageshow',()=>{clearInterval(mockClock);mockClock=setIn
 setInterval(()=>{if(active==='dashboard') {const panel=document.querySelector('.countdown');if(panel) panel.outerHTML=countdown();}},60000);
 
 function adaptMechanicalLabels(){
- document.title=routes[active][1]+' · GATE ME Study Desk';
+ document.title=routes[active][1]+' · GATEBlitzz · GATE ME';
  const walker=document.createTreeWalker(main,NodeFilter.SHOW_TEXT);let node;
  while(node=walker.nextNode()){if(node.parentElement.closest('.me-lesson,.question,.lecture,.formula-card'))continue;node.textContent=node.textContent.replaceAll('Electronics & Communication','Mechanical Engineering').replaceAll('Electronics &amp; Communication','Mechanical Engineering').replaceAll('Your GATE ECE','Your GATE ME').replaceAll('ECE formula collection','ME formula collection').replaceAll('GATE EC','GATE ME').replaceAll('selected EC','selected ME').replaceAll('your EC','your ME').replaceAll('Electronics','Mechanical');}
  const search=main.querySelector('#formula-search');if(search)search.placeholder='Search, e.g. entropy, torsion, Reynolds or EOQ';
