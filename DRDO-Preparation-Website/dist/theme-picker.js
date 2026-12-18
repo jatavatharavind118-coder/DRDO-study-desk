@@ -31,7 +31,7 @@ export function setupThemePicker({state,save}){
  dialog.querySelectorAll('[data-preset]').forEach(button=>button.onclick=()=>{const p=presets.find(p=>p.id===button.dataset.preset);commit({preset:p.id,page:p.page,ink:p.ink,accent:p.accent});});
  dialog.querySelectorAll('[data-color]').forEach(input=>input.oninput=()=>commit({...current(),[input.dataset.color]:input.value,preset:'custom'}));
  dialog.querySelector('.theme-restore').onclick=()=>commit({preset:'default',page:'#ffffff',ink:'#18243a',accent:'#284fd2'});
- document.querySelector('.theme').insertAdjacentHTML('afterbegin','<button type="button" class="small open-theme-studio">✦ Customize theme</button>');
+ document.querySelector('.theme').insertAdjacentHTML('afterbegin','<button type="button" class="small open-theme-studio" aria-label="Customize theme" title="Customize theme"><span aria-hidden="true">✦</span></button>');
  document.querySelector('.open-theme-studio').onclick=open;
  const navButton=document.createElement('button');navButton.type='button';navButton.className='nav-link desk-custom-theme';navButton.textContent='✦ Customize theme';document.querySelector('.desk-theme').after(navButton);navButton.onclick=open;
  // Keep the existing quick controls in sync with the saved custom palette.

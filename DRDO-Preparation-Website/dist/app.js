@@ -1,6 +1,6 @@
-import {setupRoutines,startStudyClock,totalStudyMinutes,trackedDays} from './revision-routines.js?v=20261218-gateblitzz1';
-import {enhanceDashboard} from './desk-layout.js?v=20261218-gateblitzz1';
-import {setupThemePicker} from './theme-picker.js?v=20261130-theme1';
+import {setupRoutines,startStudyClock,totalStudyMinutes,trackedDays} from './revision-routines.js?v=20261218-gateblitzz2';
+import {enhanceDashboard} from './desk-layout.js?v=20261218-gateblitzz2';
+import {setupThemePicker} from './theme-picker.js?v=20261218-themeicon1';
 import {nativeQuestionCard,nativeQuestionBrowser,nativePrompt,nativeSolution,nativeChoiceFigure,nativeChoices} from './me-question-view.js?v=20261130-allpapers1';
 import {richText,legacyFormula} from './me-typeset.js';
 const {nativeGatePapers}=isME?await import('./me-native-gate.js?v=20261130-allpapers1'):{nativeGatePapers:[]};
