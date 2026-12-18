@@ -59,7 +59,7 @@ export function enhancePaperPages(main,hash=location.hash){
  const root=main.querySelector('.cs-paper')||main;
  if(!root.querySelector('.paper-mode-nav')){
   const heading=root.querySelector(':scope>.heading,:scope>h1');
-  if(heading){const nav=document.createElement('nav');nav.className='paper-mode-nav';nav.setAttribute('aria-label','Papers and tests');const modes=[['gate','GATE papers'],['gate-tests','GATE test series']];if(document.querySelector('#nav a[href="#isro"]'))modes.push(['isro','ISRO papers'],['isro-tests','ISRO test series'],['drdo','DRDO papers']);nav.innerHTML=modes.map(([id,label])=>`<a href="#${id}" ${route===id?'aria-current="page"':''}>${label}</a>`).join('');heading.after(nav);}
+  if(heading){const nav=document.createElement('nav');nav.className='paper-mode-nav';nav.setAttribute('aria-label','Papers and tests');const modes=[['gate','GATE papers'],['gate-tests','GATE test series']];for(const [id,label]of [['isro','ISRO papers'],['isro-tests','ISRO test series'],['drdo','DRDO papers']])if(document.querySelector('#nav a[href="#'+id+'"]'))modes.push([id,label]);nav.innerHTML=modes.map(([id,label])=>`<a href="#${id}" ${route===id?'aria-current="page"':''}>${label}</a>`).join('');heading.after(nav);}
  }
  for(const card of main.querySelectorAll(':scope>.two>.card,.exam-catalog>.card')){card.classList.add('paper-catalog-card');const action=card.querySelector('.actions>.btn');action?.classList.remove('secondary');}
 }
