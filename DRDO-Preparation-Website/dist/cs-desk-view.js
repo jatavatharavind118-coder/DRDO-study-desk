@@ -1,4 +1,4 @@
-import {totalStudyMinutes} from './revision-routines.js?v=20261218-gateblitzz4';
+import {totalStudyMinutes} from './revision-routines.js?v=20261218-auth1';
 import {csSubjects} from './cs-content.js';
 import {csBankPapers} from './cs-bank-index.js';
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

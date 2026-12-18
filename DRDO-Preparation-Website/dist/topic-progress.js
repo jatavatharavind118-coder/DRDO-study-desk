@@ -1,5 +1,5 @@
-import {curriculum,topicChecks,advancedChecks} from './desk-course.js?v=20261216-cs1';
-import {isME} from './desk-profile.js?v=20261216-cs1';
+import {curriculum,topicChecks,advancedChecks} from './desk-course.js?v=20261218-auth1';
+import {isME} from './desk-profile.js?v=20261218-auth1';
 
 
 export const topicKey = (subject,index) => subject.id+'-'+(index+1);
