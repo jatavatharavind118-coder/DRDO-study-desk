@@ -1,0 +1,4248 @@
+[
+  {
+    "id": "isro-cs-2023-a-q01",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 1,
+    "sourceNumber": 1,
+    "page": 1,
+    "section": "Part A · Computer Science",
+    "topic": "Algorithms",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "p    p\n1.   2Find the minimum spanning distance and\n     the corresponding number of edges for the\n     following graph\n\n\n\n\n\n      (a)   10, 3\n      (b)   11, 4\n       (c)   15, 4\n      (d)   28, 7",
+    "regions": [
+      {
+        "page": 1,
+        "top": 199.145,
+        "bottom": 453.544,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-1.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "B"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=1",
+      "keyPage": 1
+    },
+    "solution": {
+      "steps": [
+        "A spanning tree on five vertices must contain four edges. Apply Kruskal’s rule: consider edges in increasing weight and reject any edge that closes a cycle.",
+        "Choose AB=1, DE=2 and BE=3. BD=4 would close the B-D-E cycle, so reject it.",
+        "Choose BC=5 to attach C. All five vertices are connected with weight 1+2+3+5=11 and four edges: option B."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q02",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 2,
+    "sourceNumber": 2,
+    "page": 1,
+    "section": "Part A · Computer Science",
+    "topic": "Algorithms",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "2.   2Match the following :\n        (A) Floyd Warshall  (i)   shortest   path\n                             between   two\n                                   vertices\n        (B) Dijkstra            (ii)  single   source\n                                  shortest path\n        (C) Kruskal’s          (iii) Minimum\n                              spanning tree\n        (D) Bellman ford    (iv)  solving all pair\n                                  shortest path\n\n\n\n\n         (a)    (A)-(iii), (B)-(ii), (C)-(iv), (D)-(i)\n         (b)    (A)-(iv), (B)-(i), (C)-(iii), (D)-(ii)\n          (c)    (A)-(i), (B)-(ii), (C)-(iii), (D)-(iv)\n         (d)    (A)-(ii), (B)-(iii), (C)-(i), (D)-(iv)\n\n3",
+    "regions": [
+      {
+        "page": 1,
+        "top": 453.544,
+        "bottom": 795,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-1.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "B"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=1",
+      "keyPage": 1
+    },
+    "solution": {
+      "steps": [
+        "Floyd–Warshall computes shortest paths for every ordered pair, so A matches iv. Kruskal constructs a minimum spanning tree, so C matches iii.",
+        "Bellman–Ford solves the single-source shortest-path problem, including negative edge weights when no reachable negative cycle makes the distance undefined: D matches ii.",
+        "Dijkstra can answer the shortest path between a chosen source and destination when its nonnegative-weight requirement holds, giving B-i in this table. The complete mapping is option B."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q03",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 3,
+    "sourceNumber": 3,
+    "page": 2,
+    "section": "Part A · Computer Science",
+    "topic": "Algorithms",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "3.   2Time complexity to find the diameter of a\n     binary tree having n nodes is\n\n\n      (a)   O(n2)\n\n      (b)   O(n)\n\n       (c)   O(1)\n\n      (d)   O(log n)",
+    "regions": [
+      {
+        "page": 2,
+        "top": 155.524,
+        "bottom": 326.525,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-1.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "A",
+        "B"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=1",
+      "keyPage": 1
+    },
+    "solution": {
+      "steps": [
+        "The diameter is the longest path between two tree vertices. One direct algorithm recomputes subtree heights at every node; on a skewed tree its work sums to 1+2+...+n=O(n²).",
+        "A postorder algorithm instead returns both subtree height and best diameter from each recursive call. Each vertex is processed once, giving O(n) time.",
+        "The question does not specify the algorithm. The revised final key accepts either A or B as a single selected answer; selecting both is not a multiple-select response."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q04",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 4,
+    "sourceNumber": 4,
+    "page": 2,
+    "section": "Part A · Computer Science",
+    "topic": "Data Structures",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "4.   2The preorder traversal of a binary search\n     tree is (10, 5, 1, 7, 40, 50). The postorder\n     traversal is\n\n\n      (a)    (1, 5, 7, 10, 40, 50)\n\n      (b)   (50, 40, 10, 7, 5, 1)\n\n       (c)    (1, 7, 5, 10, 40, 50)\n\n      (d)    (1, 5, 7, 50, 40, 10)",
+    "regions": [
+      {
+        "page": 2,
+        "top": 326.525,
+        "bottom": 522.225,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-1.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": null,
+    "solution": {
+      "steps": [
+        "Reconstruct the BST from preorder. Root 10 has left subtree rooted at 5, with children 1 and 7; its right subtree is rooted at 40, with right child 50.",
+        "Postorder visits left subtree, right subtree, then root: 1, 7, 5, 50, 40, 10.",
+        "None of the printed alternatives equals that sequence. The revised final key excludes this question; no option is treated as a scoring answer."
+      ]
+    },
+    "reviewNote": "The revised final official key excludes this question from evaluation. It is available for study, but contributes neither marks nor a negative penalty."
+  },
+  {
+    "id": "isro-cs-2023-a-q05",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 5,
+    "sourceNumber": 5,
+    "page": 2,
+    "section": "Part A · Computer Science",
+    "topic": "Algorithms",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "5.   2The  minimum  number  of  arithmetic\n        operations  required   to  evaluate  the\n        expression  f ( z ) = 8 x 3 + 3 z + 12\n\n\n         (a)   4\n\n         (b)   5\n\n          (c)   3\n\n         (d)  6\n\n\n\n4",
+    "regions": [
+      {
+        "page": 2,
+        "top": 522.225,
+        "bottom": 795,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-1.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": null,
+    "solution": {
+      "steps": [
+        "The printed function mixes variable names: f(z) is written with an x³ term and a z term. That prevents an unqualified claim about a single-variable minimum-operation evaluation.",
+        "For the common intended polynomial 8z³+3z+12, Horner-style evaluation ((8z)z+3)z+12 uses three multiplications and two additions. Different assumptions about the printed variables or permitted operations must be stated explicitly.",
+        "ISRO excludes this question in the revised final key. The illustrative calculation is not used to award marks to a guessed repair of the question."
+      ]
+    },
+    "reviewNote": "The revised final official key excludes this question from evaluation. It is available for study, but contributes neither marks nor a negative penalty."
+  },
+  {
+    "id": "isro-cs-2023-a-q06",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 6,
+    "sourceNumber": 6,
+    "page": 3,
+    "section": "Part A · Computer Science",
+    "topic": "Discrete Mathematics",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "6.   2Maximum  number  of  Simple  graphs\n     possible with n vertices\n\n      (a)    2n(n–1)/2\n      (b)    2(n–1)/2\n       (c)     2(n(n+1)/2)\n      (d)    2n(n+1)",
+    "regions": [
+      {
+        "page": 3,
+        "top": 155.505,
+        "bottom": 287.145,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-1.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "A"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=1",
+      "keyPage": 1
+    },
+    "solution": {
+      "steps": [
+        "In a labelled simple undirected graph, each unordered pair of distinct vertices can contribute one edge or no edge. Loops and parallel edges are not allowed.",
+        "There are C(n,2)=n(n−1)/2 eligible pairs. Each pair is an independent binary choice.",
+        "The number of possible graphs is therefore 2^[n(n−1)/2], option A. This counts graphs, not the maximum number of edges in one graph."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q07",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 7,
+    "sourceNumber": 7,
+    "page": 3,
+    "section": "Part A · Computer Science",
+    "topic": "Theory of Computation",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "7.   2Consider the NFA with epsilon-transitions\n        below, which is meant to accept strings\n        corresponding to a lexical token id. Here\n        the  token   digit  corresponds   to  the\n       extended  regular  expression  [0-9] and\n         letter corresponds  to  [a-z  A-Z]. In the\n       diagram, a small incoming edge indicates\n       a  start  state  while  a  double  circle\n        indicates a final state.\n      Which of the following extended regular\n        expressions corresponds to the token id?\n                                     ε\n\n\n                                    letter\n\n                            ε                                            ε\n                letter\n\n\n                           ε       digit        ε\n\n\n\n\n\n         (a)   letter (letter | digit)*\n         (b)   (letter | digit)* letter\n          (c)    (letter | digit)*\n         (d)   letter (letter* | digit*)\n\n5",
+    "regions": [
+      {
+        "page": 3,
+        "top": 287.145,
+        "bottom": 795,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-1.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "A"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=1",
+      "keyPage": 1
+    },
+    "solution": {
+      "steps": [
+        "Follow the first non-epsilon transition from the start state: it consumes a letter, so an empty identifier or one beginning with a digit is not accepted.",
+        "The subsequent loop permits a letter or a digit on each repetition, with epsilon transitions allowing the repetition to finish at any stage.",
+        "Thus identifiers are a letter followed by zero or more letters/digits: letter(letter|digit)*, option A."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q08",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 8,
+    "sourceNumber": 8,
+    "page": 4,
+    "section": "Part A · Computer Science",
+    "topic": "Compiler Design",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "8.   2Consider   the   context-free  grammar\n   G below for arithmetic expressions :\n    E → E + E | E × E |id\n    Which  of  the  following  statements  is\n    TRUE:\n\n\n      (a)  The string “id + id × id” has no parse\n           tree according to G\n\n\n      (b)  The string “id + id × id” has only one\n          parse tree according to G\n\n\n       (c)   The string “id + id × id” has exactly\n         two parse trees according to G\n\n\n      (d)  The string “id + id × id” has more\n         than two parse trees according to G",
+    "regions": [
+      {
+        "page": 4,
+        "top": 155.505,
+        "bottom": 497.805,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-1.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "C"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=1",
+      "keyPage": 1
+    },
+    "solution": {
+      "steps": [
+        "The grammar gives no precedence or associativity rule between + and ×. Either binary operator may be introduced at the root of a parse tree.",
+        "The string can be grouped as id+(id×id), or as (id+id)×id. Each grouping has a different root operation and therefore a different parse tree.",
+        "There are exactly two binary groupings of these three operands in their fixed order. Option C is correct; the grammar is ambiguous."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q09",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 9,
+    "sourceNumber": 9,
+    "page": 4,
+    "section": "Part A · Computer Science",
+    "topic": "Operating Systems",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "9.   2Which  of  the  following  heap memory\n        allocation strategies  is  likely to exploit\n        spatial locality of memory accesses in a\n       program, the most?\n\n\n\n         (a)   Best Fit\n\n         (b)   First Fit\n\n          (c)   Next Fit\n\n         (d)   Last Fit\n\n\n6",
+    "regions": [
+      {
+        "page": 4,
+        "top": 497.805,
+        "bottom": 795,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-1.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "C"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=1",
+      "keyPage": 1
+    },
+    "solution": {
+      "steps": [
+        "Spatial locality means that allocations accessed near one another in time are placed near one another in memory.",
+        "Next fit resumes its free-space search near the previous allocation rather than restarting at the beginning of the heap. Under the intended comparison this tends to place successive allocations in a nearby region.",
+        "Choose C. This is a locality tendency, not a guarantee for every allocation/free sequence; best fit primarily minimizes the leftover hole."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q10",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 10,
+    "sourceNumber": 10,
+    "page": 5,
+    "section": "Part A · Computer Science",
+    "topic": "Compiler Design",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "10.  2Which sequence below best describes the\n     order in which the phases of a compiler\n      typically work?\n\n      (a)   Syntax  analysis,  lexical  analysis,\n          semantic       analysis,       code\n           optimization,   intermediate   code\n          generation\n      (b)   Lexical  analysis,  syntax  analysis,\n          semantic       analysis,       code\n           optimization,   intermediate   code\n          generation\n       (c)   Syntax  analysis,  lexical  analysis,\n          syntax analysis, semantic analysis,\n          intermediate code generation, code\n          optimization\n\n      (d)   Lexical  analysis,  syntax  analysis,\n          semantic analysis, intermediate code\n           generation, code optimization",
+    "regions": [
+      {
+        "page": 5,
+        "top": 154.425,
+        "bottom": 425.144,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-1.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "D"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=1",
+      "keyPage": 1
+    },
+    "solution": {
+      "steps": [
+        "Lexical analysis first converts characters into tokens; syntax analysis uses those tokens to build the grammatical structure.",
+        "Semantic analysis checks contextual constraints such as types and declarations. Intermediate code is then generated and optimized.",
+        "The listed sequence is lexical → syntax → semantic → intermediate code generation → code optimization, option D. Machine-code generation follows these stages in a full compiler."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q11",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 11,
+    "sourceNumber": 11,
+    "page": 5,
+    "section": "Part A · Computer Science",
+    "topic": "Compiler Design",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "11.   2In  the  context  of  parsing  techniques,\n       LL(1) refers to:\n\n         (a)  Grammars that parse the input from\n                 left  to  right, produce a rightmost\n              derivation,  with  a  lookahead  of\n           1 symbol.\n\n         (b)  Grammars that parse the input from\n                 left  to  right,  produce a  leftmost\n              derivation,  with  a  lookahead  of\n           1 symbol.\n\n          (c)  Grammars that parse the input from\n                 left to right, and backtrack at most\n              once.\n\n         (d)  Grammars that parse the input from\n              right  to  left,  produce a  leftmost\n              derivation, and backtrack at most\n              once.\n\n\n\n7",
+    "regions": [
+      {
+        "page": 5,
+        "top": 425.144,
+        "bottom": 795,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-1.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "B"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=1",
+      "keyPage": 1
+    },
+    "solution": {
+      "steps": [
+        "The first L says that the input is scanned from left to right. The second L says that a leftmost derivation is produced.",
+        "The number 1 means that one lookahead input token is sufficient for selecting a production in the predictive parsing table.",
+        "That is option B. LL(1) does not mean one permitted backtrack, nor does it construct a rightmost derivation."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q12",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 12,
+    "sourceNumber": 12,
+    "page": 6,
+    "section": "Part A · Computer Science",
+    "topic": "Computer Networks",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "12.   2A host in one organisation is connected to\n     another host in other organisation using\n    1 Gbps link with 25m sec RTT. Network\n     administrator of this network tuned the\n     packet size to 1000 bytes to transfer large\n      files optimally over this network. In order\n     to have channel utilisation > 96%, how big\n    window size (in terms of packets) should\n     be  (assuming ACK  packets  have  no\n     impact)?\n\n\n\n\n\n      (a)   2000 packets\n\n      (b)   2400 packets\n\n       (c)   3000 packets\n\n      (d)  4000 packets",
+    "regions": [
+      {
+        "page": 6,
+        "top": 155.505,
+        "bottom": 498.285,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-2.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": null,
+    "solution": {
+      "steps": [
+        "Each 1000-byte packet carries 8000 bits. At 10⁹ bit/s its transmission time is 8 microseconds; a 25 ms round trip corresponds to 3125 packet-transmission times.",
+        "With the usual utilization model U=min(1,W×8/(25000+8)), U>0.96 requires W>3000.96, hence at least 3001 packets. Treating the stated RTT as already including serialization changes the boundary slightly, but a strict greater-than condition still matters.",
+        "The numerical alternatives and timing convention make a nearest-value shortcut unsafe. The revised final key excludes Q12; it contributes neither positive nor negative marks."
+      ]
+    },
+    "reviewNote": "The revised final official key excludes this question from evaluation. It is available for study, but contributes neither marks nor a negative penalty."
+  },
+  {
+    "id": "isro-cs-2023-a-q13",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 13,
+    "sourceNumber": 13,
+    "page": 6,
+    "section": "Part A · Computer Science",
+    "topic": "Computer Networks",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "13.   2In a computer network using CSMA/CD,\n        the minimum frame size for data transfer\n          is 1500  bytes. What  will be the data\n        transfer speed in this network over 1 Km\n         cable,  if the signal speed in the cable is\n       250000 Km/sec and no repeaters are used\n        in this network?\n\n\n\n         (a)   1 Gbps\n         (b)   100 Mbps\n          (c)   500 Mbps\n         (d)   1.5 Gbps\n\n8",
+    "regions": [
+      {
+        "page": 6,
+        "top": 498.285,
+        "bottom": 795,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-2.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "D"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=1",
+      "keyPage": 1
+    },
+    "solution": {
+      "steps": [
+        "For CSMA/CD the minimum frame must still be transmitting when a worst-case collision returns, so frame-transmission time is at least twice the one-way propagation time.",
+        "One-way propagation is 1/250000 seconds=4 microseconds; the round trip is 8 microseconds. The frame contains 1500×8=12000 bits.",
+        "At the limiting rate, R=12000/(8×10⁻⁶)=1.5×10⁹ bit/s=1.5 Gbps. Choose D."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q14",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 14,
+    "sourceNumber": 14,
+    "page": 7,
+    "section": "Part A · Computer Science",
+    "topic": "Computer Networks",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "14.  2For internal data communication through\n    computer  network, a 5  layer  protocol\n     hierarchy is proposed. Applications to be\n     used in this network generate 270 bytes\n     long messages. At each of the layers, a\n     6-byte header is added. What fraction of\n    network bandwidth(in %) is wasted due to\n     headers?\n\n\n\n      (a)  5%\n\n      (b)  20%\n\n       (c)  10%\n\n      (d)  15%",
+    "regions": [
+      {
+        "page": 7,
+        "top": 155.445,
+        "bottom": 455.505,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-2.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "C"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=1",
+      "keyPage": 1
+    },
+    "solution": {
+      "steps": [
+        "Five layers add five headers of six bytes each, for 30 bytes of header overhead.",
+        "The transmitted message is 270+30=300 bytes. The fraction of transmitted bandwidth occupied by headers is 30/300, not 30/270.",
+        "The overhead is 10%, option C."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q15",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 15,
+    "sourceNumber": 15,
+    "page": 7,
+    "section": "Part A · Computer Science",
+    "topic": "Computer Networks",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "15.  2Match the following :\n\n              Versions of       Speed of\n                 802.11           Wireless\n                         LAN\n\n            (i) 802.11ac           (P) 7 Gbps\n\n            (ii) 802.11 a/g         (Q) 11 Mbps\n\n           (iii) 802.11 ad          (R) 54 Mbps\n\n          (iv) 802.11 b            (S) 3.5 Gbps\n\n         (a)    (i) – (S), (ii) – (R), (iii) – (P), (iv) – (Q)\n\n         (b)    (i) – (S), (ii) – (R), (iii) – (Q), (iv) – (P)\n\n          (c)     (i) – (R), (ii) – (S), (iii) – (P), (iv) – (Q)\n\n         (d)    (i) – (R), (ii) – (Q), (iii) – (P), (iv) – (S)\n\n9",
+    "regions": [
+      {
+        "page": 7,
+        "top": 455.505,
+        "bottom": 795,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-2.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "A"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=1",
+      "keyPage": 1
+    },
+    "solution": {
+      "steps": [
+        "Recognize the legacy pairings: 802.11a/g corresponds to 54 Mbps and 802.11b to 11 Mbps, so ii-R and iv-Q.",
+        "Using the rate choices supplied in the question, the remaining assignments are 802.11ac to 3.5 Gbps and 802.11ad to 7 Gbps.",
+        "Only option A contains all four intended pairings. These are the figures used by this question, not a statement that every mode or implementation of each Wi-Fi amendment has that exact rate."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q16",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 16,
+    "sourceNumber": 16,
+    "page": 8,
+    "section": "Part A · Computer Science",
+    "topic": "Computer Networks",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "16.  2Which of the following is true?\n\n      (a)   Both Parity and Cyclic Redundancy\n         Check are error correcting codes\n\n      (b)   Both Parity and Low Density Parity\n         Check  Code  are  error  correcting\n          codes\n       (c)   Both Reed-Solomon code and Low\n          Density Parity Check Code are error\n           correcting codes\n\n      (d)  Both Cyclic Redundancy Check and\n        Low Density Parity Check Code are\n           error correcting codes",
+    "regions": [
+      {
+        "page": 8,
+        "top": 155.445,
+        "bottom": 392.205,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-2.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "C"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=2",
+      "keyPage": 2
+    },
+    "solution": {
+      "steps": [
+        "Error correction requires enough redundancy to identify a likely transmitted codeword, rather than merely detect a mismatch.",
+        "Reed–Solomon codes correct symbol errors, and low-density parity-check codes use a sparse parity-check structure with an error-correcting decoder.",
+        "Ordinary single parity and CRC are primarily error-detection mechanisms. Both correcting codes appear together in option C."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q17",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 17,
+    "sourceNumber": 17,
+    "page": 8,
+    "section": "Part A · Computer Science",
+    "topic": "Data Structures",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "17.   2In Reverse  Polish  notation,  expression\n    A*B+C*D is written as\n\n      (a)  AB*CD*+\n      (b)  A*BCD*+\n       (c)  AB*CD+*\n      (d)  A*B*CD+",
+    "regions": [
+      {
+        "page": 8,
+        "top": 392.205,
+        "bottom": 524.445,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-2.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "A"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=2",
+      "keyPage": 2
+    },
+    "solution": {
+      "steps": [
+        "Convert each multiplication first because * has higher precedence than +. A×B becomes AB*, and C×D becomes CD*.",
+        "A postfix operator follows both of its operands. Append + after the two completed product expressions.",
+        "The result is AB*CD*+, option A."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q18",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 18,
+    "sourceNumber": 18,
+    "page": 8,
+    "section": "Part A · Computer Science",
+    "topic": "Computer Organization",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "18.   2In a vectored interrupt\n\n         (a)  The branch address is assigned to a\n              fixed location in memory\n\n         (b)  The interrupting source supplies the\n           branch information to the processor\n\n         (c)   The branch address is obtained from\n           a register in the processor\n\n        (d)  None of the above\n\n\n\n0",
+    "regions": [
+      {
+        "page": 8,
+        "top": 524.445,
+        "bottom": 795,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-2.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "B"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=2",
+      "keyPage": 2
+    },
+    "solution": {
+      "steps": [
+        "A vectored interrupt identifies the interrupt source or its vector so that the processor can select the appropriate interrupt-service routine.",
+        "The branch information is supplied through the interrupt mechanism and used to obtain the handler address, often through an interrupt-vector table.",
+        "This corresponds to B. A single fixed handler address for every interrupt is not the distinguishing feature of a vectored interrupt."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q19",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 19,
+    "sourceNumber": 19,
+    "page": 9,
+    "section": "Part A · Computer Science",
+    "topic": "Computer Organization",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "19.  2For a given finite number of instructions\n     to be executed, which architecture of the\n     processor provides fastest execution?\n\n      (a)  ANSA – Advanced Network Systems\n          Architecture\n\n      (b)   Super-scalar\n       (c)   ISA – Instruction Set Architecture\n\n\n      (d)   All of the above",
+    "regions": [
+      {
+        "page": 9,
+        "top": 155.505,
+        "bottom": 340.005,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-2.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "B"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=2",
+      "keyPage": 2
+    },
+    "solution": {
+      "steps": [
+        "Superscalar processors can issue more than one instruction per cycle when independent operations and execution resources are available.",
+        "This increases instruction-level parallelism and can reduce the cycles required for a given instruction stream.",
+        "Among the listed alternatives, superscalar is the relevant execution architecture: B. Actual speed still depends on dependencies, stalls and implementation; an ISA alone does not guarantee execution time."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q20",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 20,
+    "sourceNumber": 20,
+    "page": 9,
+    "section": "Part A · Computer Science",
+    "topic": "Computer Organization",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "20.  2An    instruction    pipeline   can   be\n    implemented by means of\n\n      (a)  LIFO buffer\n      (b)  FIFO buffer\n       (c)   Stack\n      (d)  None of the above",
+    "regions": [
+      {
+        "page": 9,
+        "top": 340.005,
+        "bottom": 469.125,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-2.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "B"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=2",
+      "keyPage": 2
+    },
+    "solution": {
+      "steps": [
+        "An instruction pipeline passes instructions through stages in arrival order, even though several instructions occupy different stages concurrently.",
+        "A FIFO preserves first-in, first-out order between stages; a LIFO or stack would reverse the order of pending entries.",
+        "The intended implementation buffer is FIFO, option B."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q21",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 21,
+    "sourceNumber": 21,
+    "page": 9,
+    "section": "Part A · Computer Science",
+    "topic": "Computer Organization",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "21.  2The operation executed on data stored in\n     registers is called\n\n      (a)   Macro-operation\n      (b)   Micro-operation\n       (c)   Bit-operation\n      (d)   Byte-operation",
+    "regions": [
+      {
+        "page": 9,
+        "top": 469.125,
+        "bottom": 598.185,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-2.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "B"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=2",
+      "keyPage": 2
+    },
+    "solution": {
+      "steps": [
+        "A register-transfer-level action operates on values held in processor registers, such as copying, adding or shifting them.",
+        "These small operations are the elementary steps used to implement a machine instruction.",
+        "They are called micro-operations, option B; a complete machine instruction can require several of them."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q22",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 22,
+    "sourceNumber": 22,
+    "page": 9,
+    "section": "Part A · Computer Science",
+    "topic": "Computer Networks",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "22.  2Which of the following methods is used to\n       detect double errors?\n\n         (a)  Odd Parity\n         (b)  Even Parity\n         (c)   Checksum (CRC)\n        (d)  Checksum (XOR)\n\n1",
+    "regions": [
+      {
+        "page": 9,
+        "top": 598.185,
+        "bottom": 795,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-2.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "C"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=2",
+      "keyPage": 2
+    },
+    "solution": {
+      "steps": [
+        "A single parity check can miss two flipped bits because two changes preserve the parity of the entire word.",
+        "A CRC uses polynomial division and is designed to detect important multi-bit error patterns, including double-bit errors within the bounds of the selected generator and frame length.",
+        "The intended answer is CRC, option C. Detection capability depends on the generator; it is not correct to claim that every arbitrary CRC detects every possible-length double-bit pattern."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q23",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 23,
+    "sourceNumber": 23,
+    "page": 10,
+    "section": "Part A · Computer Science",
+    "topic": "Data Structures",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "23.  2The  prefix  expression   is  –+abc+d*ef.\n     Evaluate the expression for a = 10,b = 2,\n     c = 5, d = 3, e = 4, f = 1\n\n\n      (a)   3\n      (b)   4\n       (c)   10\n      (d)  6",
+    "regions": [
+      {
+        "page": 10,
+        "top": 155.505,
+        "bottom": 311.685,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-2.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": null,
+    "solution": {
+      "steps": [
+        "A well-formed binary prefix expression with six operands needs five binary operators. The printed string −+abc+d*ef contains six operands but only four operators.",
+        "Parsing its beginning gives −(+ab)c, but the remaining +d*ef is left over rather than attached to a complete binary expression. Substituting numbers cannot repair a malformed syntax tree.",
+        "The revised final key excludes this question. A result based on inserting an extra operator would solve a different expression and is not scored."
+      ]
+    },
+    "reviewNote": "The revised final official key excludes this question from evaluation. It is available for study, but contributes neither marks nor a negative penalty."
+  },
+  {
+    "id": "isro-cs-2023-a-q24",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 24,
+    "sourceNumber": 24,
+    "page": 10,
+    "section": "Part A · Computer Science",
+    "topic": "Algorithms",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "24.  2The asymptotic complexity of 4 functions\n        f1, f2, f3, f4 are\n      f1(n) = 2n\n      f2(n) = n(3/2)\n      f3(n) = n log n\n      f4(n) = n(log n)\n    Arrange  them  in  increasing  order  of\n     complexity\n\n      (a)    f2, f3, f4, f1\n      (b)    f1, f2, f3, f4\n       (c)     f3, f2, f4, f1\n      (d)    f3, f1, f2, f4",
+    "regions": [
+      {
+        "page": 10,
+        "top": 311.685,
+        "bottom": 551.025,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-2.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "C"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=2",
+      "keyPage": 2
+    },
+    "solution": {
+      "steps": [
+        "Compare the growth rates as n increases: n log n is smaller than n^(3/2), since log n grows more slowly than sqrt(n).",
+        "The quasipolynomial n^(log n) eventually exceeds any fixed polynomial, while the exponential 2ⁿ eventually exceeds n^(log n).",
+        "Therefore f3 < f2 < f4 < f1 asymptotically, which is option C. The printed superscripts must be read from the original artwork."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q25",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 25,
+    "sourceNumber": 25,
+    "page": 10,
+    "section": "Part A · Computer Science",
+    "topic": "Algorithms",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "25.  2What   is  the  maximum  number   of\n       comparisons needed to sort 6 items using\n       radix  sort,  if each number  is a 3-digit\n       decimal number?\n\n\n         (a)   120\n         (b)   180\n         (c)   210\n        (d)  360\n\n2",
+    "regions": [
+      {
+        "page": 10,
+        "top": 551.025,
+        "bottom": 795,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-2.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "B"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=2",
+      "keyPage": 2
+    },
+    "solution": {
+      "steps": [
+        "Radix sort performs one distribution pass per digit; for six three-digit decimal values there are three passes over six items.",
+        "The published answer B corresponds to the elementary bucket-search count 6×3×10=180, where a digit is compared against up to ten bucket labels on each pass.",
+        "This is not an intrinsic comparison lower bound for radix sort: a counting/distribution implementation indexes a bucket directly and is not comparison sorting. The scorer follows official B, and the assumption behind its 180 count is stated here."
+      ]
+    },
+    "analysisNote": "This question has a wording, convention or final-key interpretation caveat. Read the worked analysis before treating the published choice as a general technical rule."
+  },
+  {
+    "id": "isro-cs-2023-a-q26",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 26,
+    "sourceNumber": 26,
+    "page": 11,
+    "section": "Part A · Computer Science",
+    "topic": "Data Structures",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "26.  2What is the Inorder predecessor of 15 in\n     the Binary Search Tree shown below\n\n                        15\n\n\n                               18                  6\n\n            3                      20                     7                            17\n\n\n       2                 13               4\n\n\n                     9\n\n\n      (a)   18\n      (b)   7\n       (c)   9\n      (d)  13",
+    "regions": [
+      {
+        "page": 11,
+        "top": 155.505,
+        "bottom": 451.425,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-3.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "D"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=2",
+      "keyPage": 2
+    },
+    "solution": {
+      "steps": [
+        "The inorder predecessor is the largest key smaller than the target. If a node has a left subtree, its predecessor is the rightmost node of that subtree.",
+        "Start at 15’s left child and keep moving right: the largest value in that left subtree is 13.",
+        "The predecessor is 13, option D, not the right child 18 or an arbitrary leaf."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q27",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 27,
+    "sourceNumber": 27,
+    "page": 11,
+    "section": "Part A · Computer Science",
+    "topic": "Programming",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "27.  2Pointer p to an array of integers (of size 2\n     Bytes) is initialised to 200. What is the\n     value of p+3?\n\n\n      (a)   206\n      (b)   203\n       (c)   212\n      (d)  204",
+    "regions": [
+      {
+        "page": 11,
+        "top": 451.425,
+        "bottom": 599.445,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-3.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "A"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=2",
+      "keyPage": 2
+    },
+    "solution": {
+      "steps": [
+        "Pointer arithmetic counts objects rather than raw address units. For an integer pointer, adding three advances by three integer sizes.",
+        "Each integer occupies two bytes, so the address increment is 3×2=6 bytes.",
+        "Starting at address 200 gives address 206, option A."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q28",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 28,
+    "sourceNumber": 28,
+    "page": 11,
+    "section": "Part A · Computer Science",
+    "topic": "Data Structures",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "28.   2In a priority queue, insertion and deletion\n      can be done at\n\n         (a)   Front\n         (b)  Back\n         (c)   Middle\n        (d)  Any position\n\n\n3",
+    "regions": [
+      {
+        "page": 11,
+        "top": 599.445,
+        "bottom": 795,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-3.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": null,
+    "solution": {
+      "steps": [
+        "A priority queue specifies removal by priority, not a universal physical front, back or middle position for insertion.",
+        "An array, linked list or heap can implement it with different insertion and deletion locations; priority ties also need an explicit rule.",
+        "The implementation is unspecified and the revised final key excludes the item. No position choice is used for automatic marks."
+      ]
+    },
+    "reviewNote": "The revised final official key excludes this question from evaluation. It is available for study, but contributes neither marks nor a negative penalty."
+  },
+  {
+    "id": "isro-cs-2023-a-q29",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 29,
+    "sourceNumber": 29,
+    "page": 12,
+    "section": "Part A · Computer Science",
+    "topic": "Algorithms",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "29.  2Worst case time complexity of heap sort\n      for n elements\n\n      (a)   O(nlogn)\n\n      (b)   O(logn)\n\n       (c)   O(n2)\n\n      (d)   O(n)",
+    "regions": [
+      {
+        "page": 12,
+        "top": 155.505,
+        "bottom": 324.585,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-3.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "A"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=2",
+      "keyPage": 2
+    },
+    "solution": {
+      "steps": [
+        "Build a binary heap in O(n) time. Each removal of the maximum or minimum then requires at most O(log n) heap restoration.",
+        "There are n removals, giving O(n log n) total removal work. Adding the initial O(n) heap construction does not change the leading order.",
+        "Worst-case heapsort time is O(n log n), option A."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q30",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 30,
+    "sourceNumber": 30,
+    "page": 12,
+    "section": "Part A · Computer Science",
+    "topic": "Databases",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "30.  2Consider a database table T containing\n      two columns X and Y each of type Integer.\n       After the creation of the table, one record\n       (X=1, Y=1) is inserted in the table. Let MX\n      and MY denote the respective maximum\n       values of X and Y among all records in the\n        table at any point in time. Using MX and\n     MY, new records are inserted in the table\n      128 times with X and Y values being\n      MX+1, 2 × MY+1 respectively. It may be\n       noted that each time after the insertion,\n       values of MX and MY change. What will\n       be the output of the following SQL query\n        after  the  steps  mentioned  above  are\n       carried out?\n     SELECT Y FROM T WHERE X=7;\n\n\n\n\n\n         (a)   127\n\n         (b)   15\n\n         (c)   129\n\n        (d)  257\n\n4",
+    "regions": [
+      {
+        "page": 12,
+        "top": 324.585,
+        "bottom": 795,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-3.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "A"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=2",
+      "keyPage": 2
+    },
+    "solution": {
+      "steps": [
+        "The inserted X values increase from 1 by one each time. Their associated Y values obey Y1=1 and Yk=2Y(k−1)+1.",
+        "Induction gives Yk=2ᵏ−1: the sequence is 1, 3, 7, 15, 31, 63, 127.",
+        "The row with X=7 therefore has Y=127, option A. Later insertions do not change that earlier row."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q31",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 31,
+    "sourceNumber": 31,
+    "page": 13,
+    "section": "Part A · Computer Science",
+    "topic": "Databases",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "31.   2In SQL the statement select * from R, S is\n     equivalent to\n\n\n      (a)   Select * from R natural join S\n\n      (b)   Select * from R cross join S\n\n       (c)   Select * from R outer join S\n\n      (d)   Select * from R inner join S",
+    "regions": [
+      {
+        "page": 13,
+        "top": 155.505,
+        "bottom": 376.845,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-3.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "B"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=2",
+      "keyPage": 2
+    },
+    "solution": {
+      "steps": [
+        "With no joining condition, every tuple of R is paired with every tuple of S.",
+        "This Cartesian product is the meaning of a CROSS JOIN. A natural join would additionally match equally named columns.",
+        "SELECT * FROM R,S is equivalent to SELECT * FROM R CROSS JOIN S, option B."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q32",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 32,
+    "sourceNumber": 32,
+    "page": 13,
+    "section": "Part A · Computer Science",
+    "topic": "Databases",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "32.  2Which of the following SQL query deletes\n         all tuples in the teacher relation for those\n       teachers  associated with a department\n       located in the building with name CSE\n      and which is in department relation:\n\n\n\n\n         (a)  DELETE FROM  teacher WHERE\n           dept_name IN 'CSE';\n\n         (b)  DELETE   FROM    department\n        WHERE building='CSE';\n\n         (c)  DELETE FROM  teacher WHERE\n           dept_name IN (SELECT dept_name\n        FROM    department   WHERE\n             building = ’CSE’);\n\n        (d)  None of the above\n\n\n5",
+    "regions": [
+      {
+        "page": 13,
+        "top": 376.845,
+        "bottom": 795,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-3.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "C"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=3",
+      "keyPage": 3
+    },
+    "solution": {
+      "steps": [
+        "The rows to delete belong to teacher, so teacher must be the DELETE target. The department relation is only used to identify qualifying department names.",
+        "The subquery SELECT dept_name FROM department WHERE building='CSE' finds those departments. The outer IN condition selects every teacher belonging to one of them.",
+        "That correlated-by-value deletion is option C. Deleting department rows, or comparing a department name directly with a building name, solves a different task."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q33",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 33,
+    "sourceNumber": 33,
+    "page": 14,
+    "section": "Part A · Computer Science",
+    "topic": "Databases",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "33.  2Amongst  the  ACID  properties   of  a\n     transaction,  the   'Durability'  property\n     requires that the changes made to the\n     database  by  a  successful  transaction\n     persist\n\n\n\n\n      (a)   Except  in  case  of  an  operating\n         system crash\n\n\n      (b)   Except in case of a disk crash\n\n       (c)   Except in case of a power failure\n\n\n\n\n      (d)   Always, even if there is a failure of\n         any kind",
+    "regions": [
+      {
+        "page": 14,
+        "top": 155.505,
+        "bottom": 528.045,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-3.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "D"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=3",
+      "keyPage": 3
+    },
+    "solution": {
+      "steps": [
+        "Durability applies after a transaction successfully commits. Its effects must survive subsequent failures covered by the database’s recovery guarantees.",
+        "Write-ahead logs, persistent storage, backups and replication are mechanisms used to recover committed effects after crashes.",
+        "The intended ACID property is persistent committed changes even after failure, option D. It does not mean information can be recreated after every copy and backup is physically destroyed."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q34",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 34,
+    "sourceNumber": 34,
+    "page": 14,
+    "section": "Part A · Computer Science",
+    "topic": "Databases",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "34.   2Fifth Normal form is concerned with\n\n\n\n\n         (a)   Join dependency\n\n         (b)  Domain-key\n\n         (c)   Multivalued dependency\n\n        (d)   Functional dependency\n\n\n6",
+    "regions": [
+      {
+        "page": 14,
+        "top": 528.045,
+        "bottom": 795,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-3.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "A"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=3",
+      "keyPage": 3
+    },
+    "solution": {
+      "steps": [
+        "A join dependency says that a relation can be reconstructed without loss by joining specified projections.",
+        "Fifth normal form removes nontrivial join dependencies that are not implied by candidate keys. Multivalued dependencies are the characteristic concern of fourth normal form.",
+        "Thus 5NF is concerned with join dependency, option A."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q35",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 35,
+    "sourceNumber": 35,
+    "page": 15,
+    "section": "Part A · Computer Science",
+    "topic": "Digital Logic",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "35.  2Which of the following definitions is true\n        (i)  A digital multiplexer takes one input\n         from many inputs and outputs the\n           selected one\n        (ii)  Four  select  lines are required  for\n          1-16 demultiplexer\n        (iii)  Eight OR  gates  are  required  to\n         implement  an   octal   to  binary\n          encoder\n\n\n\n\n\n      (a)    (i) and (ii)\n\n      (b)    (ii) and (iii)\n\n       (c)     (i) alone\n\n      (d)  none of the above",
+    "regions": [
+      {
+        "page": 15,
+        "top": 155.506,
+        "bottom": 584.685,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-3.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "A"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=3",
+      "keyPage": 3
+    },
+    "solution": {
+      "steps": [
+        "A multiplexer selects one of many data inputs, making statement i true. A 1-to-16 demultiplexer needs log₂16=4 select lines, so ii is true.",
+        "An octal-to-binary encoder has three output bits; the usual implementation needs one OR combination per output, not eight OR gates merely because it has eight inputs.",
+        "Statements i and ii are the intended true statements. Choose A."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q36",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 36,
+    "sourceNumber": 36,
+    "page": 15,
+    "section": "Part A · Computer Science",
+    "topic": "Digital Logic",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "36.  2The time delay obtained through an 8 bit\n        serial register with 400 MHz clock is :\n\n         (a)   20 ns\n\n         (b)   2.5 µs\n\n         (c)   20 µs\n\n        (d)   2.5 ns\n\n\n7",
+    "regions": [
+      {
+        "page": 15,
+        "top": 584.685,
+        "bottom": 795,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-3.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "A"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=3",
+      "keyPage": 3
+    },
+    "solution": {
+      "steps": [
+        "One 400 MHz clock period is 1/(400×10⁶)=2.5 ns.",
+        "A serial bit traversing an eight-stage shift register takes eight clock shifts to reach the output.",
+        "The delay is 8×2.5=20 ns, option A."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q37",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 37,
+    "sourceNumber": 37,
+    "page": 16,
+    "section": "Part A · Computer Science",
+    "topic": "Digital Logic",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "37.   2A full adder circuit requires\n\n\n\n      (a)   two inputs and two outputs\n\n      (b)   two inputs and three outputs\n\n       (c)   three inputs and two outputs\n\n      (d)   three inputs and one output",
+    "regions": [
+      {
+        "page": 16,
+        "top": 155.505,
+        "bottom": 323.205,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-4.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "C"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=3",
+      "keyPage": 3
+    },
+    "solution": {
+      "steps": [
+        "A full adder accepts two operand bits A and B and an incoming carry Cin. That makes three binary inputs.",
+        "It produces a sum bit and an outgoing carry bit, making two outputs.",
+        "Three inputs and two outputs is option C. A half adder, unlike a full adder, has no carry input."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q38",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 38,
+    "sourceNumber": 38,
+    "page": 16,
+    "section": "Part A · Computer Science",
+    "topic": "Digital Logic",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "38.  2The  logical  operation  of  the  following\n      circuit is\n\n      A\n                         Y\n                        Y\n\n\n      B\n\n\n      (a)  XOR\n\n      (b)  NAND\n\n       (c)  AND\n\n      (d)  OR",
+    "regions": [
+      {
+        "page": 16,
+        "top": 323.205,
+        "bottom": 561.105,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-4.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "D"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=3",
+      "keyPage": 3
+    },
+    "solution": {
+      "steps": [
+        "Use the inversion bubbles and the gate shapes in the original diagram rather than counting the number of drawn symbols.",
+        "The two inverted input terms are combined so that De Morgan’s identity gives ¬(¬A·¬B)=A+B.",
+        "The resulting function is OR, option D. Its output is low only for A=B=0."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q39",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 39,
+    "sourceNumber": 39,
+    "page": 16,
+    "section": "Part A · Computer Science",
+    "topic": "Digital Logic",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "39.   2A logic circuit that provides a LOW output\n      when  both  inputs  are HIGH  or  both\n       inputs are LOW is\n\n\n         (a)  AND\n\n         (b)  NAND\n\n         (c)  XNOR\n\n        (d)  XOR\n\n\n8",
+    "regions": [
+      {
+        "page": 16,
+        "top": 561.105,
+        "bottom": 795,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-4.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "D"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=3",
+      "keyPage": 3
+    },
+    "solution": {
+      "steps": [
+        "The described output is zero for input pairs 00 and 11, meaning the result is zero when the two inputs are equal.",
+        "For differing inputs 01 and 10 it is one. This is the exclusive-OR truth table, 0,1,1,0.",
+        "Choose XOR, option D. XNOR would give the complementary table."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q40",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 40,
+    "sourceNumber": 40,
+    "page": 17,
+    "section": "Part A · Computer Science",
+    "topic": "Digital Logic",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "40.  2The resulting logic circuit obtained when\n\n     both inputs of NOR and NAND gates are\n\n     connected together is:\n\n      (a)  AND\n\n      (b)  XOR\n\n       (c)  OR\n\n      (d)  NOT",
+    "regions": [
+      {
+        "page": 17,
+        "top": 155.505,
+        "bottom": 383,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-4.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "D"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=3",
+      "keyPage": 3
+    },
+    "solution": {
+      "steps": [
+        "Tie both inputs of a NAND gate to A: its output is ¬(A·A)=¬A by idempotence.",
+        "Tie both inputs of a NOR gate to A: its output is ¬(A+A)=¬A as well.",
+        "Either tied-input gate acts as an inverter, or NOT gate, option D."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q41",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 41,
+    "sourceNumber": 41,
+    "page": 17,
+    "section": "Part A · Computer Science",
+    "topic": "Engineering Mathematics",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": " 3  2  1  4 \n                                                 \n                                     4  0  3  1   41.  2Given P is a matrix =                                                                           6  4  2  8\n                                                                                                                                        2  5  1  3 \n\n         If det|P|  denotes  the  determinant  of\n\n       matrix P, then which of the following is\n\n        true:\n\n\n\n\n         (a)   det|P| is indeterminate\n\n\n         (b)   det|P| is negative\n\n\n         (c)   det |P|= 0\n\n        (d)  None of the above\n\n\n\n9",
+    "regions": [
+      {
+        "page": 17,
+        "top": 383,
+        "bottom": 795,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-4.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "C"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=3",
+      "keyPage": 3
+    },
+    "solution": {
+      "steps": [
+        "Read the matrix from the original question. Its first row is (3,2,1,4), and its third row is (6,4,2,8).",
+        "The third row is exactly twice the first row. The rows are linearly dependent, so the matrix is singular.",
+        "A singular square matrix has determinant zero. Choose C; no full cofactor expansion is necessary."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q42",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 42,
+    "sourceNumber": 42,
+    "page": 18,
+    "section": "Part A · Computer Science",
+    "topic": "Discrete Mathematics",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "42.  2Which of the following are true?\n       (i)   In a graph G with ‘n’ vertices and ‘e’\n           edges, sum of degrees of vertices =\n          2*e\n        (ii)   Eccentricity  of a connected graph\n         can never be equal to radius of the\n         graph\n        (iii)  Girth of a graph is the total number\n            of edges in the shortest cycle of the\n         graph\n      (iv)  Graph  with  equal  degree  for  all\n           vertices is multigraph\n\n      (a)    (i), (ii), (iii)\n      (b)    (ii), (iii), (iv)\n       (c)     (i), (iii), (iv)\n      (d)  None of the above",
+    "regions": [
+      {
+        "page": 18,
+        "top": 155.508,
+        "bottom": 402.168,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-4.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "D"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=3",
+      "keyPage": 3
+    },
+    "solution": {
+      "steps": [
+        "Statement i is the handshaking lemma, sum of degrees=2e. Statement iii is also true: girth is the length in edges of a shortest cycle.",
+        "Statement ii is false because the radius is the minimum vertex eccentricity and is attained in a finite connected graph. Statement iv describes a regular graph, not a multigraph.",
+        "Only i and iii are true, but that exact pair is absent from A–C. Therefore choose D, none of the listed combinations."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q43",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 43,
+    "sourceNumber": 43,
+    "page": 18,
+    "section": "Part A · Computer Science",
+    "topic": "Discrete Mathematics",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "43.    2If there are five faces and nine vertices in\n    an undirected planar graph, then number\n      of edges is\n      (a)   14\n      (b)   16\n       (c)   12\n      (d)  None of the above",
+    "regions": [
+      {
+        "page": 18,
+        "top": 402.168,
+        "bottom": 518.448,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-4.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "C"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=3",
+      "keyPage": 3
+    },
+    "solution": {
+      "steps": [
+        "For a connected planar embedding, Euler’s formula is V−E+F=2, with the unbounded exterior face included in F.",
+        "Substitute V=9 and F=5 to obtain E=9+5−2=12.",
+        "Choose C. The usual connected-graph convention is needed for this calculation."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q44",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 44,
+    "sourceNumber": 44,
+    "page": 18,
+    "section": "Part A · Computer Science",
+    "topic": "Engineering Mathematics",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "44.    2If a bag contains 6 blue balls, 5 white balls\n      and 4 yellow balls and if a ball is drawn\n       out at random, probability of not getting a\n       white ball is\n\n\n           2\n         (a)\n           3\n           1\n         (b)\n           3\n           1\n         (c)\n           5\n        (d)  None of the above\n\n\n0",
+    "regions": [
+      {
+        "page": 18,
+        "top": 518.448,
+        "bottom": 795,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-4.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "A"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=3",
+      "keyPage": 3
+    },
+    "solution": {
+      "steps": [
+        "There are 6+5+4=15 balls. A ball that is not white is either blue or yellow, giving 6+4=10 favorable balls.",
+        "The probability is 10/15=2/3. Equivalently, subtract the white probability 5/15 from one.",
+        "Choose A, the printed fraction 2/3."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q45",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 45,
+    "sourceNumber": 45,
+    "page": 19,
+    "section": "Part A · Computer Science",
+    "topic": "Algorithms",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "45.  2The complexity of matrix multiplication of\n    two matrices A and B whose orders are\n   m × n and n × p respectively is\n\n\n      (a)  O(m × p)\n\n      (b)  O(m × n2 × p)\n\n       (c)  O(m × n × p2)\n\n      (d)  O(m × n × p)",
+    "regions": [
+      {
+        "page": 19,
+        "top": 155.488,
+        "bottom": 343.888,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-4.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "D"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=3",
+      "keyPage": 3
+    },
+    "solution": {
+      "steps": [
+        "The product has m rows and p columns, hence mp output entries.",
+        "Each entry is a dot product of length n and takes Θ(n) arithmetic operations in the standard algorithm.",
+        "Total work is Θ(mnp), option D. Faster matrix algorithms are not the conventional triple-loop method assumed here."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q46",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 46,
+    "sourceNumber": 46,
+    "page": 19,
+    "section": "Part A · Computer Science",
+    "topic": "Data Structures",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "46.  2From a character string of length m, the\n    number of sub-strings of all lengths that\n     can be formed are:\n\n\n      (a)  m2\n\n      (b)  m\n\n       (c)   m(m+1)/2\n\n      (d)   m(log m)",
+    "regions": [
+      {
+        "page": 19,
+        "top": 343.888,
+        "bottom": 532.408,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-4.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": null,
+    "solution": {
+      "steps": [
+        "Count contiguous substrings by their starting position: there are m choices from the first position, m−1 from the second, down to one from the last.",
+        "Counting occurrences gives m+(m−1)+...+1=m(m+1)/2. Counting distinct substring values can give fewer when characters repeat; allowing the empty substring changes the count again.",
+        "The revised final key excludes this question. The familiar formula is explained for study, but the item is not automatically scored."
+      ]
+    },
+    "reviewNote": "The revised final official key excludes this question from evaluation. It is available for study, but contributes neither marks nor a negative penalty."
+  },
+  {
+    "id": "isro-cs-2023-a-q47",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 47,
+    "sourceNumber": 47,
+    "page": 19,
+    "section": "Part A · Computer Science",
+    "topic": "Digital Logic",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "47.   2A truth table will need how many rows if\n       there are n variables.\n\n\n\n         (a)   2 *n\n\n         (b)  n\n\n         (c)   2n\n\n        (d)  None of the above\n\n\n\n1",
+    "regions": [
+      {
+        "page": 19,
+        "top": 532.408,
+        "bottom": 795,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-4.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "C",
+        "D"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=3",
+      "keyPage": 3
+    },
+    "solution": {
+      "steps": [
+        "Each of n Boolean variables independently has two possible truth values.",
+        "The Cartesian product of those choices has 2ⁿ assignments, so a complete truth table needs 2ⁿ rows. This is the mathematical result corresponding to the superscripted expression in C.",
+        "The revised final key accepts either C or D as a single marked option. Automatic scoring follows that acceptance set without treating both selections as an MSQ."
+      ]
+    },
+    "analysisNote": "This question has a wording, convention or final-key interpretation caveat. Read the worked analysis before treating the published choice as a general technical rule."
+  },
+  {
+    "id": "isro-cs-2023-a-q48",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 48,
+    "sourceNumber": 48,
+    "page": 20,
+    "section": "Part A · Computer Science",
+    "topic": "Operating Systems",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "48.  2Which  of  the  following  multithreading\n    model is followed in Linux OS?\n\n\n\n      (a)  One User Thread mapping to One\n          Kernel Thread\n\n      (b)  Many User Threads mapping to One\n          Kernel Thread\n\n       (c)  One User Thread mapping to Many\n          Kernel Threads\n\n      (d)  Many  User  Threads  mapping  to\n        Many Kernel Threads",
+    "regions": [
+      {
+        "page": 20,
+        "top": 155.489,
+        "bottom": 427.229,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-4.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "A"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=3",
+      "keyPage": 3
+    },
+    "solution": {
+      "steps": [
+        "Modern Linux thread implementations expose separately schedulable kernel tasks for application threads.",
+        "This is the one-to-one model: each user thread maps to a corresponding kernel thread, allowing independent scheduling on multiple processors.",
+        "Choose A. It is different from a many-to-one user-space runtime that multiplexes all its threads over a single kernel task."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q49",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 49,
+    "sourceNumber": 49,
+    "page": 20,
+    "section": "Part A · Computer Science",
+    "topic": "Operating Systems",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "49.  2Purpose of priority inheritance protocol in\n       synchronization mechanisms is\n\n\n         (a)  To  prevent  priority  inversion  in\n            systems  having  two   or   lesser\n              priorities for a resource\n\n         (b)  To   provide   mutual   exclusion\n           between threads and prevent data\n             corruption\n\n         (c)   To prevent  priority inversion and\n            ensure    fairness    in    resource\n              allocation\n\n        (d)  To allow multiple threads to access\n           any resource simultaneously\n\n\n\n\n2",
+    "regions": [
+      {
+        "page": 20,
+        "top": 427.229,
+        "bottom": 795,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-4.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "C"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=4",
+      "keyPage": 4
+    },
+    "solution": {
+      "steps": [
+        "Priority inversion occurs when a high-priority task is blocked on a resource held by a lower-priority task while medium-priority work delays the holder.",
+        "Priority inheritance temporarily raises the resource holder’s effective priority so it can release the resource sooner; the inherited priority is removed when appropriate.",
+        "C is the intended answer because it names prevention of priority inversion. Inheritance bounds this inversion; it is not by itself a general guarantee of fairness or freedom from deadlock."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q50",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 50,
+    "sourceNumber": 50,
+    "page": 21,
+    "section": "Part A · Computer Science",
+    "topic": "Operating Systems",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "50.  2As   part   of   segmentation  memory\n     allocation strategy, which of the following\n     assigns  segment  numbers  for  various\n    segments of a program like code segment\n    and data segment?\n\n      (a)   Compiler\n\n      (b)   Assembler\n\n       (c)   Loader\n\n      (d)   Linker",
+    "regions": [
+      {
+        "page": 21,
+        "top": 155.488,
+        "bottom": 396.688,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-5.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "C"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=4",
+      "keyPage": 4
+    },
+    "solution": {
+      "steps": [
+        "Logical segments such as code and data must be assigned entries in the process’s segment table when the executable is loaded into its address space.",
+        "The loader establishes the loaded program’s segment arrangement and associated mappings under the operating system’s loading convention.",
+        "The published answer is C, loader. Compilers and linkers also manipulate sections, but that is not the runtime segment assignment intended by this question."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q51",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 51,
+    "sourceNumber": 51,
+    "page": 21,
+    "section": "Part A · Computer Science",
+    "topic": "Operating Systems",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "51.  2Which  of  the  following  is  false about\n       interrupts ?\n\n\n         (a)   Interrupts can be  triggered by a\n           hardware or by a software\n\n\n         (b)  Hardware   interrupts  may   be\n             triggered by sending a signal to CPU\n            through a system bus\n\n\n         (c)   Software    interrupts   may   be\n             triggered by executing system calls\n\n\n\n\n        (d)  Trap   is  a  hardware  generated\n             interrupt\n\n\n\n3",
+    "regions": [
+      {
+        "page": 21,
+        "top": 396.688,
+        "bottom": 795,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-5.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "D"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=4",
+      "keyPage": 4
+    },
+    "solution": {
+      "steps": [
+        "Hardware devices can request interrupts through interrupt lines or interrupt-controller mechanisms. Software can also deliberately invoke a controlled transition to the operating system.",
+        "A trap is a synchronous event associated with the currently executing instruction, such as a system call or an arithmetic exception; it is not classified as an external hardware-generated interrupt in this distinction.",
+        "The false statement is D. Do not confuse hardware detection of an exception with the classification of an asynchronous hardware interrupt."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q52",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 52,
+    "sourceNumber": 52,
+    "page": 22,
+    "section": "Part A · Computer Science",
+    "topic": "Operating Systems",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "52.  2              Process           Activity\n\n           Scheduler type\n\n           (i) Long term          (P) executes\n\n            scheduler           much faster\n\n                                       to    reduce\n\n                                wastage   of\n\n                       CPU time\n\n           (ii) Medium term      (Q) controls\n\n            scheduler               degree of\n\n                                    multipro\n\n                              gramming\n\n           (iii) Short Term        (R) is\n\n           Scheduler              associated\n\n                                 with\n\n                               swapping\n\n\n      With respect to Process Schedulers of an\n\n       operating system mentioned above in the\n\n        table, which of the following statements is\n\n        correct?\n\n         (a)    (i) - (R), (ii) - (P), (iii) - (Q)\n\n         (b)    (i) - (Q), (ii) - (R), (iii) - (P)\n\n         (c)     (i) - (P), (ii) - (R), (iii) - (Q)\n\n        (d)    (i) - (R), (ii) - (Q), (iii) - (P)\n\n4",
+    "regions": [
+      {
+        "page": 22,
+        "top": 155.487,
+        "bottom": 795,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-5.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "B"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=4",
+      "keyPage": 4
+    },
+    "solution": {
+      "steps": [
+        "The long-term scheduler admits jobs and controls the degree of multiprogramming, so i-Q.",
+        "The medium-term scheduler deals with suspension/swapping, so ii-R. The short-term scheduler chooses the next runnable process and must execute very quickly, so iii-P.",
+        "The mapping i-Q, ii-R, iii-P is option B."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q53",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 53,
+    "sourceNumber": 53,
+    "page": 23,
+    "section": "Part A · Computer Science",
+    "topic": "Operating Systems",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "53.   2In  a  producer-consumer  scenario  also\n    known as Bounded-Buffer Problem, what\n    would   be   the   most   appropriate\n     synchronization primitive to ensure that\n     the consumer waits when the buffer  is\n    empty?\n\n\n\n\n      (a)   Spinlock\n\n      (b)  Mutex lock\n\n       (c)   Semaphore\n\n      (d)   Monitors",
+    "regions": [
+      {
+        "page": 23,
+        "top": 155.428,
+        "bottom": 478.828,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-5.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "C"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=4",
+      "keyPage": 4
+    },
+    "solution": {
+      "steps": [
+        "Represent the number of filled buffer slots by a counting semaphore initialized to zero for an empty buffer.",
+        "A consumer waits on that semaphore before taking an item. If the count is zero it blocks; after producing an item, the producer signals the semaphore.",
+        "A semaphore therefore directly expresses the required empty-buffer wait, option C. A mutex separately protects concurrent changes to the buffer’s data structures."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q54",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 54,
+    "sourceNumber": 54,
+    "page": 23,
+    "section": "Part A · Computer Science",
+    "topic": "Operating Systems",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "54.  2Any  attempt  by  a  process  to  access\n      memory  allocated  to OS  or process  of\n       other user results into\n\n\n\n\n         (a)  Trap to OS\n\n         (b)   Context Switching\n\n         (c)   Page fault\n\n        (d)   Invocation to Scheduler Despatch\n\n\n\n5",
+    "regions": [
+      {
+        "page": 23,
+        "top": 478.828,
+        "bottom": 795,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-5.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "A"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=4",
+      "keyPage": 4
+    },
+    "solution": {
+      "steps": [
+        "Memory-protection hardware checks the process’s access against permissions or address-space bounds.",
+        "An illegal access raises a synchronous protection exception, transferring control to the operating system’s trap handler; the OS may then terminate or signal the process.",
+        "The immediate mechanism is a trap to the OS, option A. A context switch may follow handling, but it is not the protection event itself."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q55",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 55,
+    "sourceNumber": 55,
+    "page": 24,
+    "section": "Part A · Computer Science",
+    "topic": "Theory of Computation",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "55.  2Consider  the  deterministic  finite-state\n\n      automaton (DFA) below. The alphabet is\n\n        {a, b} . The state with a small incoming\n\n      arrow is the initial state, while the double\n\n         circle state denotes a final state.\n\n\n\n\n                a        b\n\n\n            b                     a\n\n                        a,b\n\n\n\n      Which of the following regular expressions\n\n       defines  the  language  accepted  by  the\n\n     DFA?\n\n\n\n\n         (a)   ab *\n\n\n         (b)   a * b *\n\n\n         (c)     ( ab )*\n\n\n        (d)   a * b\n\n6",
+    "regions": [
+      {
+        "page": 24,
+        "top": 155.491,
+        "bottom": 795,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-5.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "A"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=4",
+      "keyPage": 4
+    },
+    "solution": {
+      "steps": [
+        "The start state reaches the accepting state on exactly one a. A b read before that a goes to the dead state.",
+        "Once accepting, b loops in that state, but another a goes to the dead state. Thus exactly one initial a is followed by any number of b symbols.",
+        "The language is ab*, option A. The empty string is not accepted."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q56",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 56,
+    "sourceNumber": 56,
+    "page": 25,
+    "section": "Part A · Computer Science",
+    "topic": "Theory of Computation",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "56.  2Consider  the  Nondeterministic  Finite-\n     State Automaton (NFA)  below.  States\n     with a small incoming arrow are initial\n      states, while a double circle state denotes\n    a final state.\n\n\n\n\n\n    The number of states in the MINIMAL\n\n     Deterministic   Finite-State  Automaton\n\n    (DFA) for this language is:\n\n      (a)   2\n\n      (b)   4\n\n       (c)   6\n\n      (d)  8",
+    "regions": [
+      {
+        "page": 25,
+        "top": 155.521,
+        "bottom": 494.117,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-5.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "B"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=4",
+      "keyPage": 4
+    },
+    "solution": {
+      "steps": [
+        "The NFA can loop over any prefix in its first state, then take b and consume one final symbol to reach acceptance. It recognizes strings whose penultimate symbol is b.",
+        "A deterministic machine must remember the b/non-b status of the two most recent positions. The four Boolean states (0,0), (0,1), (1,0), (1,1) update by shifting in whether the next symbol is b; accept when the first component is one.",
+        "All four states are reachable. States with different first components are distinguished by the empty suffix; when only second components differ, one appended symbol distinguishes them. The minimal DFA has four states, option B."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q57",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 57,
+    "sourceNumber": 57,
+    "page": 25,
+    "section": "Part A · Computer Science",
+    "topic": "Theory of Computation",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "57.  2Consider  the  context-free grammar G\n       below. Here S is the starting non-terminal\n       symbol,  while  a  and  b  are  terminal\n       symbols.\n                S → aSb |T\n               T → bT |b\n      The language generated by G is:\n\n         (a)   {a mb n : 0 ≤ m < n}\n\n         (b)   {a mb n : 0 < m < n}\n\n         (c)   {a mb n : 0 < n ≤ m}\n\n        (d)   {a nb n : 0 ≤ n}\n\n\n7",
+    "regions": [
+      {
+        "page": 25,
+        "top": 494.117,
+        "bottom": 795,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-5.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "A"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=4",
+      "keyPage": 4
+    },
+    "solution": {
+      "steps": [
+        "Apply S→aSb exactly m times to obtain a^m T b^m. There is no requirement to apply that rule at least once, so m may be zero.",
+        "The rules T→bT|b generate b^k with k≥1. The complete word is a^m b^(m+k).",
+        "Writing n=m+k gives 0≤m<n, which is option A."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q58",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 58,
+    "sourceNumber": 58,
+    "page": 26,
+    "section": "Part A · Computer Science",
+    "topic": "Theory of Computation",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "58.  2Which of the following statements is NOT\n     true?\n\n      (a)    If  a  language   is  recursive   its\n         complement is recursive\n\n      (b)    If  a  language   is  recursive   its\n         complement       is      recursively\n         enumerable\n\n       (c)    If a language and  its complement\n          are  recursively  enumerable  it  is\n           recursive\n\n\n      (d)    If   a   language    is   recursively\n         enumerable its complement is also\n           recursively enumerable",
+    "regions": [
+      {
+        "page": 26,
+        "top": 155.498,
+        "bottom": 481.778,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-6.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "D"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=4",
+      "keyPage": 4
+    },
+    "solution": {
+      "steps": [
+        "A recursive language has a decider that halts on every input, so swapping its accept/reject results decides its complement. Recursive languages and their complements are recursively enumerable.",
+        "If both L and its complement are recursively enumerable, run their recognizers in parallel; one must eventually accept, yielding a decider for L.",
+        "A recursively enumerable language alone need not have a recursively enumerable complement. That unsupported closure claim is D."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q59",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 59,
+    "sourceNumber": 59,
+    "page": 26,
+    "section": "Part A · Computer Science",
+    "topic": "Theory of Computation",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "59.  2Which  of  the  following  statements  is\n      FALSE:\n\n         (a)  The   intersection   of  a   regular\n            language   and   a    context-free\n            language is context-free\n\n         (b)  The   intersection   of  a   regular\n            language and context-free language\n                is regular\n\n         (c)   The  union   of  two   context-free\n            languages is context-free\n\n        (d)  The union of two regular languages\n                is regular\n\n\n8",
+    "regions": [
+      {
+        "page": 26,
+        "top": 481.778,
+        "bottom": 795,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-6.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "B"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=4",
+      "keyPage": 4
+    },
+    "solution": {
+      "steps": [
+        "Context-free languages are closed under intersection with a regular language, but the result need only be context-free.",
+        "For a counterexample, intersect the regular language Σ* with the nonregular context-free language {aⁿbⁿ:n≥0}; the intersection is still {aⁿbⁿ:n≥0}, not regular.",
+        "Therefore B is false. The union closures in C and D are valid."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q60",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 60,
+    "sourceNumber": 60,
+    "page": 27,
+    "section": "Part A · Computer Science",
+    "topic": "Theory of Computation",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "60.  2Consider   the   context-free  grammar\n   G below. Here S  is the  starting non-\n     terminal  symbol,  while  a  and  b  are\n     terminal symbols.\n              S → aaSb |T\n             T → Tb| a\n    Which of the following statements is true\n     about the language L(G) generated by G?\n\n      (a)   aabbaabb belongs to L(G) but aabb\n          does not\n\n      (b)   aaaaabbb  belongs   to  L(G)  but\n         aaaabb does not\n\n       (c)   aaaabb   belongs   to   L(G)   but\n         aabbaabb does not\n\n      (d)  aaabb belongs to L(G) but aaaaabbb\n          does not",
+    "regions": [
+      {
+        "page": 27,
+        "top": 155.498,
+        "bottom": 452.918,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-6.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "B"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=4",
+      "keyPage": 4
+    },
+    "solution": {
+      "steps": [
+        "Applying S→aaSb m times and then S→T gives a^(2m) T b^m. The rules T→Tb|a give a b^k for k≥0.",
+        "Hence every generated word has an odd positive number of a symbols, 2m+1, followed by at least m b symbols.",
+        "aaaaabbb has m=2 and three b symbols, so it is generated. aaaabb has four a symbols and cannot be generated. The matching statement is B."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q61",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 61,
+    "sourceNumber": 61,
+    "page": 27,
+    "section": "Part A · Computer Science",
+    "topic": "Artificial Intelligence",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "61.  2Which of the following is not a connective\n      of First Order Logic with reference to AI\n      (Artificial Intelligence)?\n\n      (a)   ∧\n      (b)   ∨\n       (c)  <>\n      (d)  ¬",
+    "regions": [
+      {
+        "page": 27,
+        "top": 452.918,
+        "bottom": 587.438,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-6.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "C"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=4",
+      "keyPage": 4
+    },
+    "solution": {
+      "steps": [
+        "Standard propositional connectives used inside first-order formulas include conjunction ∧, disjunction ∨ and negation ¬, together with implication and equivalence.",
+        "First-order logic adds quantifiers and predicates to these logical building blocks. The symbol <> is not one of the listed standard first-order connectives.",
+        "Choose C. A programming-language comparison notation should not be mistaken for a logical connective in this question."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q62",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 62,
+    "sourceNumber": 62,
+    "page": 27,
+    "section": "Part A · Computer Science",
+    "topic": "Artificial Intelligence",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "62.   2A hybrid Bayesian network contains\n\n         (a)  Only continuous variables\n\n         (b)  Only discrete variables\n\n         (c)   Both  discrete  and  discontinuous\n             variables\n        (d)  Both   continuous   and   discrete\n             variables\n\n\n9",
+    "regions": [
+      {
+        "page": 27,
+        "top": 587.438,
+        "bottom": 795,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-6.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "D"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=4",
+      "keyPage": 4
+    },
+    "solution": {
+      "steps": [
+        "A purely discrete Bayesian network has only discrete variables; a purely continuous one has only continuous variables.",
+        "A hybrid Bayesian network combines discrete variables with continuous variables and represents the appropriate conditional distributions.",
+        "Both continuous and discrete variables is D; “discontinuous” is not the contrasting variable category intended here."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q63",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 63,
+    "sourceNumber": 63,
+    "page": 28,
+    "section": "Part A · Computer Science",
+    "topic": "Distributed Systems",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "63.  2Which of the following scenario may not\n     be a good  fit  for HDFS  in Big data\n    paradigm?\n\n\n      (a)  HDFS is not suitable for scenarios\n          requiring     multiple/simultaneous\n           writes to the same file\n\n      (b)  HDFS  is suitable for storing data\n           related to applications requiring low\n           latency data access\n\n\n\n       (c)  HDFS  is suitable for storing data\n           related  to  applications  requiring\n          high latency data access\n\n\n\n      (d)  None of the above",
+    "regions": [
+      {
+        "page": 28,
+        "top": 155.498,
+        "bottom": 465.878,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-6.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "A",
+        "B"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=4",
+      "keyPage": 4
+    },
+    "solution": {
+      "steps": [
+        "HDFS targets large files and high-throughput streaming access rather than low-latency random reads. It also normally uses a single-writer model for a file.",
+        "Simultaneous writers to the same file are therefore a poor fit, as A states. The claim in B that HDFS suits low-latency data access is also not a suitable characterization.",
+        "The final key accepts either A or B. The contradictory phrasing of B should not be learned as a positive HDFS capability."
+      ]
+    },
+    "analysisNote": "This question has a wording, convention or final-key interpretation caveat. Read the worked analysis before treating the published choice as a general technical rule."
+  },
+  {
+    "id": "isro-cs-2023-a-q64",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 64,
+    "sourceNumber": 64,
+    "page": 28,
+    "section": "Part A · Computer Science",
+    "topic": "Programming",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "64.   2A standard Java API for monitoring and\n    managing applications is\n\n      (a)  JVM\n      (b)  JVN\n       (c)  JMX\n      (d)  JMY",
+    "regions": [
+      {
+        "page": 28,
+        "top": 465.878,
+        "bottom": 573.938,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-6.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "C"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=4",
+      "keyPage": 4
+    },
+    "solution": {
+      "steps": [
+        "JMX expands to Java Management Extensions. It provides a standard management and monitoring framework through managed objects, or MBeans.",
+        "A JVM executes Java bytecode; it is not itself the name of this management API. JVN and JMY are distractors here.",
+        "Choose C, JMX."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q65",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 65,
+    "sourceNumber": 65,
+    "page": 28,
+    "section": "Part A · Computer Science",
+    "topic": "Machine Learning",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "65.  2Which   of   the   following   clustering\n       technique is used by K- Means Algorithm:\n\n\n         (a)   Hierarchical Technique\n         (b)   Partitional technique\n         (c)   Divisive\n\n        (d)   Agglomerative\n\n\n0",
+    "regions": [
+      {
+        "page": 28,
+        "top": 573.938,
+        "bottom": 795,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-6.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "B"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=4",
+      "keyPage": 4
+    },
+    "solution": {
+      "steps": [
+        "K-means maintains k cluster centers and assigns every observation to one of those k clusters.",
+        "It alternates assignment to a nearest center with recomputing centers from the assigned points, optimizing a within-cluster squared-distance objective.",
+        "This is a partitional method, option B; it does not primarily build a hierarchy by repeated splits or merges."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q66",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 66,
+    "sourceNumber": 66,
+    "page": 29,
+    "section": "Part A · Computer Science",
+    "topic": "Distributed Systems",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "66.  2Which  type   of  data  storage  system\n    Cassandra is?\n\n      (a)   Distributed\n\n      (b)   Centralized\n\n       (c)   Parallel\n\n      (d)  Dumb",
+    "regions": [
+      {
+        "page": 29,
+        "top": 155.498,
+        "bottom": 346.777,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-6.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "A"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=4",
+      "keyPage": 4
+    },
+    "solution": {
+      "steps": [
+        "Apache Cassandra partitions data across a cluster and replicates it across nodes. Its architecture is designed for distributed availability and scale.",
+        "No single centralized server holds the entire logical database as the required coordinator for all requests.",
+        "The storage-system classification asked for is distributed, option A."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q67",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 67,
+    "sourceNumber": 67,
+    "page": 29,
+    "section": "Part A · Computer Science",
+    "topic": "Cloud Computing",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "67.  2The cloud infrastructure solely for a single\n     organisation within its premises is\n\n      (a)   public cloud\n\n      (b)   private cloud\n\n       (c)  common cloud\n\n      (d)   hybrid cloud",
+    "regions": [
+      {
+        "page": 29,
+        "top": 346.777,
+        "bottom": 545.678,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-6.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "B"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=5",
+      "keyPage": 5
+    },
+    "solution": {
+      "steps": [
+        "A public cloud serves a broad set of customers; a private cloud is dedicated to one organization.",
+        "The question additionally places that dedicated infrastructure within the organization’s premises. That is an on-premises private-cloud deployment.",
+        "Choose B. A hybrid cloud would combine distinct cloud environments rather than just describe this single dedicated deployment."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q68",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 68,
+    "sourceNumber": 68,
+    "page": 29,
+    "section": "Part A · Computer Science",
+    "topic": "Cloud Computing",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "68.  2Temporarily  renting  the  capacity  to\n       handle spikes in load is called\n\n\n\n         (a)   Cloud sharing\n\n         (b)   Cloud computing\n\n         (c)   Cloud bursting\n\n        (d)   Cloud loading\n\n\n1",
+    "regions": [
+      {
+        "page": 29,
+        "top": 545.678,
+        "bottom": 795,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-6.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "C"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=5",
+      "keyPage": 5
+    },
+    "solution": {
+      "steps": [
+        "A steady base workload may run on privately owned resources while exceptional demand exceeds local capacity.",
+        "Temporarily obtaining extra cloud capacity for those spikes is called cloud bursting; the extra capacity can be released when the spike ends.",
+        "Choose C. “Cloud loading” is not the standard term for this capacity pattern."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q69",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 69,
+    "sourceNumber": 69,
+    "page": 30,
+    "section": "Part A · Computer Science",
+    "topic": "Cloud Computing",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "69.  2State whether true or false :\n       (i)   Virtualisation   facilitates  multiple\n       OS  simultaneously  on  the  same\n         hardware\n        (ii)   In dual boot, multiple OS can run\n          simultaneously\n\n\n\n      (a)    (i) True (ii) False\n\n      (b)    (i) False (ii) True\n\n       (c)     (i) True (ii) True\n\n      (d)    (i) False (ii) False",
+    "regions": [
+      {
+        "page": 30,
+        "top": 155.499,
+        "bottom": 403.538,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-6.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "A"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=5",
+      "keyPage": 5
+    },
+    "solution": {
+      "steps": [
+        "A hypervisor can divide a physical machine’s resources among multiple virtual machines, each running its own operating system concurrently. Statement i is true.",
+        "Dual boot selects which installed operating system starts the machine; ordinary dual boot does not run both installed systems simultaneously. Statement ii is false.",
+        "The pair true/false is option A."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q70",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 70,
+    "sourceNumber": 70,
+    "page": 30,
+    "section": "Part A · Computer Science",
+    "topic": "Cloud Computing",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "70.   2In which of the virtualization techniques,\n     hypervisor modifies the guest OS?\n\n      (a)   Full virtualization\n\n      (b)   Para virtualization\n\n       (c)   Both (a) and (b)\n\n      (d)  None of the above",
+    "regions": [
+      {
+        "page": 30,
+        "top": 403.538,
+        "bottom": 574.598,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-6.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "B"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=5",
+      "keyPage": 5
+    },
+    "solution": {
+      "steps": [
+        "Full virtualization aims to present virtual hardware on which an unmodified guest operating system can run.",
+        "Paravirtualization instead uses a guest that is modified or aware of the virtualization interface, often making explicit hypercalls.",
+        "The guest-modification technique is B. More precisely, the guest is adapted to cooperate with the hypervisor; the hypervisor need not literally rewrite it at runtime."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q71",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 71,
+    "sourceNumber": 71,
+    "page": 30,
+    "section": "Part A · Computer Science",
+    "topic": "Computer Networks",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "71.  2Which of the following is the cause of Ping\n        of death issue related to ICMP packets?\n\n         (a)   Buffer overflow\n\n         (b)   Divide by ZERO\n\n         (c)   Missing input sanitisation\n\n        (d)   Privilege escalation\n\n\n2",
+    "regions": [
+      {
+        "page": 30,
+        "top": 574.598,
+        "bottom": 795,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-6.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "A"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=5",
+      "keyPage": 5
+    },
+    "solution": {
+      "steps": [
+        "The historical ping-of-death attack sent malformed or oversized IP/ICMP traffic that became too large after reassembly.",
+        "Vulnerable implementations mishandled the size and could overrun an allocated buffer, causing a crash or other failure.",
+        "The immediate failure mechanism is buffer overflow, option A. Input validation is a defense, not a more specific description of the overflow asked for."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q72",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 72,
+    "sourceNumber": 72,
+    "page": 31,
+    "section": "Part A · Computer Science",
+    "topic": "Information Security",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "72.  2Match the following and select the correct\n        option:\n           (i)  Encryption      (P)  Manipulation\n\n                                       of\n\n                                     identification\n\n                                       of a host\n\n                                (through NIC\n\n                                      identifier)\n\n           (ii) MAC Cloning   (Q) Determining\n\n                                  version and\n\n                         name of OS\n\n                            and OS\n\n                                        utilities\n\n           (iii) ARP Spoofing   (R)  Protecting the\n\n                                    confidentiality\n\n         (iv) Finger printing (S)  Poisoning the\n\n                              IP to MAC\n\n                                address\n\n                            mapping\n\n\n         (a)    (i) - (R), (ii) - (P), (iii) - (S), (iv) - (Q)\n\n         (b)    (i) - (P), (ii) - (R), (iii) - (S), (iv) - (Q)\n\n         (c)     (i) - (R), (ii) - (S), (iii) - (P), (iv) - (Q)\n\n        (d)    (i) - (R), (ii) - (Q), (iii) - (S), (iv) – (P)\n\n3",
+    "regions": [
+      {
+        "page": 31,
+        "top": 155.498,
+        "bottom": 795,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-7.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "A"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=5",
+      "keyPage": 5
+    },
+    "solution": {
+      "steps": [
+        "Encryption protects confidentiality, giving i-R. MAC cloning copies or changes a network-interface identifier, giving ii-P.",
+        "ARP spoofing corrupts the mapping between IP and MAC addresses, giving iii-S. Fingerprinting infers system or software versions, giving iv-Q.",
+        "The complete mapping R,P,S,Q is option A."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q73",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 73,
+    "sourceNumber": 73,
+    "page": 32,
+    "section": "Part A · Computer Science",
+    "topic": "Information Security",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "73.  2Match the following in the context of\n     Information Security which are closely\n     associated\n        (i)  Ingress filtering   (P) Data\n                                leakage\n                                prevention\n        (ii) Egress filtering   (Q) Hiding\n                                   identity of\n                              systems\n        (iii) NAT             (R) Keep track\n                                       of TCP/IP\n                                 connections\n       (iv) Stateful firewall   (S)  Malicious\n                                        traffic\n                                prevention\n\n\n\n      (a)    (i) – (S), (ii) – (P), (iii) – (Q), (iv) – (R)\n\n      (b)    (i) – (P), (ii) – (R), (iii) – (S), (iv) – (Q)\n\n       (c)     (i) – (S), (ii) – (R), (iii) – (P), (iv) – (Q)\n\n      (d)    (i) – (R), (ii) – (Q), (iii) – (S), (iv) – (P)",
+    "regions": [
+      {
+        "page": 32,
+        "top": 155.498,
+        "bottom": 557.138,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-7.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "A"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=5",
+      "keyPage": 5
+    },
+    "solution": {
+      "steps": [
+        "Ingress filtering examines incoming traffic for malicious or invalid traffic, so i-S. Egress filtering checks outbound traffic and can help prevent data leakage, so ii-P.",
+        "NAT hides or translates internal addressing, giving iii-Q. A stateful firewall tracks connection state, giving iv-R.",
+        "The mapping S,P,Q,R is option A. NAT is not a complete security policy by itself."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q74",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 74,
+    "sourceNumber": 74,
+    "page": 32,
+    "section": "Part A · Computer Science",
+    "topic": "Information Security",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "74.  2Asymmetric encryption is not suitable for\n\n\n\n         (a)   Confidentiality\n\n         (b)   Authentication\n\n         (c)  Key Exchange\n\n        (d)   Prevention of Denial of Service\n\n\n4",
+    "regions": [
+      {
+        "page": 32,
+        "top": 557.138,
+        "bottom": 795,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-7.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "D"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=5",
+      "keyPage": 5
+    },
+    "solution": {
+      "steps": [
+        "Asymmetric cryptography supports confidentiality through public-key encryption, authentication through signatures, and secure key-establishment protocols.",
+        "A denial-of-service attack primarily targets availability by exhausting resources; encryption alone does not stop an attacker from consuming bandwidth or server work.",
+        "Prevention of denial of service is therefore D, the purpose for which asymmetric encryption alone is not suitable."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q75",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 75,
+    "sourceNumber": 75,
+    "page": 33,
+    "section": "Part A · Computer Science",
+    "topic": "Information Security",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "75.  2CAPTCHA is used to provide protection\n    from\n\n      (a)   Zero day attack\n\n      (b)   Buffer overflow\n\n       (c)   Automated scripted attack\n\n      (d)  Man in the middle attack",
+    "regions": [
+      {
+        "page": 33,
+        "top": 155.498,
+        "bottom": 347.018,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-7.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "C"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=5",
+      "keyPage": 5
+    },
+    "solution": {
+      "steps": [
+        "A CAPTCHA challenges a requester to perform a task intended to be easier for a human than a simple automated script.",
+        "Its purpose is to increase the cost of automated form submission, account creation or similar scripted abuse.",
+        "Choose C, automated scripted attack. A CAPTCHA does not by itself stop a buffer overflow or a man-in-the-middle attack."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q76",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 76,
+    "sourceNumber": 76,
+    "page": 33,
+    "section": "Part A · Computer Science",
+    "topic": "Software Engineering",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "76.  2The MCDC  software  testing  technique\n     stands for\n\n      (a)   Multiple    Conditions    Decision\n         Coverage\n      (b)   Multiple     Coverage     Decision\n          Conditions\n       (c)   Modified     Condition     Decision\n         Coverage\n      (d)  None of the above",
+    "regions": [
+      {
+        "page": 33,
+        "top": 347.018,
+        "bottom": 564.758,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-7.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "C"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=5",
+      "keyPage": 5
+    },
+    "solution": {
+      "steps": [
+        "MC/DC is a structural coverage criterion for Boolean decisions. It requires showing that each condition can independently affect the decision’s outcome.",
+        "It is stronger than merely observing each condition or each decision once and is different from testing every combination of conditions.",
+        "The expansion is Modified Condition/Decision Coverage, option C."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q77",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 77,
+    "sourceNumber": 77,
+    "page": 33,
+    "section": "Part A · Computer Science",
+    "topic": "Software Engineering",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "77.  2Regression testing focuses on validating\n\n\n         (a)  module structure\n\n         (b)  module interfaces\n\n         (c)   software changes\n\n        (d)  None of the above\n\n\n5",
+    "regions": [
+      {
+        "page": 33,
+        "top": 564.758,
+        "bottom": 795,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-7.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "C"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=5",
+      "keyPage": 5
+    },
+    "solution": {
+      "steps": [
+        "Changing software can unintentionally affect behavior that worked before the change. Regression testing reruns relevant tests to detect those regressions.",
+        "The focus is therefore on validating the effects of software changes across existing functionality.",
+        "Choose C. Module structure or interfaces may be tested, but neither is the defining focus of regression testing."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q78",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 78,
+    "sourceNumber": 78,
+    "page": 34,
+    "section": "Part A · Computer Science",
+    "topic": "Software Engineering",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "78.  2HIPO chart is also known as\n\n\n\n      (a)  UML diagram\n\n      (b)   Structure chart\n\n       (c)  DFD\n\n      (d)  None of the above",
+    "regions": [
+      {
+        "page": 34,
+        "top": 155.498,
+        "bottom": 348.218,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-7.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "B"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=5",
+      "keyPage": 5
+    },
+    "solution": {
+      "steps": [
+        "HIPO means Hierarchy plus Input-Process-Output. Its hierarchical part documents a system’s module decomposition.",
+        "That module hierarchy is commonly represented as a structure chart, supplemented by input/process/output descriptions.",
+        "Choose B, not a data-flow diagram or a UML diagram merely because it also diagrams a system."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q79",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 79,
+    "sourceNumber": 79,
+    "page": 34,
+    "section": "Part A · Computer Science",
+    "topic": "Software Engineering",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "79.  2McCabe’s cyclomatic complexity number\n      of  a  program  control  graph  ‘G’  with\n     e edges, n nodes and p disconnected paths\n      is defined as\n\n\n\n\n      (a)  n – e + 2p\n\n      (b)   e – n + 2 + p\n\n       (c)   e – n + 2p\n\n      (d)  n – e + p",
+    "regions": [
+      {
+        "page": 34,
+        "top": 348.218,
+        "bottom": 575.438,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-7.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "B",
+        "C"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=5",
+      "keyPage": 5
+    },
+    "solution": {
+      "steps": [
+        "For a control-flow graph with e edges, n nodes and p connected components, the standard cyclomatic-complexity formula is V=e−n+2p.",
+        "For a single connected component this reduces to e−n+2 and counts independent control-flow paths under the usual construction. This is the conventional expression in C.",
+        "The final key accepts B as well as C. The displayed extra “+p” in B is not algebraically identical to the standard general formula; the scorer preserves the official acceptance set without asserting that identity."
+      ]
+    },
+    "analysisNote": "This question has a wording, convention or final-key interpretation caveat. Read the worked analysis before treating the published choice as a general technical rule."
+  },
+  {
+    "id": "isro-cs-2023-a-q80",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 80,
+    "sourceNumber": 80,
+    "page": 34,
+    "section": "Part A · Computer Science",
+    "topic": "Databases",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0.3333333333333333,
+    "prompt": "80.  2Entity Relationship model shows the\n\n         (a)   Static view\n\n         (b)   Functional view\n\n         (c)   Dynamic view\n\n        (d)   All of the above\n\n\n6\nCOMPUTER SCIENCE)  2023\n\n Part ‘B’\n\n¢मता परȣ¢ण\n BILITY TEST",
+    "regions": [
+      {
+        "page": 34,
+        "top": 575.438,
+        "bottom": 795,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-7.json.gz"
+      },
+      {
+        "page": 35,
+        "top": 150,
+        "bottom": 237.364,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-7.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "A"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=5",
+      "keyPage": 5
+    },
+    "solution": {
+      "steps": [
+        "An entity-relationship model describes entity types, their attributes and the relationships between them.",
+        "It captures the structure of stored information rather than time-ordered execution or changing process behavior.",
+        "It is the static view, option A."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q81",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 81,
+    "sourceNumber": 81,
+    "page": 35,
+    "section": "Part B · Aptitude",
+    "topic": "Aptitude",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0,
+    "prompt": "81.  Which option replaces the question mark?\n                                            (1 Mark)\n\n\n\n\n\n        1.\n\n\n\n        2.\n\n\n\n\n\n        3.\n\n\n\n\n\n        4.\n\n        (a)   1\n        (b)   2\n         (c)   3\n        (d)  4\n\n7",
+    "regions": [
+      {
+        "page": 35,
+        "top": 237.364,
+        "bottom": 795,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-7.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "D"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=5",
+      "keyPage": 5
+    },
+    "solution": {
+      "steps": [
+        "Identify the relationship in the first row: paint is the material, and a paintbrush is the instrument used to apply it.",
+        "Apply the same material/instrument relationship to thread. A needle is the tool used to carry thread through fabric; a dress is a product and scissors cut rather than stitch.",
+        "The needle is picture 4, so select D."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q82",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 82,
+    "sourceNumber": 82,
+    "page": 36,
+    "section": "Part B · Aptitude",
+    "topic": "Aptitude",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0,
+    "prompt": "82.  Which option replaces the question mark?\n                                           (1 Mark)\n\n\n\n\n\n       (a)  A\n       (b)  B\n        (c)  C\n       (d)  D",
+    "regions": [
+      {
+        "page": 36,
+        "top": 163.504,
+        "bottom": 445.684,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-8.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "B"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=5",
+      "keyPage": 5
+    },
+    "solution": {
+      "steps": [
+        "Compare all features in the triangle example: the large upright figure becomes sideways, while its internal stripes remain vertical. The small outlined symbol moves to the upper right and becomes filled.",
+        "Apply that same feature pattern to the rectangle: it must become a horizontal rectangle with vertical hatching, with a filled small rectangle at the upper right.",
+        "Only picture B has that combination. A and C leave the small symbol unfilled; D changes the stripe orientation."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q83",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 83,
+    "sourceNumber": 83,
+    "page": 36,
+    "section": "Part B · Aptitude",
+    "topic": "Aptitude",
+    "type": "MCQ",
+    "marks": 2,
+    "penalty": 0,
+    "prompt": "83.  Which option replaces the question mark?\n                                           (2 Marks)\n\n\n\n\n\n        (a)  A\n        (b)  B\n         (c)  C\n        (d)  D\n\n8",
+    "regions": [
+      {
+        "page": 36,
+        "top": 445.684,
+        "bottom": 795,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-8.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "B"
+      ],
+      "marks": 2,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=6",
+      "keyPage": 6
+    },
+    "solution": {
+      "steps": [
+        "Use the symbol legend from left to right. The filled-circle operator shades the first item; the cross-in-circle operator halves the first item’s size.",
+        "The first item in the target is the blue rectangle. It is already shaded, so shading leaves its fill unchanged; halving then makes it a smaller blue rectangle.",
+        "The unfilled oval and the crescent remain unchanged. This is option B, not the option with an unfilled small rectangle."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q84",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 84,
+    "sourceNumber": 84,
+    "page": 37,
+    "section": "Part B · Aptitude",
+    "topic": "Aptitude",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0,
+    "prompt": "84.  You are a retail clerk who typically works\n     Monday through  Friday. You  arrive  at\n      work and  notice  the new  schedule  is\n       posted, and your manager has given you a\n      Saturday shift. It happens to be your son's\n      birthday on Saturday, and you have a\n      party   planned.  What   is   the  most\n       appropriate response?             (1 Mark)\n\n\n\n        (a)  Speak  with  your  manager  and\n            explain you have a birthday party\n           planned  for your son on Saturday\n          and ask if they can find someone else\n            or  if you can find someone to cover\n           your shift\n\n\n\n\n\n        (b)  Ask your coworkers if they can cover\n           your  shift  because  you  have  a\n            birthday party for your son planned\n\n\n\n         (c)   Pretend  like you  did not see the\n            schedule  since  you  always  work\n         Monday through Friday and do not\n          show up on Saturday\n\n\n        (d)  Do not say anything to anyone, and\n           plan on calling in sick on Saturday\n\n\n\n\n9",
+    "regions": [
+      {
+        "page": 37,
+        "top": 163.504,
+        "bottom": 795,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-8.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "A"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=6",
+      "keyPage": 6
+    },
+    "solution": {
+      "steps": [
+        "The conflict is a legitimate scheduling issue, but the posted shift is still an assigned work obligation.",
+        "Inform the manager promptly, explain the existing commitment and request an approved replacement or permission to arrange cover. This respects both the personal commitment and the manager’s staffing responsibility.",
+        "A is the most appropriate response. Ignoring the shift or falsely calling in sick creates an avoidable work and honesty problem."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q85",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 85,
+    "sourceNumber": 85,
+    "page": 38,
+    "section": "Part B · Aptitude",
+    "topic": "Aptitude",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0,
+    "prompt": "85.  Which of the following best completes the\n      passage below?\n      In a survey of job applicants, two-fifths\n      admitted  to  being  at  least  a   little\n       dishonest.  However,  the  survey  may\n      underestimate  the  proportion   of   job\n       applicants who  are  dishonest,  because\n      –––––––––––.                     (1 Mark)\n\n\n\n\n\n        (a)  some  dishonest  people  taking  the\n           survey might have claimed on the\n           survey to be honest\n\n\n        (b)  some generally honest people taking\n            the survey might have claimed on\n            the survey to be dishonest\n\n\n\n\n         (c)   some  people who  claimed on  the\n           survey  to  be  at  least  a   little\n            dishonest may be very dishonest\n\n\n        (d)  some  people who  claimed on  the\n           survey  to be  dishonest may have\n           been answering honestly\n\n\n\n\n0",
+    "regions": [
+      {
+        "page": 38,
+        "top": 163.504,
+        "bottom": 795,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-8.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "A"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=6",
+      "keyPage": 6
+    },
+    "solution": {
+      "steps": [
+        "An underestimate occurs if some genuinely dishonest applicants are counted among those reporting honesty.",
+        "Self-reporting allows exactly that error: a dishonest respondent can falsely claim to be honest, reducing the measured dishonest fraction below the true fraction.",
+        "That is A. Honest people falsely claiming dishonesty would push the estimate in the opposite direction."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q86",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 86,
+    "sourceNumber": 86,
+    "page": 39,
+    "section": "Part B · Aptitude",
+    "topic": "Aptitude",
+    "type": "MCQ",
+    "marks": 2,
+    "penalty": 0,
+    "prompt": "86.   Eight friends P, Q, R, S, T, V, W and Y are\n       sitting around a square table.\n       1.   Out of eight, four persons are sitting\n           at the corners of the table and the\n           other four are sitting at the mid  -\n           points of each side of the table.\n       2.   Persons at the corners are facing the\n           centre while the persons at the mid -\n           points of side are facing outside.\n       3.   S is third to the right of P. P is facing\n           the centre.\n       4.  Y is not sitting beside P or S.\n       5.   T is third to the right of R.\n       6.  R is not sitting at the mid - point of\n          any side of the table.\n       7.  R is also not beside Y.\n       8.   There is only one person between P\n         and V.\n       9.  Q is not sitting beside V.\n\n    How many  people  are  there  between\n    T and Q?                          (2 Marks)\n\n\n       (a)   1\n       (b)   2\n        (c)   3\n       (d)  None",
+    "regions": [
+      {
+        "page": 39,
+        "top": 162.424,
+        "bottom": 498.844,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-8.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "A"
+      ],
+      "marks": 2,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=6",
+      "keyPage": 6
+    },
+    "solution": {
+      "steps": [
+        "Fix P at one corner to remove rotational duplicates. Since corner occupants face inward, place S third to P’s right, and place R at a corner with T third to its right.",
+        "Enforce the remaining adjacency and one-person-between constraints. One clockwise arrangement, up to rotation, is P, T, Y, Q, R, S, V, W. Here Y is beside neither P, S nor R, V is one seat away from P with one person between, and Q is not beside V.",
+        "Along the shorter arc from T to Q, only Y sits between them. The number is one, option A."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q87",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 87,
+    "sourceNumber": 87,
+    "page": 39,
+    "section": "Part B · Aptitude",
+    "topic": "Aptitude",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0,
+    "prompt": "87.  Which option replaces the question mark?\n                                            (1 Mark)\n\n\n\n\n\n        1.                    2.\n\n\n\n        3.                    4.\n\n\n        (a)   1\n        (b)   2\n         (c)   3\n        (d)  4\n\n1",
+    "regions": [
+      {
+        "page": 39,
+        "top": 498.844,
+        "bottom": 795,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-8.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "A"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=6",
+      "keyPage": 6
+    },
+    "solution": {
+      "steps": [
+        "Read each domino as (top dots,bottom dots). The shown sequence starts (3,2),(2,1),(1,0),(0,1),(1,2),(2,3).",
+        "The dot counts descend to zero and rise again, then repeat the mirrored descent: the two missing dominoes are (3,2) followed by (2,1), before the final (1,0).",
+        "Option 1 contains exactly those two dominoes, so choose A."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q88",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 88,
+    "sourceNumber": 88,
+    "page": 40,
+    "section": "Part B · Aptitude",
+    "topic": "Aptitude",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0,
+    "prompt": "88.  Which one will replace the question mark?\n                                           (1 Mark)\n\n\n\n\n\n       (a)   45\n       (b)   8\n        (c)   38\n       (d)  48",
+    "regions": [
+      {
+        "page": 40,
+        "top": 163.504,
+        "bottom": 392.464,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-8.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "C"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=6",
+      "keyPage": 6
+    },
+    "solution": {
+      "steps": [
+        "Test a rule against both complete figures: 0+6+2+4−2=10, and 6+2+8+10−2=24.",
+        "Apply the same sum-of-four-outer-numbers-minus-two rule to the third figure: 4+14+10+12−2=38.",
+        "The missing number is 38, option C. Checking the rule on both examples is important because a single example permits many arbitrary rules."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q89",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 89,
+    "sourceNumber": 89,
+    "page": 40,
+    "section": "Part B · Aptitude",
+    "topic": "Aptitude",
+    "type": "MCQ",
+    "marks": 2,
+    "penalty": 0,
+    "prompt": "89.  Which option replaces the question mark?\n                                           (2 Marks)\n\n\n\n\n\n        (a)  A\n        (b)  B\n         (c)  C\n        (d)  D\n\n2",
+    "regions": [
+      {
+        "page": 40,
+        "top": 392.464,
+        "bottom": 795,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-8.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "C"
+      ],
+      "marks": 2,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=6",
+      "keyPage": 6
+    },
+    "solution": {
+      "steps": [
+        "Use the illustrated transformation chains to compare the fill, the vertical line’s side and the diagonal’s direction separately; the operation symbols have no independent written mathematical definition.",
+        "For the target chain the final-key choice has a white interior with a dark vertical line on the right and a diagonal from upper left to lower right. A and B retain dark interiors; D has the other vertical/diagonal arrangement.",
+        "This is picture C, the published answer. The sparse examples do not uniquely define arbitrary transformations on every possible figure, so this is an interpretation of the pictured convention rather than a general algebra of those symbols."
+      ]
+    },
+    "analysisNote": "This question has a wording, convention or final-key interpretation caveat. Read the worked analysis before treating the published choice as a general technical rule."
+  },
+  {
+    "id": "isro-cs-2023-a-q90",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 90,
+    "sourceNumber": 90,
+    "page": 41,
+    "section": "Part B · Aptitude",
+    "topic": "Aptitude",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0,
+    "prompt": "90.   Fact 1 :  Pictures can tell a story.\n     Fact 2 :   All storybooks have pictures.\n     Fact 3 :  Some storybooks have words.\n        If the  first three statements are  facts,\n     which  of the following statements must\n      also be a fact?\n       I :   Pictures can tell a story better than\n          words can.\n        II:   The stories in storybooks are very\n           simple.\n        III:  Some storybooks have both words\n         and pictures.                 (1 Mark)\n\n       (a)   I only\n       (b)   II only\n        (c)    III only\n       (d)  None of the statements is a known\n             fact",
+    "regions": [
+      {
+        "page": 41,
+        "top": 162.425,
+        "bottom": 448.205,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-9.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "C"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=6",
+      "keyPage": 6
+    },
+    "solution": {
+      "steps": [
+        "All storybooks have pictures, and some storybooks have words. Those particular word-containing storybooks therefore also have pictures.",
+        "This proves III: some storybooks have both words and pictures. The facts say nothing about whether pictures tell stories better or whether storybook stories are simple.",
+        "Only III follows, option C."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q91",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 91,
+    "sourceNumber": 91,
+    "page": 41,
+    "section": "Part B · Aptitude",
+    "topic": "Aptitude",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0,
+    "prompt": "91.   Statement : Exporters in the capital are\n                    alleging   that   commercial\n                 banks are violating a Reserve\n               Bank  of  India  directive  to\n                   operate   a   post-shipment\n                   export credit denominated in\n                    foreign      currency      at\n                    international   rates   from\n                 January this year.\n      Courses of Action:\n         I.   The   officers   concerned   in   the\n           commercial   banks   are   to   be\n           suspended.\n         II.   The RBI should be asked  to stop\n            giving such directives to commercial\n           banks.                       (1 Mark)\n\n        (a)  Only I follow\n        (b)  Only II follows\n         (c)   Either I or II follows\n        (d)   Neither I nor II follows\n\n3",
+    "regions": [
+      {
+        "page": 41,
+        "top": 448.205,
+        "bottom": 795,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-9.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "D"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=6",
+      "keyPage": 6
+    },
+    "solution": {
+      "steps": [
+        "The statement reports an allegation, not a completed finding of misconduct. Immediate suspension of named officers does not follow without investigation.",
+        "Nor does an allegation that banks ignored a directive imply that the regulator should stop issuing legitimate directives. That would not address compliance with the existing instruction.",
+        "Neither proposed course follows from the given information, so choose D."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q92",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 92,
+    "sourceNumber": 92,
+    "page": 42,
+    "section": "Part B · Aptitude",
+    "topic": "Aptitude",
+    "type": "MCQ",
+    "marks": 2,
+    "penalty": 0,
+    "prompt": "92.   Find out the wrong number in the series.\n       7, 8, 18, 57, 228, 1165, 6996      (2 Marks)\n\n       (a)   7\n       (b)   8\n        (c)   6996\n       (d)  228",
+    "regions": [
+      {
+        "page": 42,
+        "top": 163.504,
+        "bottom": 326.284,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-9.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "D"
+      ],
+      "marks": 2,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=6",
+      "keyPage": 6
+    },
+    "solution": {
+      "steps": [
+        "The intended recurrence multiplies by successive integers and adds the same integer: 7×1+1=8, 8×2+2=18, and 18×3+3=57.",
+        "The next term should be 57×4+4=232. Then 232×5+5=1165 and 1165×6+6=6996, agreeing with the later terms.",
+        "Thus 228 is the incorrect term; it should be 232. Choose D."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q93",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 93,
+    "sourceNumber": 93,
+    "page": 42,
+    "section": "Part B · Aptitude",
+    "topic": "Aptitude",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0,
+    "prompt": "93.   Directions    :  The  graph  given  below\n       represents the variations in earnings in\n      rupees over a week. Study the graph and\n      answer questions given below     (1 Mark)\n\n\n\n\n\n     The  difference  in  earnings was  large\n      between\n\n\n\n        (a)  Sunday-Monday\n\n        (b)  Tuesday-Wednesday\n\n         (c)   Thursday-Friday\n\n        (d)  None of these\n\n4",
+    "regions": [
+      {
+        "page": 42,
+        "top": 326.284,
+        "bottom": 795,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-9.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "A"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=6",
+      "keyPage": 6
+    },
+    "solution": {
+      "steps": [
+        "Read the relevant plotted earnings: Sunday about 100, Monday 500, Tuesday 300, Wednesday 600, Thursday 650 and Friday 300 rupees.",
+        "The listed absolute changes are |500−100|=400 for Sunday–Monday, |600−300|=300 for Tuesday–Wednesday, and |300−650|=350 for Thursday–Friday.",
+        "The greatest of these is 400, so choose A, Sunday–Monday. Compare absolute differences, not just whether the line rises or falls."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q94",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 94,
+    "sourceNumber": 94,
+    "page": 43,
+    "section": "Part B · Aptitude",
+    "topic": "Aptitude",
+    "type": "MCQ",
+    "marks": 1,
+    "penalty": 0,
+    "prompt": "94.   Study the following table  carefully and\n     answer the questions given below it:\n\n                          Toys\n          Years\n            A   B   C  D   E\n\n          1982   200  150  78   90   65\n\n          1983   150  180  100  105  70\n\n          1984   180  175  92   110  85\n\n          1985   195  160  120  125  75\n\n          1986   220  185  130  135  80\n\n    What was the percentage (approximate)\n      increase in production of D type of toys\n     from 1983 to 1985?                (1 Mark)\n\n\n\n       (a)   10\n\n       (b)   20\n\n        (c)   19\n\n       (d)  76",
+    "regions": [
+      {
+        "page": 43,
+        "top": 163.504,
+        "bottom": 552.904,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-9.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "C"
+      ],
+      "marks": 1,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=6",
+      "keyPage": 6
+    },
+    "solution": {
+      "steps": [
+        "For type D toys, the table gives 105 units in 1983 and 125 units in 1985.",
+        "The increase is 125−105=20. Percentage increase uses the original quantity as denominator: (20/105)×100≈19.05%.",
+        "The nearest listed percentage is 19, option C. Twenty is the absolute increase, not the percentage."
+      ]
+    }
+  },
+  {
+    "id": "isro-cs-2023-a-q95",
+    "paperId": "isro-cs-2023-a",
+    "year": 2023,
+    "session": "A",
+    "number": 95,
+    "sourceNumber": 95,
+    "page": 43,
+    "section": "Part B · Aptitude",
+    "topic": "Aptitude",
+    "type": "MCQ",
+    "marks": 2,
+    "penalty": 0,
+    "prompt": "95.  What   is  the  maximum  area  of  the\n       rectangle with perimeter 620 mm?\n                                           (2 Marks)\n        (a)   24,025 mm2\n\n        (b)   22,725 mm2\n\n         (c)   24,000 mm2\n\n        (d)   24,075 mm2\n\n\n—————\n\n5",
+    "regions": [
+      {
+        "page": 43,
+        "top": 552.904,
+        "bottom": 790,
+        "left": 300,
+        "right": 580,
+        "width": 595.219970703125,
+        "height": 842.0,
+        "bundle": "./isro-cs-source-pages/isro-cs-2023-9.json.gz"
+      }
+    ],
+    "contextRegions": [],
+    "key": {
+      "answers": [
+        "A"
+      ],
+      "marks": 2,
+      "type": "MCQ",
+      "keyStatus": "published-source",
+      "keySource": "./papers/isro-cs/ISRO_CS_2023_final_key.pdf#page=6",
+      "keyPage": 6
+    },
+    "solution": {
+      "steps": [
+        "If the side lengths are x and y, then 2(x+y)=620, so x+y=310. The product xy is maximized when x=y for a fixed sum.",
+        "Equivalently, x(310−x)=24025−(x−155)², whose largest value occurs at x=155.",
+        "The maximum area is 155²=24,025 mm², option A."
+      ]
+    }
+  }
+]
