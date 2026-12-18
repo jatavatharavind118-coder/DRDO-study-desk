@@ -33,10 +33,9 @@ export function setupThemePicker({state,save}){
  dialog.querySelector('.theme-restore').onclick=()=>commit({preset:'default',page:'#ffffff',ink:'#18243a',accent:'#284fd2'});
  document.querySelector('.theme').insertAdjacentHTML('afterbegin','<button type="button" class="small open-theme-studio" aria-label="Customize theme" title="Customize theme"><span aria-hidden="true">✦</span></button>');
  document.querySelector('.open-theme-studio').onclick=open;
- const navButton=document.createElement('button');navButton.type='button';navButton.className='nav-link desk-custom-theme';navButton.textContent='✦ Customize theme';document.querySelector('.desk-theme').after(navButton);navButton.onclick=open;
+ const navButton=document.createElement('button');navButton.type='button';navButton.className='nav-link desk-custom-theme';navButton.textContent='✦ Customize theme';document.querySelector('.desk-switch').before(navButton);navButton.onclick=open;
  // Keep the existing quick controls in sync with the saved custom palette.
  document.querySelector('#background').addEventListener('input',e=>commit({...current(),page:e.target.value,preset:'custom'}));
  document.querySelector('#reset-color').addEventListener('click',()=>commit({...current(),page:'#ffffff',preset:'custom'}));
- document.querySelector('.desk-theme').addEventListener('click',()=>{const p=state.dark?presets.find(p=>p.id==='midnight'):presets[0];commit({preset:p.id,page:p.page,ink:p.ink,accent:p.accent});});
  apply();return{open};
 }

@@ -1,6 +1,6 @@
-import {setupRoutines,startStudyClock,totalStudyMinutes,trackedDays} from './revision-routines.js?v=20261218-gateblitzz3';
-import {enhanceDashboard} from './desk-layout.js?v=20261218-gateblitzz3';
-import {setupThemePicker} from './theme-picker.js?v=20261218-themeicon1';
+import {setupRoutines,startStudyClock,totalStudyMinutes,trackedDays} from './revision-routines.js?v=20261218-gateblitzz4';
+import {enhanceDashboard} from './desk-layout.js?v=20261218-gateblitzz4';
+import {setupThemePicker} from './theme-picker.js?v=20261218-themeicon2';
 import {nativeQuestionCard,nativeQuestionBrowser,nativePrompt,nativeSolution,nativeChoiceFigure,nativeChoices} from './me-question-view.js?v=20261130-allpapers1';
 import {richText,legacyFormula} from './me-typeset.js';
 const {nativeGatePapers}=isME?await import('./me-native-gate.js?v=20261130-allpapers1'):{nativeGatePapers:[]};
@@ -395,7 +395,7 @@ function route() {
 
 document.querySelector('.brand').innerHTML='<img class="gateblitzz-logo" src="./assets/gateblitzz.png" width="1254" height="1254" alt=""><span>GATEBlitzz<small>GATE '+(isME?'ME':'ECE')+'</small></span>';
 nav.innerHTML=groups.map(([name,ids])=>'<div class="nav-group"><p class="nav-label">'+name+'</p>'+ids.map(id=>'<a class="nav-link" href="#'+id+'"><span aria-hidden="true">'+routes[id][0]+'</span>'+routes[id][1]+'</a>').join('')+'</div>').join('');
-nav.insertAdjacentHTML('beforeend','<div class="nav-group"><p class="nav-label">Your desk</p><p class="profile-label"></p><button class="nav-link desk-switch" type="button">Switch branch</button><button class="nav-link desk-theme" type="button">Toggle light / dark</button></div>');
+nav.insertAdjacentHTML('beforeend','<div class="nav-group"><p class="nav-label">Your desk</p><p class="profile-label"></p><button class="nav-link desk-switch" type="button">Log out</button></div>');
 setupDeskControls();
 applyBackground(state.background);
 document.querySelector('#background').addEventListener('input',event=>{state.background=event.target.value;applyBackground(state.background);save();});
@@ -525,7 +525,6 @@ function adaptMechanicalLabels(){
 function setupDeskControls(){
  nav.querySelector('.profile-label').textContent=profileName+' · '+(isME?'ME':'EC');
  nav.querySelector('.desk-switch').onclick=leaveDesk;
- nav.querySelector('.desk-theme').onclick=()=>{state.dark=!state.dark;save();applyBackground(state.background);};
 }
 function dailyGoalMarkup(){
  const raw=state.goals?.[today()]||{};const goal={minutes:Math.max(1,Math.min(1440,Number(raw.minutes)||60)),questions:Math.max(1,Math.min(1000,Number(raw.questions)||10))};

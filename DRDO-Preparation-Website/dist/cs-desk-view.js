@@ -1,11 +1,11 @@
-import {totalStudyMinutes} from './revision-routines.js?v=20261218-gateblitzz1';
+import {totalStudyMinutes} from './revision-routines.js?v=20261218-gateblitzz4';
 import {csSubjects} from './cs-content.js';
 import {csBankPapers} from './cs-bank-index.js';
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const csRoutes={dashboard:['⊞','Dashboard'],roadmap:['☷','Roadmap'],progress:['▥','Daily progress'],gate:['◇','GATE PYQs'],'gate-tests':['◷','GATE test series'],'cs-review':['↻','Paper revision'],'cs-archive':['▤','Original PDF archive'],'topic-lessons':['▤','Topic lessons'],'topic-quizzes':['✓','Topic quizzes'],'topic-matching':['⇄','Match the terms'],'topic-plan':['☷','What to study today'],revision:['↻','Revision session']};
 const groups=[['Overview',['dashboard','roadmap','progress']],['Questions',['gate','gate-tests','cs-review','cs-archive']],['Topic study',['topic-lessons','topic-quizzes','topic-matching','topic-plan']],['Study',['revision']]];
 const link=(route,label,secondary=true)=>`<a class="btn${secondary?' secondary':''}" href="#${route}">${e(label)}</a>`;
-export function csNavigation(name){return groups.map(([name,ids])=>`<div class="nav-group"><p class="nav-label">${name}</p>${ids.map(id=>`<a class="nav-link" href="#${id}"><span aria-hidden="true">${csRoutes[id][0]}</span>${csRoutes[id][1]}</a>`).join('')}</div>`).join('')+`<div class="nav-group"><p class="nav-label">Your desk</p><p class="profile-label">${e(name)} · CS</p><button class="nav-link desk-switch" id="cs-switch" type="button">Switch Branch / Profile</button><button class="nav-link desk-theme" type="button">Toggle light / dark</button></div>`;}
+export function csNavigation(name){return groups.map(([name,ids])=>`<div class="nav-group"><p class="nav-label">${name}</p>${ids.map(id=>`<a class="nav-link" href="#${id}"><span aria-hidden="true">${csRoutes[id][0]}</span>${csRoutes[id][1]}</a>`).join('')}</div>`).join('')+`<div class="nav-group"><p class="nav-label">Your desk</p><p class="profile-label">${e(name)} · CS</p><button class="nav-link desk-switch" id="cs-switch" type="button">Log out</button></div>`;}
 const dayOf=t=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(t));
 export function csDashboardMetrics(state,day){
  const attempts=Object.values(state.csPractice||{}).filter(v=>v.checked&&Number.isFinite(v.checkedAt)&&dayOf(v.checkedAt)===day&&['correct','incorrect'].includes(v.status));
