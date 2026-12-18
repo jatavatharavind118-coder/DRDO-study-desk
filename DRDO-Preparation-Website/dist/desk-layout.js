@@ -1,6 +1,6 @@
 import {automaticMinutes,localDay} from './revision-routines.js?v=20261218-auth1';
 const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-export function mobileSection(hash){const route=hash.replace(/^#/,'').split('/')[0]||'dashboard';return route==='dashboard'?'home':route.startsWith('topic-')?'study':['gate','gate-tests','isro','isro-tests','drdo','cs-archive'].includes(route)?'papers':route==='revision'||route==='cs-review'?'review':'menu';}
+export function mobileSection(hash){const route=hash.replace(/^#/,'').split('/')[0]||'dashboard';return route==='dashboard'?'home':route.startsWith('topic-')?'study':['gate','gate-tests','isro','isro-tests','drdo','cs-archive'].includes(route)?'papers':route==='revision'||route==='cs-review'||route==='isro-review'?'review':'menu';}
 export function goalProgress(value,target){const current=Math.max(0,Number(value)||0),total=Math.max(1,Number(target)||1);return {current,total,percent:Math.min(100,Math.round(current/total*100))};}
 export function goalTrack(label,value,target,unit){const g=goalProgress(value,target);return `<div class="daily-track"><div><span>${escape(label)}</span><strong>${g.current} <span>/ ${g.total} ${escape(unit)}</span></strong></div><progress max="${g.total}" value="${Math.min(g.current,g.total)}" aria-label="${escape(label)}">${g.percent}%</progress></div>`;}
 // Enhance the common dashboard structure without changing or duplicating stored progress.
@@ -39,7 +39,7 @@ export function setupMobileNavigation(){
 // Apply the dashboard's visual hierarchy after each route or answer redraw.
 export function enhanceStudyPages(main,hash=location.hash){
  const route=hash.replace(/^#/,'').split('/')[0];
- const enabled=['topic-lessons','topic-quizzes','topic-matching','topic-plan','revision','cs-review'].includes(route);
+ const enabled=['topic-lessons','topic-quizzes','topic-matching','topic-plan','revision','cs-review','isro-review'].includes(route);
  main.classList.toggle('desk-study',enabled);if(!enabled)return;
  main.dataset.studyPage=route;
  let tabs=main.querySelector('.course-tabs');

@@ -15,5 +15,5 @@ const restored=setupCSAdditionalPractice(options);assert.ok(restored.render().in
 restored.handleChange({id:'cs-extra-view',value:'saved'});assert.ok(restored.render().includes(q.question));
 const apt=setupAptitudeStudy({...options,escape:String,explanation:String,showSourceLinks:false});assert.ok(apt.render().includes('Aptitude practice'));apt.handleClick({dataset:{action:'apt-select',id:'0'}});apt.handleClick({dataset:{action:'apt-submit'}});assert.ok(apt.render().includes('Detailed explanation'));assert.ok(!apt.render().includes('Check the source answer key'));assert.ok(saves>0);
 assert.equal(csISROPapers.length,2);for(const p of csISROPapers){assert.equal(readFileSync(new URL('../DRDO-Preparation-Website/dist/'+p.paper.slice(2),import.meta.url)).subarray(0,5).toString(),'%PDF-');}
-assert.ok(renderCSISRO(2025).includes('<details class="card cs-isro-answer">'));assert.ok(!renderCSISRO(2023).includes('Show official answers'));
+assert.ok(renderCSISRO(2025).includes('<details class="card cs-isro-answer">'));assert.ok(renderCSISRO(2023).includes('Show official answers'));
 console.log('PASS 110 CS questions, saved/retry state, 300 aptitude questions, official ISRO files and answers hidden by default');
