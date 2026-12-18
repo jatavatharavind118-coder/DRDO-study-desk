@@ -10,8 +10,8 @@ def nat(y,s,n,v):
  k=qs[f'{y}-{s}-{n}']['key'];assert any(a-1e-8<=v<=b+1e-8 for a,b in k['ranges']),(y,s,n,v,k);checks.append((y,s,n))
 for stem in ['2020-1','2021-1','2021-2','2022-1']:
  for n in range(1,66):assert len(qs[f'{stem}-{n}']['solution']['steps'])>=2
-assert sum(bool(q['solution'])for q in qs.values())==1205
-assert sum(not q['solution']for q in qs.values())==780
+assert sum(bool(q['solution'])for q in qs.values())==1985
+assert sum(not q['solution']for q in qs.values())==0
 for n,v in [(27,2**6/2**9),(29,math.ceil(math.log2(32))),(30,10+1024),(31,round(3+.06*(20+31*5),1)),(33,(90%23+1+90%19)%23),(34,3+1+3),(35,1+5),(52,len({p for p in permutations('LILAC')if all(a!=b for a,b in zip(p,'LILAC'))})),(53,2/((1+.3*.05*50+.1*.5*2)/2)),(54,16-8//4),(55,.5),(56,sum(sum(range(i,6))for i in range(1,6))),(57,math.ceil(1023/2)-1),(58,3**4),(59,99),(63,.95*120+.05*.9*220+.05*.1*6220),(65,32+6*2)]:nat(2020,1,n,v)
 burst=[8,7,2,4];t=0;finish=[]
 for b in sorted(burst):t+=b;finish.append(t)

@@ -41,5 +41,5 @@ for(const p of csBankPapers){
  const result=scorePaper(qs,correct);assert.equal(result.score,result.possible,p.id);assert.equal(result.verified,p.scored);total+=qs.length;
 }
 for(const path of packs){const data=JSON.parse(gunzipSync(readFileSync(new URL('../DRDO-Preparation-Website/dist/'+path.replace('./',''),import.meta.url))));assert.ok(Object.keys(data).length);for(const xml of Object.values(data))assert.match(xml,/<svg/);}
-assert.equal(total,1985);assert.equal(csBankPapers.length,30);
+assert.equal(total,1985);assert.equal(verified,1977);assert.equal(solutions,1985);assert.equal(csBankPapers.length,30);
 console.log(`PASS scoring rules, linked answers, partial scores, ${total} questions, ${verified} scoring keys, ${solutions} worked solutions, ${packs.size} lossless artwork bundles`);
