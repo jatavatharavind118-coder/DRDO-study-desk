@@ -1,12 +1,12 @@
-import {setupRoutines,startStudyClock,totalStudyMinutes,trackedDays,automaticMinutes} from './revision-routines.js?v=20261218-gateblitzz1';
-import {enhanceDashboard} from './desk-layout.js?v=20261218-gateblitzz1';
-import {csRoutes,csNavigation,csDashboard} from './cs-desk-view.js?v=20261218-gateblitzz1';
+import {setupRoutines,startStudyClock,totalStudyMinutes,trackedDays,automaticMinutes} from './revision-routines.js?v=20261218-gateblitzz2';
+import {enhanceDashboard} from './desk-layout.js?v=20261218-gateblitzz2';
+import {csRoutes,csNavigation,csDashboard} from './cs-desk-view.js?v=20261218-gateblitzz2';
 import {setupCSPapers} from './cs-paper-study.js?v=20261217-csbank4';
 import {storageKey,profileName,leaveDesk} from './desk-profile.js?v=20261216-cs1';
 import {csSubjects} from './cs-content.js';
 import {csPapers} from './cs-papers.js';
 import {setupTopicStudy} from './topic-study.js?v=20261216-cs1';
-import {setupThemePicker} from './theme-picker.js?v=20261130-theme1';
+import {setupThemePicker} from './theme-picker.js?v=20261218-themeicon1';
 const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 let state;try{state=JSON.parse(localStorage.getItem(storageKey)||'{}');}catch{state={};}

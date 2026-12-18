@@ -42,3 +42,5 @@
 
 /* Preserve the supplied logo at its original resolution; scale only its display. */
 .gateblitzz-logo{object-fit:contain;flex-shrink:0;background:#fff;border-radius:8px}.brand .gateblitzz-logo{width:58px;height:58px}.brand>span{min-width:0;font-size:1rem}.desk-welcome .welcome-brand{gap:16px}.desk-welcome .welcome-brand .gateblitzz-logo{width:94px;height:94px}.desk-welcome .welcome-brand span{font-size:clamp(1.3rem,3vw,1.8rem);letter-spacing:-.025em}@media(max-width:700px){.desk-welcome .welcome-brand .gateblitzz-logo{width:72px;height:72px}.desk-welcome .welcome-brand{gap:12px}.top #breadcrumb{max-width:42vw}}
+
+.top .open-theme-studio{display:inline-grid;place-items:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;flex-shrink:0;aspect-ratio:1;border-radius:10px;font-size:1.2rem;line-height:1}.top .open-theme-studio span{line-height:1}
