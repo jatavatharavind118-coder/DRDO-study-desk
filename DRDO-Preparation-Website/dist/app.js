@@ -173,10 +173,10 @@ function questionCard(q) {
   return '<article class="card question'+(enhancedExam(q)?' exam-question':'')+'" id="'+q.id+'"><header><h3>'+topic.name+'</h3><span class="meta">'+escape(q.ref)+'</span></header>'+
 
     '<div class="qa"><div><h4>Question</h4>'+questionPromptMarkup(q)+questionContextMarkup(q)+(q.figure?'<figure class="pyq-figure"><a href="'+escape(q.figure)+'" target="_blank" rel="noopener"><img src="'+escape(q.figure)+'" alt="'+escape(q.figureAlt)+'" loading="lazy"></a><figcaption>'+escape(q.figureCaption||'Question diagram · click to enlarge')+'</figcaption></figure>':'')+(q.id.startsWith('me-')&&q.figure?'':responsePrompt(q.response,enhancedExam(q)))+'</div>'+
-    '<div><h4>'+(q.unresolved?'Source limitation':q.excluded||q.marksToAll?'Official status and explanation':'Worked solution')+'</h4>'+workedSolutionMarkup(q)+
+    '<details class="pyq-answer"><summary>Show answer &amp; worked solution</summary><h4>'+(q.unresolved?'Source limitation':q.excluded||q.marksToAll?'Official status and explanation':'Worked solution')+'</h4>'+workedSolutionMarkup(q)+
     (workings.length?'<div class="solution-math">'+workings.map(equationMarkup).join('')+'</div>':'')+
     finalAnswerMarkup(q)+
-    (prep.trap?'<p class="check-line"><strong>Common mistake</strong> '+escape(prep.trap)+'</p>':'')+(q.reviewNote?'<p class="notice"><strong>Source note:</strong> '+(enhancedExam(q)?examTextMarkup(q.reviewNote):escape(q.reviewNote))+'</p>':'')+'</div></div>'+
+    (prep.trap?'<p class="check-line"><strong>Common mistake</strong> '+escape(prep.trap)+'</p>':'')+(q.reviewNote?'<p class="notice"><strong>Source note:</strong> '+(enhancedExam(q)?examTextMarkup(q.reviewNote):escape(q.reviewNote))+'</p>':'')+'</details></div>'+
     '<details class="question-lesson optional-pyq-theory"><summary>Theory behind this question</summary><h4>'+escape(prep.title)+'</h4><p>'+escape(prep.idea)+'</p>'+linkedFormulas(q.topic,prep.refs)+'<p><strong>How to start</strong> '+escape(prep.approach)+'</p><div class="actions">'+button('open-study-topic','Read the full topic notes',true,'data-id="'+q.topic+'" data-route="theory"')+'</div></details>'+
     '<footer>'+ext(archiveLink(q.file)+'#page='+q.page,'Open original PDF')+(q.sources||[]).map(url=>ext(url,'Supporting source')).join('')+
     button('save-item',state.saved[q.id]?'Remove from revision':'Save for revision',true,'data-id="'+q.id+'"')+

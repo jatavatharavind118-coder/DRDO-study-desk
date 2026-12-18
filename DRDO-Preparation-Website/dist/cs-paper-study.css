@@ -8,3 +8,7 @@
 @media(max-width:600px){.cs-paper-list{grid-template-columns:minmax(0,1fr)}.cs-paper-card>.btn{width:100%;text-align:center}.cs-paper>.actions{align-items:stretch}.cs-question-layout{gap:14px}}
 
 .cs-paper .cs-response{border-top:1px solid var(--line);margin-top:20px;padding-top:20px}.cs-paper .cs-response h3{margin:0 0 12px}
+
+.cs-paper .cs-feedback summary{cursor:pointer;font-weight:750;min-height:44px;line-height:1.6}.cs-paper .cs-feedback[open] summary{margin-bottom:18px}
+
+.cs-isro-viewer{display:block;width:100%;height:75vh;min-height:420px;border:1px solid var(--line);border-radius:14px;background:white;margin:20px 0}.cs-isro-answer summary{cursor:pointer;font-weight:750;min-height:44px}
