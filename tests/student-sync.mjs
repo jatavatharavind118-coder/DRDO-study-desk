@@ -21,3 +21,14 @@ const sync=await import('../DRDO-Preparation-Website/dist/student-sync.js?v=2026
 unavailable=true;data.set(key,JSON.stringify({lessons:{one:true,two:true}}));assert.equal(await sync.flushStudentProgress(),false);unavailable=false;await sync.prepareStudentProgress('cs');assert.equal(cloud.cs.state.lessons.two,true,'Offline outbox survives reload');
 data.set('gate-ece-desk-v1',JSON.stringify({lessons:{old:true}}));data.set('gate-ece-desk-v1:clock',JSON.stringify({'2026-12-18':60000}));await sync.importBrowserProgress('legacy');await sync.importBrowserProgress('legacy');assert.equal(clockTotals(cloud.ec.clock)['2026-12-18'],60000,'Importing twice must not duplicate study time');
 console.log('PASS sync transport hydration, offline outbox retry and idempotent legacy time import');
+
+// A save during a pending RPC must be uploaded before "synced" is reported.
+let release,started;const began=new Promise(resolve=>started=resolve),rpc=client.rpc;let hold=true;
+client.rpc=async(...args)=>{if(hold){hold=false;started();await new Promise(resolve=>release=resolve);}return rpc(...args);};
+data.set(key,JSON.stringify({...JSON.parse(data.get(key)),logs:{'2026-12-18':{notes:'first save'}}}));
+const pending=sync.flushStudentProgress();await began;
+data.set(key,JSON.stringify({...JSON.parse(data.get(key)),logs:{'2026-12-18':{notes:'Chrome back to Safari'}}}));
+const joined=sync.flushStudentProgress();release();await Promise.all([pending,joined]);
+assert.equal(cloud.cs.state.logs['2026-12-18'].notes,'Chrome back to Safari','A save made during an RPC must not be left behind');
+await sync.prepareStudentProgress('cs');assert.equal(JSON.parse(data.get(key)).logs['2026-12-18'].notes,'Chrome back to Safari');
+console.log('PASS in-flight save drains before sync success and survives cloud hydration');
