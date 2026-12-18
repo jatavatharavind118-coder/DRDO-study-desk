@@ -8,7 +8,8 @@ assert.equal(csDashboardMetrics({},day).accuracy,null);assert.equal(csDashboardM
 const nav=csNavigation('<img src=x onerror=alert(1)>');assert.ok(!nav.includes('<img'));assert.ok(nav.includes('&lt;img'));
 for(const label of ['Overview','Questions','Topic study','Study','Your desk'])assert.ok(nav.includes('>'+label+'<'));
 for(const route of Object.keys(csRoutes))assert.ok(nav.includes('href="#'+route+'"'));
-for(const bad of ['href="#isro"','href="#drdo"'])assert.ok(!nav.includes(bad));
+for(const added of ['href="#isro"','href="#practice"','href="#aptitude"'])assert.ok(nav.includes(added));
+for(const bad of ['href="#drdo"'])assert.ok(!nav.includes(bad));
 const html=csDashboard(state,day);for(const cls of ['hero','stats','card stat','route-grid','countdown dashboard-focus'])assert.ok(html.includes('class="'+cls+'"'));
 assert.ok(!html.includes('Onsite worked solutions'));assert.ok(html.includes('50%'));assert.ok(html.includes('45 / 60 minutes'));assert.ok(html.includes('id="cs-goal-form"'));
 assert.equal(JSON.stringify(state),before,'Rendering must not mutate saved progress');

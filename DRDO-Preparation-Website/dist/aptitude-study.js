@@ -2,7 +2,7 @@ import {aptitudeOriginal} from './aptitude-original.js';
 import {aptitudePyqs} from './aptitude-pyq.js';
 export const aptitudeQuestions=[...aptitudeOriginal,...aptitudePyqs];
 
-export function setupAptitudeStudy({state,save,today,escape,explanation}){
+export function setupAptitudeStudy({state,save,today,escape,explanation,showSourceLinks=true}){
  const banks={original:aptitudeOriginal,pyq:aptitudePyqs};
  const progress=state.aptitude??={answers:{},positions:{original:0,pyq:0},mode:'original'};
  progress.answers??={};progress.positions??={original:0,pyq:0};
@@ -41,7 +41,7 @@ export function setupAptitudeStudy({state,save,today,escape,explanation}){
    '<div class="choices">'+q.choices.map((choice,i)=>'<button type="button" class="choice '+(judged&&keys.includes(i)?'correct':judged&&answer===i?'wrong':!judged&&selected===i?'selected':'')+'" aria-pressed="'+(!judged&&selected===i)+'" data-action="apt-select" data-id="'+i+'" '+(judged?'disabled':'')+'>'+String.fromCharCode(65+i)+'. '+escape(choice)+'</button>').join('')+'</div>'+
    '<div class="actions"><button type="button" class="btn" data-action="apt-submit" '+(judged||selected===undefined?'disabled':'')+'>Submit answer</button>'+
    '<button type="button" class="btn secondary" data-action="apt-erase" '+(!judged&&selected===undefined?'disabled':'')+'>Erase</button></div>'+
-   (judged?'<p class="status '+(correct(q,answer)?'good':'bad')+'">'+(correct(q,answer)?'Correct':'Review this one')+'</p><h3>Detailed explanation</h3>'+explanation(q.why)+(q.keySource?'<p><a href="'+escape(q.keySource)+'" target="_blank" rel="noopener">Check the source answer key</a></p>':''):'')+
+   (judged?'<p class="status '+(correct(q,answer)?'good':'bad')+'">'+(correct(q,answer)?'Correct':'Review this one')+'</p><h3>Detailed explanation</h3>'+explanation(q.why)+(showSourceLinks&&q.keySource?'<p><a href="'+escape(q.keySource)+'" target="_blank" rel="noopener">Check the source answer key</a></p>':''):'')+
    '<div class="actions"><button type="button" class="btn secondary" data-action="apt-prev" '+(index===0?'disabled':'')+'>Previous question</button>'+
    '<button type="button" class="btn" data-action="apt-next" '+(index===list.length-1?'disabled':'')+'>Next question</button>'+
    '<button type="button" class="btn secondary" data-action="save-item" data-id="'+q.id+'">'+(state.saved[q.id]?'Remove from revision':'Save for revision')+'</button></div>'+
