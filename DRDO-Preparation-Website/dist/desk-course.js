@@ -2,7 +2,7 @@ import {csSubjects} from './cs-content.js';
 import {legacyFormula,richText} from './me-typeset.js';
 import {refrigerationLesson} from './me-refrigeration-lesson.js';
 import {meDiagram} from './me-diagrams.js';
-import {isME,isCS} from './desk-profile.js?v=20261216-cs1';
+import {isME,isCS} from './desk-profile.js?v=20261218-auth1';
 import {curriculum as ec} from './topic-curriculum.js';
 import {topicChecks as checks,advancedChecks as advanced} from './topic-checks.js';
 import {conceptExamples as examples} from './concept-examples.js';

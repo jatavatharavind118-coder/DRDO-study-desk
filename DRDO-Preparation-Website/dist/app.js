@@ -1,5 +1,5 @@
-import {setupRoutines,startStudyClock,totalStudyMinutes,trackedDays} from './revision-routines.js?v=20261218-gateblitzz5';
-import {enhanceDashboard} from './desk-layout.js?v=20261218-gateblitzz5';
+import {setupRoutines,startStudyClock,totalStudyMinutes,trackedDays} from './revision-routines.js?v=20261218-auth1';
+import {enhanceDashboard} from './desk-layout.js?v=20261218-auth1';
 import {setupThemePicker} from './theme-picker.js?v=20261218-themeicon2';
 import {nativeQuestionCard,nativeQuestionBrowser,nativePrompt,nativeSolution,nativeChoiceFigure,nativeChoices} from './me-question-view.js?v=20261130-allpapers1';
 import {richText,legacyFormula} from './me-typeset.js';
@@ -8,13 +8,13 @@ import {enhancedExam as ecEnhancedExam,examTextMarkup} from './exam-presentation
 import {workedSolutionMarkup as ecWorkedSolutionMarkup,questionContextMarkup as ecQuestionContextMarkup,questionPromptMarkup as ecQuestionPromptMarkup,finalAnswerMarkup as ecFinalAnswerMarkup} from './worked-solutions.js?v=20261124-gate-layout';
 import {examArchive as ecExamArchive} from './exam-archive.js';
 import {setupExamSeries} from './exam-series.js?v=20261130-allpapers1';
-import {topics,papers,questions,drills,interview,formulaBank,lessons,questionPrep,calculations} from './desk-data.js?v=20261130-allpapers1';
-import {isME,storageKey,profileName,leaveDesk} from './desk-profile.js?v=20261216-cs1';
+import {topics,papers,questions,drills,interview,formulaBank,lessons,questionPrep,calculations} from './desk-data.js?v=20261218-auth1';
+import {isME,storageKey,profileName,leaveDesk} from './desk-profile.js?v=20261218-auth1';
 const {meExamArchive,meExamSeries}=isME?await import('./me-data.js?v=20261130-allpapers1'):{meExamArchive:{},meExamSeries:{}};
 const examArchive=isME?meExamArchive:ecExamArchive;
 
 import {equationMarkup} from './math.js?v=20261124-gate-layout';
-import {setupTopicStudy} from './topic-study.js?v=20261216-cs1';
+import {setupTopicStudy} from './topic-study.js?v=20261218-auth1';
 import {setupAptitudeStudy,aptitudeQuestions} from './aptitude-study.js';
 
 const routes = {
@@ -76,7 +76,7 @@ const main = document.querySelector('#main');
 const nav = document.querySelector('#nav');
 
 function save() {
-  try { localStorage.setItem(storageKey, JSON.stringify(state)); return true; }
+  try { localStorage.setItem(storageKey, JSON.stringify(state)); window.dispatchEvent(new Event('gateblitzz:progress-saved')); return true; }
   catch { toast('This browser could not save your changes.'); return false; }
 }
 function toast(message) {
@@ -322,7 +322,7 @@ function progress() {
     '<div class="stats">'+stat('Time studied',minutes(date)+' min','Today')+stat('Practice accuracy',now===null?'—':now+'%',delta)+stat('Worked PYQs completed',solvedOn(date),'Today')+'</div>'+
     '<div class="two"><form class="card" id="log-form"><h2>Log today · '+dateLabel(date)+'</h2><div class="toolbar"><label class="field">Additional offline minutes<input name="minutes" type="number" min="0" max="1440" required value="'+(log.minutes ?? '')+'"></label><label class="field">Your rating / 10<input name="rating" type="number" min="1" max="10" required value="'+(log.rating ?? '')+'"></label></div><label class="field">What improved today?<textarea name="note" maxlength="500">'+escape(log.note)+'</textarea></label><div class="actions"><button class="btn" type="submit">Save daily log</button></div></form>'+
     '<div class="card"><h2>Last seven days</h2><p class="sub">Study minutes logged</p><div class="bars" aria-label="Study minutes by day">'+days.map(day=>'<div><strong>'+minutes(day)+'</strong><i aria-hidden="true"><b style="height:'+Math.round(100*minutes(day)/maximum)+'%"></b></i><span>'+day.slice(8)+'</span></div>').join('')+'</div><h3 class="section">Daily history</h3>'+ (logDays.length?logDays.slice(0,30).map(day=>'<div class="log-row"><strong>'+dateLabel(day)+'</strong><span>'+minutes(day)+' min · '+(state.logs[day]?.rating?state.logs[day].rating+'/10':'No rating')+' · '+(accuracy(day)===null?'No quiz':accuracy(day)+'% quiz')+'</span>'+(state.logs[day]?.note?'<p class="meta">'+escape(state.logs[day].note)+'</p>':'')+'</div>').join(''):'<p class="sub">Your activity will appear here.</p>')+'</div></div>'+
-    '<p class="notice">Progress, ratings and study notes are saved in this browser. Quiz accuracy uses your latest answer for each question that day.</p>';
+    '<p class="notice">Progress, ratings and study notes sync to your student account when online. Quiz accuracy uses your latest answer for each question that day.</p>';
 }
 function interviewPage() {
   return section('Interview prep','Answer aloud first, then compare against the suggested answer and try the follow-up.')+

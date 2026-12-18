@@ -1,8 +1,8 @@
 import {seedReviews,scheduleQuiz,recordReview,reviewQueue,addDays,validDay} from './spaced-revision.js?v=20261216-spaced1';
-import {curriculum,topicChecks,conceptExamples,meLesson} from './desk-course.js?v=20261216-cs1';
-import {isME,isCS} from './desk-profile.js?v=20261216-cs1';
+import {curriculum,topicChecks,conceptExamples,meLesson} from './desk-course.js?v=20261218-auth1';
+import {isME,isCS} from './desk-profile.js?v=20261218-auth1';
 import {electricalFundamentals} from './electrical-fundamentals.js';
-import {topicKey,getQuestions,scoreQuiz,mastery,studyReport,revisionItems,nextStudyAction} from './topic-progress.js?v=20261216-cs1';
+import {topicKey,getQuestions,scoreQuiz,mastery,studyReport,revisionItems,nextStudyAction} from './topic-progress.js?v=20261218-auth1';
 
 const sentenceSegments = new Intl.Segmenter('en', {granularity:'sentence'});
 const lessonStarters = {
