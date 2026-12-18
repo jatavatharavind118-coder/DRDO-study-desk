@@ -11,7 +11,7 @@ assert.ok(papers.list().includes('Study questions &amp; solutions')||papers.list
 assert.ok(!papers.list().includes('Practise questions'));
 const filtered=papers.list(false,'2025_CS1.pdf');assert.ok(filtered.includes('2025 · Set 1'));assert.ok(!filtered.includes('2024 · Set 1'));
 await papers.show('gate','cs-paper-2025-1',1);
-assert.ok(markup.includes('cs-question-layout'));assert.ok(markup.includes('<h2>Worked solution</h2>'));assert.ok(markup.includes(fixture[0].solution.steps[0].replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')));
+assert.ok(markup.includes('cs-question-layout'));assert.ok(markup.indexOf('Your answer')<markup.indexOf('<h2>Worked solution</h2>'));assert.ok(markup.includes('<h2>Worked solution</h2>'));assert.ok(markup.includes(fixture[0].solution.steps[0].replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')));
 assert.ok(!markup.includes('cs-answer-result'),'Reading a solution does not grade the question');
 assert.ok(!markup.includes('View source answer key'));assert.ok(!markup.includes('Read external solution discussion'));assert.ok(!markup.includes('gateoverflow.in/'));
 assert.equal(saves,0);assert.deepEqual(state.csPractice,{});
