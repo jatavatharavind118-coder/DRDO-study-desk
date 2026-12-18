@@ -1,5 +1,5 @@
-import {setupRoutines,startStudyClock,totalStudyMinutes,trackedDays} from './revision-routines.js?v=20261218-gateblitzz2';
-import {enhanceDashboard} from './desk-layout.js?v=20261218-gateblitzz2';
+import {setupRoutines,startStudyClock,totalStudyMinutes,trackedDays} from './revision-routines.js?v=20261218-gateblitzz3';
+import {enhanceDashboard} from './desk-layout.js?v=20261218-gateblitzz3';
 import {setupThemePicker} from './theme-picker.js?v=20261218-themeicon1';
 import {nativeQuestionCard,nativeQuestionBrowser,nativePrompt,nativeSolution,nativeChoiceFigure,nativeChoices} from './me-question-view.js?v=20261130-allpapers1';
 import {richText,legacyFormula} from './me-typeset.js';
@@ -370,7 +370,7 @@ function draw() {
     if (link.hash==='#'+active) link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
   }
-  document.querySelector('#breadcrumb').textContent='GATEBlitzz / '+routes[active][1];
+  document.querySelector('#breadcrumb').innerHTML='<img class="gateblitzz-logo" src="./assets/gateblitzz.png" width="1254" height="1254" alt=""><span>GATEBlitzz<small>GATE '+(isME?'ME':'ECE')+'</small></span>';
   document.title=routes[active][1]+' · GATEBlitzz · GATE ECE';
   main.innerHTML=pages[active]();
   if(active==='dashboard')main.insertAdjacentHTML('beforeend',dailyGoalMarkup());
