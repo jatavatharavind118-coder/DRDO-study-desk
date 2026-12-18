@@ -19,13 +19,14 @@ import {setupAptitudeStudy,aptitudeQuestions} from './aptitude-study.js';
 
 const routes = {
   dashboard:['⊞','Dashboard'], roadmap:['☷','Roadmap'],
-  gate:['◇','GATE PYQs'], isro:['◎','ISRO PYQs'], drdo:['△',isME?'DRDO preparation':'DRDO PYQs'], practice:['▷','Additional practice'],
+  gate:['◇','GATE PYQs'], isro:['◎','ISRO PYQs'], drdo:['△','DRDO PYQs'], practice:['▷','Additional practice'],
   'gate-tests':['◷','GATE test series'], 'isro-tests':['◷','ISRO test series'],
   aptitude:['✦','Aptitude practice'],
   'topic-lessons':['▤','Topic lessons'], 'topic-quizzes':['✓','Topic quizzes'], 'topic-matching':['⇄','Match the terms'], 'topic-plan':['☷','What to study today'],
   theory:['▤','Theory notes'], formulas:['ƒ','Formula revision'], revision:['↻','Revision session'],
   interview:['◉','Interview prep'], mock:['◷','Mock interview'], progress:['▥','Daily progress']
 };
+if(isME)delete routes.drdo;
 const groups = [
   ['Overview',['dashboard','roadmap','progress']],
   ['Questions',['gate','gate-tests','isro','isro-tests','drdo','practice','aptitude']],
@@ -129,7 +130,7 @@ function dashboard() {
     '<div class="stats">'+stat('Study time today',minutes(date)+' min','Logged study time')+
     stat('Practice accuracy',score===null?'—':score+'%',Object.keys(attempts(date)).length+' distinct questions today')+
     stat('Roadmap progress',completed+' / '+topics.length,'Subjects marked complete')+'</div>'+
-    '<div class="two"><section class="card"><h2>Study by exam</h2><div class="actions">'+link('gate','GATE',true)+link('isro','ISRO',true)+link('drdo','DRDO',true)+'</div></section>'+
+    '<div class="two"><section class="card"><h2>Study by exam</h2><div class="actions">'+link('gate','GATE',true)+link('isro','ISRO',true)+(isME?'':link('drdo','DRDO',true))+'</div></section>'+
     '<section class="card"><h2>GATE EC exam date</h2><div class="toolbar"><label class="field">Set the date from your admit card<select id="exam-date"><option value="">Use exam-window opening day</option>'+examWindow.map(d=>'<option value="'+d+'" '+(d===state.date?'selected':'')+'>'+dateLabel(d)+'</option>').join('')+'</select></label></div>'+ext(examSource,'Official GATE 2027 exam dates')+'</section></div>'+
     '<h2>Continue studying</h2><div class="route-grid">'+routeCard('aptitude','200 original aptitude questions and 100 previous GATE questions.')+routeCard('revision','Revisit saved questions and practice mistakes.')+routeCard('formulas','Review formulas by subject.')+routeCard('progress','Log study time and rate your day.')+'</div>';
 }
@@ -210,7 +211,6 @@ function paperSelect(exam) {
 }
 function pyq(exam) {
   if(isME&&exam==='gate')return nativeQuestionBrowser(exam,{questions,topicMap,state,archiveLink,paperSelect,topicSelect,matchTopic,section,button})+paperArchive(exam);
-  if(isME&&exam==='drdo')return mechanicalDRDO();
   const selectedPaper=state.paperFilters[exam]||'';
   const list=questions.filter(q=>q.exam===exam&&matchTopic(q)&&(!selectedPaper||questionPaperId(q)===selectedPaper));
   const description='Read each question alongside its step-by-step worked solution. Theory is hidden until you open it; the original PDF is an optional source link.';
@@ -307,7 +307,7 @@ function revision() {
 function roadmap() {
   const completed=Object.keys(state.done).length;
   return section('Roadmap overview','Check off each subject after covering the theory, solving questions, and reviewing mistakes.')+
-    (isME?'<div class="me-source-note"><p>Core subjects follow the official GATE ME syllabus; renewable energy, maintenance and mechatronics extend preparation to the RAC descriptive syllabus. ISRO preparation uses its published Mechanical papers. Check the current recruitment notice for the applicable examination route.</p>'+ext('https://gate2026.iitg.ac.in/doc/GATE2026_Syllabus/ME_2026_Syllabus.pdf','GATE ME syllabus')+' · '+ext('https://rac.gov.in/download/syllabus-drdo-mech.pdf','RAC descriptive ME syllabus')+' · '+ext('https://www.isro.gov.in/ICRB_Recruitment13.html','ISRO recruitment and past papers')+'</div>':'')+
+    (isME?'<div class="me-source-note"><p>Core subjects follow the official GATE ME syllabus. ISRO preparation uses its published Mechanical papers. Check the current recruitment notice for the applicable examination route.</p>'+ext('https://gate2026.iitg.ac.in/doc/GATE2026_Syllabus/ME_2026_Syllabus.pdf','GATE ME syllabus')+' · '+ext('https://www.isro.gov.in/ICRB_Recruitment13.html','ISRO recruitment and past papers')+'</div>':'')+
     '<article class="card"><h2>'+completed+' of '+topics.length+' subjects complete</h2><div class="bar" role="progressbar" aria-label="Subjects completed" aria-valuenow="'+completed+'" aria-valuemax="'+topics.length+'"><span style="width:'+(100*completed/topics.length)+'%"></span></div></article>'+
     '<div class="two">'+topics.map(t=>'<article class="card"><div class="road-row"><input id="road-'+t.id+'" data-road="'+t.id+'" type="checkbox" '+(state.done[t.id]?'checked':'')+'><label for="road-'+t.id+'">'+t.name+'<span class="meta">'+t.scope+'</span></label></div><div class="actions">'+button('open-topic','Practice topic',true,'data-id="'+t.id+'"')+'</div></article>').join('')+'</div>';
 }
@@ -394,7 +394,7 @@ function route() {
 }
 
 document.querySelector('.brand').innerHTML='<img class="gateblitzz-logo" src="./assets/gateblitzz.png" width="1254" height="1254" alt=""><span>GATEBlitzz<small>GATE '+(isME?'ME':'ECE')+'</small></span>';
-nav.innerHTML=groups.map(([name,ids])=>'<div class="nav-group"><p class="nav-label">'+name+'</p>'+ids.map(id=>'<a class="nav-link" href="#'+id+'"><span aria-hidden="true">'+routes[id][0]+'</span>'+routes[id][1]+'</a>').join('')+'</div>').join('');
+nav.innerHTML=groups.map(([name,ids])=>'<div class="nav-group"><p class="nav-label">'+name+'</p>'+ids.filter(id=>Object.hasOwn(routes,id)).map(id=>'<a class="nav-link" href="#'+id+'"><span aria-hidden="true">'+routes[id][0]+'</span>'+routes[id][1]+'</a>').join('')+'</div>').join('');
 nav.insertAdjacentHTML('beforeend','<div class="nav-group"><p class="nav-label">Your desk</p><p class="profile-label"></p><button class="nav-link desk-switch" type="button">Log out</button></div>');
 setupDeskControls();
 applyBackground(state.background);
