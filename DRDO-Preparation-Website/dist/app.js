@@ -196,7 +196,7 @@ function pyqPaperOptions(exam) {
     const sets={2017:2,2016:3,2015:3,2014:4,2013:4}[year];
     return Array.from({length:sets||1},(_,i)=>({id:'gate-'+year+(sets?'-'+(i+1):''),label:'GATE '+year+(sets?' · '+(year===2013?'Booklet ':'Set ')+(year===2013?'ABCD'[i]:i+1):'')}));
   });
-  return [...new Map([...questions.filter(q=>q.exam===exam).map(q=>[questionPaperId(q),{id:questionPaperId(q),label:exam.toUpperCase()+' '+q.ref.match(/\b(20\d{2})\b/)?.[1]}]),...(examArchive[exam]||[]).map(p=>[p.id,{id:p.id,label:exam.toUpperCase()+' '+p.title}])]).values()].sort((a,b)=>b.id.localeCompare(a.id));
+  return [...new Map([...ecCatalog.filter(p=>p.exam===exam).map(p=>[p.id,{id:p.id,label:exam.toUpperCase()+' '+p.id.split('-')[1]}]),...(examArchive[exam]||[]).map(p=>[p.id,{id:p.id,label:exam.toUpperCase()+' '+p.title}])]).values()].sort((a,b)=>b.id.localeCompare(a.id));
 }
 function selectedPaperSource(exam) {
   const id=state.paperFilters[exam];if(!id)return '';
@@ -382,17 +382,22 @@ function draw() {
 }
 let routeSerial=0;
 async function route() {
-  const token=++routeSerial;
   const target=location.hash.slice(1).split('/')[0];
   if (target==='main') {main.focus(); return;}
+  const token=++routeSerial;
   active=Object.hasOwn(routes,target)?target:'dashboard';
   if(isME){
     const questionId=location.hash.split('/')[1];
-    if(target==='gate'&&gatePaperForQuestion(questionId))state.paperFilters.gate=gatePaperForQuestion(questionId);
+    if(target==='gate'&&state.paperFilters.gate!==''&&gatePaperForQuestion(questionId))state.paperFilters.gate=gatePaperForQuestion(questionId);
     const needed=target==='gate'?(state.paperFilters.gate?[state.paperFilters.gate]:nativeGatePapers.map(p=>p.id)):target==='revision'?[...new Set([...Object.keys(state.saved),...Object.keys(state.wrong)].map(gatePaperForQuestion).filter(Boolean))]:[];
     if(needed.length){
       main.innerHTML='<p role="status">Loading Mechanical questions…</p>';
-      try{const loaded=await Promise.all(needed.map(ensureMechanicalGatePaper));for(const q of loaded.flat())questionMap[q.id]=q;}
+      try{const loaded=await Promise.all(needed.map(ensureMechanicalGatePaper));for(const q of loaded.flat())questionMap[q.id]=q;
+        if(token===routeSerial&&target==='gate'&&!state.paperFilters.gate){
+          // Keep the pager in catalog order regardless of prior visits or fetch order.
+          const other=questions.filter(q=>q.exam!=='gate');
+          questions.splice(0,questions.length,...other,...loaded.flat());
+        }}
       catch(error){if(token===routeSerial){main.innerHTML='<h1>Paper could not load</h1><p role="alert">'+escape(error.message)+'</p><button class="btn" data-retry-me>Try again</button>';main.querySelector('[data-retry-me]').onclick=route;}return;}
       if(token!==routeSerial)return;
     }
@@ -428,7 +433,7 @@ main.addEventListener('change',event=>{
   const el=event.target;
   if(el.matches('[data-native-jump]')){location.hash=el.value;return;}
   if(aptitudeStudy.handleChange(el)){draw();document.getElementById(el.id)?.focus();return;}
-  if (el.id==='paper-filter') {state.paperFilters[active]=el.value;save();if(['gate','isro','drdo'].includes(active)){history.replaceState(null,'',location.pathname+location.search+'#'+active);route();return;}draw();document.querySelector('#paper-filter')?.focus();}
+  if (el.id==='paper-filter') {state.paperFilters[active]=el.value;save();if(['gate','isro','drdo'].includes(active)){history.replaceState(null,'',location.pathname+location.search+'#'+active);const next=routeSerial+1;route().then(()=>{if(next===routeSerial)document.querySelector('#paper-filter')?.focus();});return;}draw();document.querySelector('#paper-filter')?.focus();}
   if (el.id==='topic-filter') {filters[active]=el.value;if(active==='practice') newPractice();draw();document.querySelector('#topic-filter')?.focus();}
   if (el.id==='exam-date') {state.date=el.value;save();draw();document.querySelector('#exam-date')?.focus();}
   if (el.dataset.road) {updateFlag(state.done,el.dataset.road,true);draw();document.getElementById(el.id)?.focus();}
