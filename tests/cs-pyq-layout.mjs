@@ -17,5 +17,8 @@ assert.ok(!markup.includes('cs-answer-result'),'Reading a solution does not grad
 assert.ok(!markup.includes('View source answer key'));assert.ok(!markup.includes('Read external solution discussion'));assert.ok(!markup.includes('gateoverflow.in/'));
 assert.equal(saves,0);assert.deepEqual(state.csPractice,{});
 await papers.show('gate-tests','cs-paper-2025-1',1);assert.ok(!markup.includes('<h2>Worked solution</h2>'),'Timed test solutions stay hidden before submission');
+state.csTests['cs-paper-2025-1']={active:{started:Date.now(),deadline:Date.now()+180*60000,responses:{}},history:[{responses:{[fixture[0].id]:['A']}}]};
+await papers.show('gate-tests','cs-paper-2025-1',1);
+assert.ok(!markup.includes('checked'),'A fresh attempt must not show responses from an earlier submission');
 globalThis.setInterval=interval;
 console.log('PASS practice solutions available on request without grading, timed answers hidden, legacy paper session filtering and original source preservation');

@@ -1,3 +1,4 @@
+import {testSummary,summaryHTML} from './test-summary.js';
 import {timedDesk,handleDesk,refreshPalette} from './timed-desk.js?v=4';
 import {prepareQuestions} from './test-questions.js?v=3';
 
@@ -52,6 +53,9 @@ export function setupExamSeries(main,{state,save,questions,ensureECEPaper,questi
     const attempt=current(test);
     if (!attempt || attempt.finished) return;
     attempt.finished=true;
+    attempt.submitted=Date.now();
+    attempt.expired=attempt.submitted>=attempt.until;
+    if(!test.manual)attempt.summary=attemptSummary(test,attempt);
     save();
   }
 
@@ -107,24 +111,34 @@ export function setupExamSeries(main,{state,save,questions,ensureECEPaper,questi
       </article>`;
   }
 
+  function attemptSummary(test,attempt){
+    const results=gradePaper(test.items,attempt.answers);
+    return testSummary(test.items.map((item,index)=>({answer:attempt.answers[index],status:results[index],possible:item.manualReview?0:item.marks,
+      score:['Correct','Awarded'].includes(results[index])?item.marks:results[index]==='Incorrect'?-(item.penalty||0):0,
+      section:test.technicalFirst||test.id.startsWith('gate-2013-')||test.id==='gate-2012'?test.items.length===65&&index>=55?'Aptitude':'Technical':item.ecQuestion?.topic==='apt'||item.nativeQuestion?.topic==='me-apt'?'Aptitude':test.paper?'Technical':'Practice'})),attempt);
+  }
+
   function review(test,attempt) {
     if (test.manual) return `<section class="card"><h2 tabindex="-1" data-series-focus>Review your attempt</h2>
       <p class="sub">Compare your saved answers with the paper and any published key.</p>
       <div class="actions">${paperLink(test)}${keyLink(test)}</div>
       ${notesField(attempt.answers.notes,true)}</section>`;
     const results=gradePaper(test.items,attempt.answers);
+    const summary=attemptSummary(test,attempt);
+    if(test.technicalScore)summary.note="Technical score. Aptitude accuracy is reported separately because the source does not specify individual aptitude mark weights.";
     const count=results.filter(result=>result==='Correct').length;
     const marks=test.items.reduce((total,item,index)=>total+
       (['Correct','Awarded'].includes(results[index])?item.marks:results[index]==='Incorrect'?-(item.penalty||0):0),0);
     const maximum=test.items.reduce((total,item)=>total+(item.manualReview?0:item.marks),0);
     const aptitudeResults=results.filter((_,index)=>test.items[index].number>80);
-    return `<section class="card"><h2 tabindex="-1" data-series-focus>Results</h2>
+    return summaryHTML(summary)+`<section class="card"><h2 tabindex="-1" data-series-focus>Results</h2>
       <p><strong>${count} of ${test.items.length} correct</strong> · ${test.technicalScore?'Technical score ':''}${format(marks)} / ${maximum} marks</p>
       ${test.technicalScore?'<p class="sub">Aptitude accuracy: '+aptitudeResults.filter(result=>result==='Correct').length+' / '+aptitudeResults.length+' correct.</p>':''}
       <p>${results.filter(result=>result==='Skipped').length} skipped</p>
       ${results.includes('Review needed')?'<p class="sub">'+results.filter(r=>r==='Review needed').length+' question(s) require manual review and are excluded from the scored maximum.</p>':''}
       ${results.includes('Linked prerequisite not correct')?'<p class="sub">Linked-answer questions earn marks only when their prerequisite answer is correct, as specified in the original paper.</p>':''}
       <div class="actions">${button('Retake test','start',test.id)}${test.paper?paperLink(test):''}${keyLink(test)}</div></section>
+      ${attempt.history?.length?'<details class="card"><summary>Previous attempts ('+attempt.history.length+')</summary>'+attempt.history.map((a,i)=>'<p>Attempt '+(i+1)+' · '+escape(a.submitted?new Date(a.submitted).toLocaleString():'Earlier attempt')+'</p>'+summaryHTML(a.summary||attemptSummary(test,a))).join('')+'</details>':''}
       ${attempt.answers.notes?'<details class="card"><summary>Saved notes from the earlier paper-based attempt</summary><pre>'+escape(attempt.answers.notes)+'</pre></details>':''}<div class="stack">${test.items.map((item,index)=>reviewQuestion(test,item,index,results[index],attempt.answers[index])).join('')}</div>`;
   }
 
@@ -144,8 +158,8 @@ export function setupExamSeries(main,{state,save,questions,ensureECEPaper,questi
         <div class="exam-catalog">${matches.map(item=>{
       const attempt=current(item);
       if(item.manual&&!attempt)return `<article class="card"><h2>${escape(item.title)}</h2><p>Reference only · No interactive test yet</p>${paperLink(item)}</article>`;
-      return `<article class="card"><h2>${item.title}</h2><p class="sub">${item.manual?'Manual review':(item.questionCount??item.items.length)+' scored questions'} · ${item.minutes} minutes</p>
-        <div class="actions">${button(attempt?(attempt.finished||attempt.until<=Date.now()?'View results':'Resume test'):'Start test',attempt?'open':'start',item.id)}</div></article>`;
+      return `<article class="card"><h2>${item.title}</h2><p class="sub">${item.manual?'Manual review':(item.questionCount??item.items.length)+' questions'} · ${item.minutes} minutes</p>
+        <p class="sub">${escape(item.notice||'')}</p><div class="actions">${button(attempt?(attempt.finished||attempt.until<=Date.now()?'View results':'Resume test'):'Start test',attempt?'open':'start',item.id)}</div></article>`;
     }).join('')}</div>`;
     }
     const attempt=current(test);
@@ -154,13 +168,13 @@ export function setupExamSeries(main,{state,save,questions,ensureECEPaper,questi
     if(attempt.finished)return header+exit+'<h2>'+escape(test.title)+'</h2><div class="stack">'+review(test,attempt)+'</div>';
     if(test.manual)return header+exit+`<div class="card">Earlier manual attempt · <span data-series-clock="${test.id}"></span>${paperLink(test)}${button('Submit test','finish',test.id)}<form data-series-form="${test.id}">${notesField(attempt.answers.notes)}</form></div>`;
     const i=attempt.cursor??0,item=test.items[i],count=test.items.length;
-    const aptitudeLast=test.id.startsWith('me-gate-')&&count===65&&test.items[55].nativeQuestion.topic==='me-apt';
+    const aptitudeLast=test.technicalFirst||test.id.startsWith('me-gate-')&&count===65&&test.items[55].nativeQuestion.topic==='me-apt';
     const split=!test.paper?-1:exam==='isro'?test.items.findIndex(x=>x.number>80):count!==65?-1:aptitudeLast?55:10;
     const first=exam==='isro'||aptitudeLast?'Technical':'Aptitude';
     const sections=split>0?[[first,0],[first==='Technical'?'Aptitude':'Technical',split]]:[];
     return timedDesk({attempt,count,get:j=>attempt.answers[j],title:escape(test.title),exit,clock:`data-series-clock="${test.id}"`,
       kind:item.kind,marks:item.marks,penalty:item.penalty,sections,section:sections[Number(i>=split)]?.[0],
-      note:test.paper?'Source · '+escape(item.label??item.number)+(item.manualReview?' · Manual review':''):'',
+      note:test.paper?'Source · '+escape(item.label??item.number)+(item.manualReview?' · Manual review':'')+' · '+escape(test.notice||''):'',
       question:prompt(item),answers:`<form data-series-form="${test.id}">${answerField(item,i,attempt.answers[i]??'')}</form>`});
 
   }
@@ -234,7 +248,10 @@ export function setupExamSeries(main,{state,save,questions,ensureECEPaper,questi
     }else ++loadSerial;
     visible=action==='list'?null:test.id;
     if (action==='start') {
-      state.examSeries[test.id]={until:Date.now()+test.minutes*60000,answers:{}};
+      const previous=current(test),now=Date.now();
+      const history=previous?.history?.slice()||[];
+      if(previous?.finished){const {history:ignored,...snapshot}=previous;history.push(snapshot);}
+      state.examSeries[test.id]={started:now,until:now+test.minutes*60000,answers:{},history};
       save();
     }
     if (action==='finish') finish(test);
