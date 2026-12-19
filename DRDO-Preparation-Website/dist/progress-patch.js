@@ -6,6 +6,8 @@ const equal=equalProgress;
 export function progressPatch(before,after,path=[]){
  if(equal(before,after))return [];
  if(object(after)&&(before===undefined||object(before))){
+  // Empty containers still matter: blank attempts must retain their answer maps.
+  if(before===undefined&&!Object.keys(after).length&&path.length)return [{kind:'set',path,value:{}}];
   const result=[];for(const key of new Set([...Object.keys(before||{}),...Object.keys(after)])){if(blocked.has(key))continue;const p=[...path,key];if(!Object.hasOwn(after,key))result.push({kind:'remove',path:p});else result.push(...progressPatch(before?.[key],after[key],p));}return result;
  }
  if(!path.length)throw new Error('Progress must be an object');

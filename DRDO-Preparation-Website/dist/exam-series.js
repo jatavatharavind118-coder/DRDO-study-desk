@@ -15,7 +15,7 @@ export function grade(item, answer) {
   }) ? 'Correct' : 'Incorrect';
 }
 
-export function gradePaper(items,answers){
+export function gradePaper(items,answers={}){
  const results=items.map((item,index)=>grade(item,answers[index]));
  items.forEach((item,index)=>{if(item.dependsOn){const prior=items.findIndex(q=>q.number===item.dependsOn);if(prior<0||!['Correct','Awarded'].includes(results[prior]))results[index]='Linked prerequisite not correct';}});
  return results;
@@ -36,7 +36,11 @@ export function setupExamSeries(main,{state,save,questions,ensureECEPaper,questi
   }
   const filters={gate:'ready',isro:'ready'};
   const format = value => String(Math.round(value*100)/100);
-  const current = test => state.examSeries[test.id];
+  const current = test => {
+    const attempt=state.examSeries[test.id];
+    if(attempt)attempt.answers??={};
+    return attempt;
+  };
   const button = (label,action,id) => `<button type="button" class="btn" data-series-action="${action}" data-test="${id}">${label}</button>`;
   const sourceLink = file => {
     const [path,anchor]=file.split('#');
@@ -113,8 +117,9 @@ export function setupExamSeries(main,{state,save,questions,ensureECEPaper,questi
   }
 
   function attemptSummary(test,attempt){
-    const results=gradePaper(test.items,attempt.answers);
-    return testSummary(test.items.map((item,index)=>({answer:attempt.answers[index],status:results[index],possible:item.manualReview?0:item.marks,
+    const answers=attempt.answers??{};
+    const results=gradePaper(test.items,answers);
+    return testSummary(test.items.map((item,index)=>({answer:answers[index],status:results[index],possible:item.manualReview?0:item.marks,
       score:['Correct','Awarded'].includes(results[index])?item.marks:results[index]==='Incorrect'?-(item.penalty||0):0,
       section:test.reference?index<80?'Technical':'Aptitude':test.technicalFirst||test.id.startsWith('gate-2013-')||test.id==='gate-2012'?test.items.length===65&&index>=55?'Aptitude':'Technical':item.ecQuestion?.topic==='apt'||item.nativeQuestion?.topic==='me-apt'?'Aptitude':test.paper?'Technical':'Practice'})),attempt);
   }

@@ -1,5 +1,5 @@
 import {getStudent,getStudentClient} from './student-auth.js?v=20261218-auth1';
-import {equalProgress,progressPatch,clockTotals,mergeBrowserProgress,applyProgressPatch} from './progress-patch.js';
+import {equalProgress,progressPatch,clockTotals,mergeBrowserProgress,applyProgressPatch} from './progress-patch.js?v=blank-attempt1';
 let current=null,timer=null,inflight=null,status='Saved on this device',remoteAvailable=false,stopped=false;
 const read=(key,fallback={})=>{try{return JSON.parse(localStorage.getItem(key))??fallback;}catch{return fallback;}};
 const same=equalProgress;
