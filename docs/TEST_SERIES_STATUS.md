@@ -25,7 +25,7 @@ Legacy CS archive response-sheet links now show matching interactive sessions, w
 This release does not convert every reference entry.
 - ECE has 19 GATE reference entries remaining: three 2015 sessions and 1991–2006.
 - ECE has 16 ISRO reference entries remaining, including 2020 and externally hosted years.
-- ME ISRO 2023 remains a reference paper.
+- ME ISRO 2023 is now interactive, with 95 original vector questions, 94 official answer keys, 99 scored marks and 120-minute attempts. Q55 is excluded by the official key. Artwork loads on demand in 13 packs, each smaller than 441 KB. Q89 retains the official key with an explanation of the ambiguity in the printed operator examples.
 - CS's local GATE and ISRO papers already have interactive sessions.
 
 The remaining entries still need complete reviewed question, key, worked-solution and marking-rule records. Downloadable PDFs and hosted pages were located for some entries. They have not been represented as completed conversions.

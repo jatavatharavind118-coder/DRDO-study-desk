@@ -13,7 +13,7 @@ export function enhanceDashboard(main){
   const button=document.createElement('button');button.type='button';button.className='btn secondary';button.textContent='Subject weightage';
   button.onclick=async()=>{
    button.disabled=true;
-   try{const {showWeightage}=await import('./subject-weightage.js?v=1');await showWeightage(button);}
+   try{const {showWeightage}=await import('./subject-weightage.js?v=2');await showWeightage(button);}
    catch(error){const note=document.createElement('p');note.setAttribute('role','alert');note.textContent=error.message;button.after(note);}
    finally{button.disabled=false;}
   };

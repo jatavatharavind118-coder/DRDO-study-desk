@@ -1,5 +1,5 @@
 import {setupRoutines,startStudyClock,totalStudyMinutes,trackedDays} from './revision-routines.js?v=20261218-auth1';
-import {enhanceDashboard} from './desk-layout.js?v=weightage1';
+import {enhanceDashboard} from './desk-layout.js?v=weightage2';
 import {setupThemePicker} from './theme-picker.js?v=20261218-themeicon2';
 const {nativeQuestionCard,nativeQuestionBrowser,nativePrompt,nativeSolution,nativeChoiceFigure,nativeChoices}=isME?await import('./me-question-view.js?v=20261130-allpapers1'):{};
 const {richText,legacyFormula}=isME?await import('./me-typeset.js'):{};
@@ -7,10 +7,10 @@ const {nativeGatePapers,gatePaperForQuestion}=isME?await import('./me-gate-loade
 import {enhancedExam as ecEnhancedExam,examTextMarkup} from './exam-presentation.js';
 import {workedSolutionMarkup as ecWorkedSolutionMarkup,questionContextMarkup as ecQuestionContextMarkup,questionPromptMarkup as ecQuestionPromptMarkup,finalAnswerMarkup as ecFinalAnswerMarkup} from './worked-solutions.js?v=20261124-gate-layout';
 const {examArchive:ecExamArchive,examSeries:ecExamSeries,ensureECEStudy,ensureECEPaper,ecCatalog}=isME?{examArchive:{},examSeries:null}:await import('./ec-data.js?v=ec-tests7');
-import {setupExamSeries} from './exam-series.js?v=weightage1';
-import {topics,papers,questions,drills,interview,formulaBank,lessons,questionPrep,calculations} from './desk-data.js?v=weightage1';
+import {setupExamSeries} from './exam-series.js?v=me-reference1';
+import {topics,papers,questions,drills,interview,formulaBank,lessons,questionPrep,calculations} from './desk-data.js?v=me-reference1';
 import {isME,storageKey,profileName,leaveDesk} from './desk-profile.js?v=20261218-auth1';
-const {meExamArchive,meExamSeries,ensureMechanicalGatePaper}=isME?await import('./me-data.js?v=20261219-speed1'):{meExamArchive:{},meExamSeries:{}};
+const {meExamArchive,meExamSeries,ensureMechanicalGatePaper}=isME?await import('./me-data.js?v=me-reference1'):{meExamArchive:{},meExamSeries:{}};
 const examArchive=isME?meExamArchive:ecExamArchive;
 
 import {equationMarkup} from './math.js?v=20261124-gate-layout';

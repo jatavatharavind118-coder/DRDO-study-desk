@@ -23,7 +23,7 @@ function summarize(papers,unit,note){
 function local(file){return new URL(file,'https://www.gateblitzz.com/').href}
 data.branches.ec={gate:summarize(ecCore.catalog.filter(p=>p.exam==='gate'&&+p.id.split('-')[1]>=2021).map(p=>{
  const q=read('ec-bank/'+p.id+'.json'),t=read('ec-bank/tests-gate.json').find(t=>t.id===p.id);
- return {id:p.id,title:p.id.toUpperCase().replace('GATE-','GATE EC '),source:q[0].file.startsWith('https:')?q[0].file:local('papers/'+q[0].file),questions:q.map(x=>({subject:ecNames[x.topic]||'Other / unclassified',weight:t.items[Number(x.id.split('-').at(-1))-1].marks}))};
+ return {id:p.id,title:p.id.toUpperCase().replace('GATE-','GATE EC '),source:q[0].file.startsWith('https:')?q[0].file:local('papers/'+q[0].file),questions:q.map(x=>({subject:Number(x.id.split('-').at(-1))<=10?'General Aptitude':x.topic==='apt'?'Other / unclassified':ecNames[x.topic]||'Other / unclassified',weight:t.items[Number(x.id.split('-').at(-1))-1].marks}))};
 }),'marks','Recent GATE papers, normalised to a 100-mark paper. These are historical subject estimates.'),
  isro:summarize(['isro-2020','isro-2024-a','isro-2025'].map(id=>{
  const qs=read('ec-bank/'+id+'.json').filter(q=>q.number<=80);
@@ -33,7 +33,7 @@ data.branches.ec={gate:summarize(ecCore.catalog.filter(p=>p.exam==='gate'&&+p.id
 };
 data.branches.me={
  gate:summarize(readdirSync(new URL('me-gate-bank/',dir)).filter(f=>+f.split('-')[2].slice(0,4)>=2021).map(f=>{
- const qs=read('me-gate-bank/'+f);return {id:f.replace('.json',''),title:f.replace('.json','').replace('me-gate-','GATE ME '),source:local('papers/'+qs[0].file),questions:qs.map(q=>({subject:meNames[q.topic]||'Other / unclassified',weight:q.marks??(q.number<=5||q.number>=11&&q.number<=35?1:2)}))};
+ const qs=read('me-gate-bank/'+f);return {id:f.replace('.json',''),title:f.replace('.json','').replace('me-gate-','GATE ME '),source:local('papers/'+qs[0].file),questions:qs.map(q=>({subject:q.number<=10?'General Aptitude':q.topic==='me-apt'?'Other / unclassified':meNames[q.topic]||'Other / unclassified',weight:q.marks??(q.number<=5||q.number>=11&&q.number<=35?1:2)}))};
  }),'marks','Recent GATE papers, normalised to a 100-mark paper. These are historical subject estimates.'),
  isro:summarize([{id:'me-isro-2025',title:'ISRO ME · 2025 · Set A',source:local('papers/'+meIsroPyqs[0].file),questions:meIsroPyqs.filter(q=>q.number<=80).map(q=>({subject:meNames[q.topic]||'Other / unclassified',weight:1}))}],'technical questions','One available technical paper. A single-paper estimate has limited predictive value; aptitude is excluded.')
 };
@@ -41,7 +41,7 @@ data.branches.cs={};
 for(const [exam,papers]of [['gate',csBankPapers.filter(p=>p.year>=2021)],['isro',isroCSBankPapers]]){
  data.branches.cs[exam]=summarize(papers.map(p=>{
  const qs=read(p.data.replace(/^\.\//,'')).filter(q=>exam==='gate'||q.number<=80);
- return {id:p.id,title:(exam==='gate'?'GATE CS · ':'')+p.title,source:local(p.path),questions:qs.map(q=>({subject:({'Databases':'Database Management Systems','Data Structures':'Programming and Data Structures','Programming':'Programming and Data Structures','Computer Organization':'Computer Organization and Architecture','Machine Learning':'Artificial Intelligence'}[q.topic]||q.topic||'Other / unclassified'),weight:exam==='gate'?q.marks:1}))};
+ return {id:p.id,title:(exam==='gate'?'GATE CS · ':'')+p.title,source:local(p.path),questions:qs.map(q=>({subject:exam==='gate'&&q.section==='GA'?'General Aptitude':exam==='gate'&&q.topic==='General Aptitude'?'Other / unclassified':({'Databases':'Database Management Systems','Data Structures':'Programming and Data Structures','Programming':'Programming and Data Structures','Computer Organization':'Computer Organization and Architecture','Machine Learning':'Artificial Intelligence'}[q.topic]||q.topic||'Other / unclassified'),weight:exam==='gate'?q.marks:1}))};
  }),exam==='gate'?'marks':'technical questions',exam==='gate'?'Recent GATE papers, normalised to a 100-mark paper. These are historical subject estimates.':'Technical section only. Officially excluded questions still appear in the topic distribution because this describes paper coverage, not scoring.');
 }
 writeFileSync(new URL('subject-weightage.json',dir),JSON.stringify(data));
