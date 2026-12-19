@@ -36,7 +36,7 @@ export async function ensureECEStudy(route,state){
 export const examArchive=ecCore.archive;
 export const examSeries=Object.fromEntries(Object.entries(ecCore.tests).map(([exam,tests])=>[exam,tests.map(meta=>{
  const test={...meta,items:[]};if(!meta.manual)test.load=async()=>{
-  const group=await read('tests-'+exam,items=>Array.isArray(items)&&items.length===tests.length&&items.every((x,i)=>x.id===tests[i].id&&Array.isArray(x.items)&&x.items.length===tests[i].questionCount));
+  const group=await read('tests-'+exam,items=>Array.isArray(items)&&items.length===tests.length&&items.every((x,i)=>x.id===tests[i].id&&Array.isArray(x.items)&&x.items.length===(tests[i].questionCount??0)));
   test.items=group.find(x=>x.id===test.id).items;
  };return test;
 })]));
