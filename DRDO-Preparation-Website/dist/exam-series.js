@@ -125,6 +125,7 @@ export function setupExamSeries(main,{state,save,questions,ensureECEPaper,questi
       ${notesField(attempt.answers.notes,true)}</section>`;
     const results=gradePaper(test.items,attempt.answers);
     const summary=attemptSummary(test,attempt);
+    if(test.technicalScore)summary.note="Technical score. Aptitude accuracy is reported separately because the source does not specify individual aptitude mark weights.";
     const count=results.filter(result=>result==='Correct').length;
     const marks=test.items.reduce((total,item,index)=>total+
       (['Correct','Awarded'].includes(results[index])?item.marks:results[index]==='Incorrect'?-(item.penalty||0):0),0);
