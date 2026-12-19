@@ -6,7 +6,7 @@ const {richText,legacyFormula}=isME?await import('./me-typeset.js'):{};
 const {nativeGatePapers,gatePaperForQuestion}=isME?await import('./me-gate-loader.js?v=20261219-speed1'):{nativeGatePapers:[]};
 import {enhancedExam as ecEnhancedExam,examTextMarkup} from './exam-presentation.js';
 import {workedSolutionMarkup as ecWorkedSolutionMarkup,questionContextMarkup as ecQuestionContextMarkup,questionPromptMarkup as ecQuestionPromptMarkup,finalAnswerMarkup as ecFinalAnswerMarkup} from './worked-solutions.js?v=20261124-gate-layout';
-const {examArchive:ecExamArchive,examSeries:ecExamSeries,ensureECEStudy,ensureECEPaper,ecCatalog}=isME?{examArchive:{},examSeries:null}:await import('./ec-data.js?v=20261219-branch-speed1');
+const {examArchive:ecExamArchive,examSeries:ecExamSeries,ensureECEStudy,ensureECEPaper,ecCatalog}=isME?{examArchive:{},examSeries:null}:await import('./ec-data.js?v=ec-tests5');
 import {setupExamSeries} from './exam-series.js?v=cbt4';
 import {topics,papers,questions,drills,interview,formulaBank,lessons,questionPrep,calculations} from './desk-data.js?v=20261219-speed1';
 import {isME,storageKey,profileName,leaveDesk} from './desk-profile.js?v=20261218-auth1';
