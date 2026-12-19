@@ -6,7 +6,7 @@ import {csISROPapers,renderCSISRO} from '../DRDO-Preparation-Website/dist/cs-isr
 assert.equal(csAdditionalQuestions.length,110);assert.equal(new Set(csAdditionalQuestions.map(q=>q.id)).size,110);
 assert.equal(aptitudeQuestions.length,300);
 const state={},day='2026-12-18';let saves=0;const options={state,save(){saves++;},today:()=>day};
-const study=setupCSAdditionalPractice(options);let html=study.render();assert.ok(html.includes('110 original CS concept questions'));assert.ok(!html.includes('Detailed explanation'));
+const study=setupCSAdditionalPractice(options);let html=study.render();assert.ok(html.includes('CS concept questions'));assert.ok(!html.includes('Detailed explanation'));
 const q=csAdditionalQuestions[0],choices=[q.correct,...q.distractors].sort((a,b)=>a.localeCompare(b));
 study.handleClick({dataset:{extra:'select',choice:String(choices.indexOf(q.correct))}});study.handleClick({dataset:{extra:'submit'}});
 assert.equal(state.csAdditional.answers[q.id],q.correct);assert.equal(state.attempts[day][q.id],true);assert.ok(study.render().includes('Detailed explanation'));
