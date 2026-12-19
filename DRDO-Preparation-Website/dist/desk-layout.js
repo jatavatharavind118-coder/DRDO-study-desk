@@ -21,6 +21,11 @@ export function enhanceDashboard(main){
 export function setupMobileNavigation(){
  if(document.querySelector('.mobile-nav'))return;
  const sidebar=document.querySelector('#sidebar'),workspace=document.querySelector('.workspace'),menu=document.querySelector('#menu');if(!sidebar||!workspace||!menu)return;
+ // Skip navigation without changing the current route or cancelling a pending load.
+ document.querySelector('.skip[href="#main"]')?.addEventListener('click',event=>{
+  event.preventDefault();
+  document.querySelector('#main')?.focus();
+ });
  const mobile=matchMedia('(max-width:700px)');let previous=null,opened=false;
  const bar=document.createElement('nav');bar.className='mobile-nav';bar.setAttribute('aria-label','Quick navigation');
  bar.innerHTML=[['home','dashboard','⊞','Home'],['study','topic-plan','☷','Study'],['papers','gate','◇','Papers'],['review','revision','↻','Review']].map(([id,route,icon,label])=>`<a href="#${route}" data-mobile="${id}"><span aria-hidden="true">${icon}</span><span>${label}</span></a>`).join('')+'<button type="button" data-mobile="menu" aria-controls="sidebar" aria-expanded="false"><span aria-hidden="true">☰</span><span>Menu</span></button>';
