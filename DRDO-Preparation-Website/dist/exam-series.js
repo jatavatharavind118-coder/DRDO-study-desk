@@ -1,3 +1,5 @@
+import {timedDesk,handleDesk,refreshPalette} from './timed-desk.js?v=4';
+import {prepareQuestions} from './test-questions.js?v=3';
 
 export function grade(item, answer) {
   if (item.manualReview) return 'Review needed';
@@ -5,6 +7,7 @@ export function grade(item, answer) {
   if (!answer) return 'Skipped';
   if (item.kind !== 'NAT') return item.key.split('|').includes(answer) ? 'Correct' : 'Incorrect';
   const value=Number(answer);
+  if(!String(answer).trim()||!Number.isFinite(value))return 'Incorrect';
   return item.key.split('|').some(range=>{
     const [low,high]=range.split(':').map(Number);
     return value>=low && value<=high;
@@ -17,10 +20,20 @@ export function gradePaper(items,answers){
  return results;
 }
 
-export function setupExamSeries(main,{state,save,escape,section,ext,archiveLink,draw,tests={gate:[],isro:[]},discipline='EC',nativePrompt,nativeSolution,nativeChoiceFigure,nativeChoices,richText}) {
+export function setupExamSeries(main,{state,save,questions,ensureECEPaper,questionPromptMarkup,escape,section,ext,archiveLink,draw,tests={gate:[],isro:[]},discipline='EC',nativePrompt,nativeSolution,nativeChoiceFigure,nativeChoices,richText}) {
   state.examSeries ??= {};
   let visible,loadSerial=0;
-  const filters={gate:'all',isro:'all'};
+  function prompt(item){
+    if(item.nativeQuestion){
+      const q=item.nativeQuestion;
+      return nativePrompt(q)+(q.figure?'<figure class="pyq-figure"><img loading="lazy" src="'+escape(q.figure)+'" alt="'+escape(q.figureAlt||'Question diagram')+'"></figure>':'');
+    }
+    if(item.art)return item.art();
+    const q=item.ecQuestion;
+    if(!q)return item.prompt?'<p>'+escape(item.prompt)+'</p>':'';
+    return questionPromptMarkup(q)+(q.figure?'<figure class="pyq-figure"><img loading="lazy" src="'+escape(q.figure)+'" alt="'+escape(q.figureAlt||'Question diagram')+'"></figure>':'')+(q.response.unit?'<small>Unit: '+escape(q.response.unit)+'</small>':'');
+  }
+  const filters={gate:'ready',isro:'ready'};
   const format = value => String(Math.round(value*100)/100);
   const current = test => state.examSeries[test.id];
   const button = (label,action,id) => `<button type="button" class="btn" data-series-action="${action}" data-test="${id}">${label}</button>`;
@@ -54,18 +67,18 @@ export function setupExamSeries(main,{state,save,escape,section,ext,archiveLink,
 
   function answerField(item,index,answer) {
     const name=String(index);
-    if(item.manualReview)return nativeChoices(item.nativeQuestion);
-    if (item.key==='MTA') return item.nativeQuestion?nativeChoices(item.nativeQuestion):'<p class="sub">Marks awarded to all candidates.</p>';
+    if(item.manualReview&&!item.kind)return nativeChoices(item.nativeQuestion);
+    
     if (item.kind==='NAT') {
-      return `<label class="field">Numerical answer<input name="${name}" data-answer type="number" step="any" value="${escape(answer)}"></label>`;
+      return `<label class="field">Numerical answer<input name="${name}" data-answer type="text" inputmode="decimal" maxlength="60" value="${escape(answer)}"></label>`;
     }
-    if (!item.choices && item.kind==='MCQ') {
+    if (!item.art && !item.choices && !item.nativeQuestion && item.kind==='MCQ') {
       return `<label class="field">Your answer<select name="${name}" data-answer><option value="">Unanswered</option>${[...'ABCD'].map(letter=>
         `<option ${answer===letter?'selected':''}>${letter}</option>`).join('')}</select></label>`;
     }
     return [...'ABCD'].map((letter,i)=>
-      `${item.nativeQuestion?'<div class="native-test-option">':''}<label class="exam-option"><input data-answer name="${name}" type="${item.kind==='MSQ'?'checkbox':'radio'}" value="${letter}" ${answer?.includes(letter)?'checked':''}> ${letter}${item.choices?' · '+(item.nativeQuestion?richText(item.choices[i]):escape(item.choices[i])):''}</label>${item.nativeQuestion?nativeChoiceFigure(item.nativeQuestion,i)+'</div>':''}`
-    ).join('')+(item.kind==='MCQ'?'<label class="exam-option"><input data-answer type="radio" name="'+name+'" value=""> Skip</label>':'');
+      `${item.nativeQuestion?'<div class="native-test-option">':''}<label class="exam-option"><input data-answer name="${name}" type="${item.kind==='MSQ'?'checkbox':'radio'}" value="${letter}" ${answer?.includes(letter)?'checked':''}> ${letter}${item.choices&&!item.nativeQuestion?.figure?' · '+(item.nativeQuestion?richText(item.choices[i]):escape(item.choices[i])):''}</label>${item.nativeQuestion?nativeChoiceFigure(item.nativeQuestion,i)+'</div>':''}`
+    ).join('');
   }
 
   function readAnswer(field) {
@@ -76,11 +89,11 @@ export function setupExamSeries(main,{state,save,escape,section,ext,archiveLink,
 
   function reviewQuestion(test,item,index,result,answer) {
     const missed=result==='Incorrect'||result==='Skipped';
-    const solution=item.nativeQuestion?nativeSolution(item.nativeQuestion):`<p>${escape(item.choices?item.key+' · '+item.choices['ABCD'.indexOf(item.key)]:item.key.replaceAll(':',' to ').replaceAll('|',' or '))}</p>
+    const solution=item.nativeQuestion?.solution?nativeSolution(item.nativeQuestion):`<p>${escape(item.choices&&!item.nativeQuestion?.figure&&/^[ABCD]$/.test(item.key)?item.key+' · '+item.choices['ABCD'.indexOf(item.key)]:item.key.replaceAll(':',' to ').replaceAll('|',' or '))}</p>
       ${item.why?item.why.split('\n\n').map(part=>`<p>${escape(part)}</p>`).join(''):''}`;
     return `<article class="card">
       <h3>Question ${item.label??item.number??index+1} · ${result}</h3>
-      ${item.nativeQuestion?nativePrompt(item.nativeQuestion):item.prompt?`<p>${escape(item.prompt)}</p>`:''}
+      ${prompt(item)}
       <p>Your answer: ${escape(answer||'Skipped')}</p>
       ${missed?`<details><summary>Try again</summary>
         <form data-series-retry="${test.id}" data-question="${index}">
@@ -97,7 +110,7 @@ export function setupExamSeries(main,{state,save,escape,section,ext,archiveLink,
   function review(test,attempt) {
     if (test.manual) return `<section class="card"><h2 tabindex="-1" data-series-focus>Review your attempt</h2>
       <p class="sub">Compare your saved answers with the paper and any published key.</p>
-      <div class="actions">${paperLink(test)}${keyLink(test)}${button('Retake test','start',test.id)}</div>
+      <div class="actions">${paperLink(test)}${keyLink(test)}</div>
       ${notesField(attempt.answers.notes,true)}</section>`;
     const results=gradePaper(test.items,attempt.answers);
     const count=results.filter(result=>result==='Correct').length;
@@ -122,40 +135,34 @@ export function setupExamSeries(main,{state,save,escape,section,ext,archiveLink,
       'Choose a timed past paper or a shorter original practice set.');
     if (!test) {
       const filter=filters[exam];
-      const matches=examTests.filter(item=>filter==='all'||(filter==='practice'?!item.paper:
+      const matches=examTests.filter(item=>filter==='ready'?!item.manual:filter==='all'||(filter==='practice'?!item.paper:
         item.paper&&(filter==='manual'?item.manual:!item.manual)));
-      const options=[['all','All tests'],['scored','Auto-scored past papers'],['manual','Manual-review past papers'],['practice','Original practice']];
+      const options=[['ready','Interactive tests'],['all','All tests and archives'],['scored','Auto-scored past papers'],['manual','Reference papers only'],['practice','Original practice']];
       return header+`<div class="toolbar"><label class="field">Show tests<select data-series-filter="${exam}">
         ${options.map(([value,label])=>`<option value="${value}" ${value===filter?'selected':''}>${label}</option>`).join('')}
         </select></label><span class="meta">${matches.length} tests</span></div>
         <div class="exam-catalog">${matches.map(item=>{
       const attempt=current(item);
+      if(item.manual&&!attempt)return `<article class="card"><h2>${escape(item.title)}</h2><p>Reference only · No interactive test yet</p>${paperLink(item)}</article>`;
       return `<article class="card"><h2>${item.title}</h2><p class="sub">${item.manual?'Manual review':(item.questionCount??item.items.length)+' scored questions'} · ${item.minutes} minutes</p>
         <div class="actions">${button(attempt?(attempt.finished||attempt.until<=Date.now()?'View results':'Resume test'):'Start test',attempt?'open':'start',item.id)}</div></article>`;
     }).join('')}</div>`;
     }
     const attempt=current(test);
     if (attempt.until<=Date.now()) finish(test);
-    return header+`<div class="actions">${button('Back to test list','list',test.id)}</div>
-      <h2 class="section" tabindex="-1" data-series-focus>${test.title}</h2>
-      ${attempt.finished?`<div class="stack">${review(test,attempt)}</div>`:`
-        <div class="card exam-toolbar">
-          <strong>Time left <span data-series-clock="${test.id}"></span></strong>
-          ${button('Submit test','finish',test.id)}
-          ${test.manual?'<button type="button" class="btn secondary" data-clear-notes>Erase</button>':''}
-          ${test.paper?paperLink(test):''}
-        </div>
-        <p class="sub">${test.manual?'Open the paper alongside this test and enter your numbered answers for manual review.':
-          test.items.some(item=>item.nativeQuestion)?'Answer the individual questions below. Worked solutions appear after submission.':test.paper?'Open the paper alongside this answer sheet. Match responses by section and question number.':
-          'Each correct answer earns one mark.'} ${test.notice||''}</p>
-        <form data-series-form="${test.id}" class="${test.paper&&!test.manual&&!test.items.some(item=>item.nativeQuestion)?'exam-answer-grid':'stack'}">
-        ${test.manual?notesField(attempt.answers.notes):test.items.map((item,index)=>`<fieldset class="card">
-          <legend>Question ${item.label??item.number??index+1} · ${item.kind}</legend>
-          ${item.nativeQuestion?nativePrompt(item.nativeQuestion):item.prompt?`<p>${escape(item.prompt)}</p>`:''}
-          ${item.kind==='MSQ'?'<p class="sub">Select all that apply.</p>':''}
-          ${answerField(item,index,attempt.answers[index])}
-          ${item.key!=='MTA'?'<div class="actions"><button type="button" class="btn secondary" data-clear-answer>Erase</button></div>':''}
-        </fieldset>`).join('')}</form>`}`;
+    const exit=button('Back to test list','list',test.id);
+    if(attempt.finished)return header+exit+'<h2>'+escape(test.title)+'</h2><div class="stack">'+review(test,attempt)+'</div>';
+    if(test.manual)return header+exit+`<div class="card">Earlier manual attempt · <span data-series-clock="${test.id}"></span>${paperLink(test)}${button('Submit test','finish',test.id)}<form data-series-form="${test.id}">${notesField(attempt.answers.notes)}</form></div>`;
+    const i=attempt.cursor??0,item=test.items[i],count=test.items.length;
+    const aptitudeLast=test.id.startsWith('me-gate-')&&count===65&&test.items[55].nativeQuestion.topic==='me-apt';
+    const split=!test.paper?-1:exam==='isro'?test.items.findIndex(x=>x.number>80):count!==65?-1:aptitudeLast?55:10;
+    const first=exam==='isro'||aptitudeLast?'Technical':'Aptitude';
+    const sections=split>0?[[first,0],[first==='Technical'?'Aptitude':'Technical',split]]:[];
+    return timedDesk({attempt,count,get:j=>attempt.answers[j],title:escape(test.title),exit,clock:`data-series-clock="${test.id}"`,
+      kind:item.kind,marks:item.marks,penalty:item.penalty,sections,section:sections[Number(i>=split)]?.[0],
+      note:test.paper?'Source · '+escape(item.label??item.number)+(item.manualReview?' · Manual review':''):'',
+      question:prompt(item),answers:`<form data-series-form="${test.id}">${answerField(item,i,attempt.answers[i]??'')}</form>`});
+
   }
 
   main.addEventListener('submit',event=>{
@@ -188,9 +195,15 @@ export function setupExamSeries(main,{state,save,escape,section,ext,archiveLink,
     const attempt=current(test);
     if (attempt.until<=Date.now()) {finish(test);draw();return;}
     attempt.answers[field.name]=readAnswer(field);
-    save();
+    refreshPalette(main,attempt,test.items.length,i=>attempt.answers[i],save());
   });
   main.addEventListener('click',async event=>{
+    if(event.target.closest('[data-td],[data-jump]')){
+      const test=allTests().find(t=>t.id===visible);if(!test)return;
+      const a=current(test);if(!a||a.finished)return;
+      const redraw=()=>{draw();main.querySelector('.td h1')?.focus();window.scrollTo(0,0);};
+      handleDesk(event,{a,count:test.items.length,get:i=>a.answers[i],save,clear:i=>delete a.answers[i],move:redraw,finish:()=>{finish(test);redraw();}});return;
+    }
     const clear=event.target.closest('[data-clear-answer],[data-clear-notes]');
     if (clear) {
       const container=clear.hasAttribute('data-clear-notes')?main.querySelector('[data-series-form]'):clear.closest('fieldset');
@@ -212,10 +225,10 @@ export function setupExamSeries(main,{state,save,escape,section,ext,archiveLink,
     if (!control) return;
     const test=allTests().find(item=>item.id===control.dataset.test);
     const action=control.dataset.seriesAction;
-    if((action==='start'||action==='open')&&test.load){
+    if((action==='start'||action==='open')&&(test.load||test.paper&&!test.manual)){
       control.disabled=true;const previous=control.textContent;control.textContent='Loading paper…';
       const hash=location.hash,token=++loadSerial;
-      try{await test.load();}catch(error){if(token===loadSerial&&location.hash===hash&&control.isConnected!==false){control.disabled=false;control.textContent=previous;const note=document.createElement('p');note.setAttribute('role','alert');note.textContent=error.message;control.after(note);}return;}
+      try{await test.load?.();await prepareQuestions(test,discipline==='ME',questions,ensureECEPaper);}catch(error){if(token===loadSerial&&location.hash===hash&&control.isConnected!==false){control.disabled=false;control.textContent=previous;const note=document.createElement('p');note.setAttribute('role','alert');note.textContent=error.message;control.after(note);}return;}
       if(token!==loadSerial||location.hash!==hash||control.isConnected===false)return;
       control.disabled=false;control.textContent=previous;
     }else ++loadSerial;
