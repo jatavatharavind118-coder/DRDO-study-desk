@@ -6,7 +6,7 @@ export function addProfile(name){const profiles=readProfiles();const profile={id
 export function context(){let c;try{c=JSON.parse(sessionStorage.getItem('study-desk-session'));}catch{}return c&&['ec','me','cs'].includes(c.branch)&&readProfiles().some(p=>p.id===c.profile)?c:null;}
 export function stateKey(profile,branch){return profile.startsWith('student:')?'gateblitzz:'+profile+':'+branch:profile==='legacy'&&branch==='ec'?'gate-ece-desk-v1':'study-desk-v2:'+profile+':'+branch;}
 export function selectDesk(profile,branch){sessionStorage.setItem('study-desk-session',JSON.stringify({profile,branch}));refreshDesk();}
-export async function leaveDesk(){try{if(getStudent()){const {finishStudentSync}=await import('./student-sync.js?v=20261218-auth1');await finishStudentSync();await signOutStudent();}sessionStorage.removeItem('study-desk-session');location.hash='login';location.reload();}catch(error){alert(error.message);}}
+export async function leaveDesk(){try{if(getStudent()){const {finishStudentSync}=await import('./student-sync.js?v=blank-attempt1');await finishStudentSync();await signOutStudent();}sessionStorage.removeItem('study-desk-session');location.hash='login';location.reload();}catch(error){alert(error.message);}}
 export let desk,isME,isCS,storageKey,profileName;
 export function refreshDesk(){desk=context();isME=desk?.branch==='me';isCS=desk?.branch==='cs';storageKey=stateKey(desk?.profile||'legacy',desk?.branch||'ec');profileName=readProfiles().find(p=>p.id===desk?.profile)?.name||'My study profile';}
 refreshDesk();

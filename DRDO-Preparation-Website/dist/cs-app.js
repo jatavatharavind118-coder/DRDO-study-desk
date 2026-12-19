@@ -4,7 +4,7 @@ import {renderCSISRO} from './cs-isro.js';
 import {setupRoutines,startStudyClock,totalStudyMinutes,trackedDays,automaticMinutes} from './revision-routines.js?v=20261218-auth1';
 import {enhanceDashboard} from './desk-layout.js?v=weightage2';
 import {csRoutes,csNavigation,csDashboard} from './cs-desk-view.js?v=20261218-pyq-layout2';
-import {setupCSPapers} from './cs-paper-study.js?v=weightage1';
+import {setupCSPapers} from './cs-paper-study.js?v=blank-attempt1';
 import {storageKey,profileName,leaveDesk} from './desk-profile.js?v=20261218-auth1';
 import {csSubjects} from './cs-content.js';
 import {csPapers} from './cs-papers.js';
