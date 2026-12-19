@@ -1,7 +1,7 @@
 import {seedReviews,scheduleQuiz,recordReview,reviewQueue,addDays,validDay} from './spaced-revision.js?v=20261216-spaced1';
 import {curriculum,topicChecks,conceptExamples,meLesson} from './desk-course.js?v=20261218-auth1';
 import {isME,isCS} from './desk-profile.js?v=20261218-auth1';
-import {electricalFundamentals} from './electrical-fundamentals.js';
+const {electricalFundamentals}=!isME&&!isCS?await import('./electrical-fundamentals.js'):{electricalFundamentals:()=>''};
 import {topicKey,getQuestions,scoreQuiz,mastery,studyReport,revisionItems,nextStudyAction} from './topic-progress.js?v=20261218-auth1';
 
 const sentenceSegments = new Intl.Segmenter('en', {granularity:'sentence'});

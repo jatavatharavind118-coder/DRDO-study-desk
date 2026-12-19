@@ -1,13 +1,12 @@
 import {setupRoutines,startStudyClock,totalStudyMinutes,trackedDays} from './revision-routines.js?v=20261218-auth1';
 import {enhanceDashboard} from './desk-layout.js?v=20261218-auth1';
 import {setupThemePicker} from './theme-picker.js?v=20261218-themeicon2';
-import {nativeQuestionCard,nativeQuestionBrowser,nativePrompt,nativeSolution,nativeChoiceFigure,nativeChoices} from './me-question-view.js?v=20261130-allpapers1';
-import {richText,legacyFormula} from './me-typeset.js';
+const {nativeQuestionCard,nativeQuestionBrowser,nativePrompt,nativeSolution,nativeChoiceFigure,nativeChoices}=isME?await import('./me-question-view.js?v=20261130-allpapers1'):{};
+const {richText,legacyFormula}=isME?await import('./me-typeset.js'):{};
 const {nativeGatePapers,gatePaperForQuestion}=isME?await import('./me-gate-loader.js?v=20261219-speed1'):{nativeGatePapers:[]};
 import {enhancedExam as ecEnhancedExam,examTextMarkup} from './exam-presentation.js';
 import {workedSolutionMarkup as ecWorkedSolutionMarkup,questionContextMarkup as ecQuestionContextMarkup,questionPromptMarkup as ecQuestionPromptMarkup,finalAnswerMarkup as ecFinalAnswerMarkup} from './worked-solutions.js?v=20261124-gate-layout';
-const {examArchive:ecExamArchive}=isME?{examArchive:{}}:await import('./exam-archive.js');
-const {examSeries:ecExamSeries}=isME?{examSeries:null}:await import('./exam-series-data.js');
+const {examArchive:ecExamArchive,examSeries:ecExamSeries,ensureECEStudy,ecCatalog}=isME?{examArchive:{},examSeries:null}:await import('./ec-data.js?v=20261219-branch-speed1');
 import {setupExamSeries} from './exam-series.js?v=20261219-speed1';
 import {topics,papers,questions,drills,interview,formulaBank,lessons,questionPrep,calculations} from './desk-data.js?v=20261219-speed1';
 import {isME,storageKey,profileName,leaveDesk} from './desk-profile.js?v=20261218-auth1';
@@ -223,7 +222,7 @@ function pyq(exam) {
   return section(routes[exam][1],description)+
     (exam==='drdo'?'':'<div class="actions">'+link(exam+'-tests',routes[exam+'-tests'][1])+'</div>')+
     '<div class="toolbar">'+paperSelect(exam)+topicSelect(exam)+'<span class="meta">'+ready.length+' Q&amp;A '+(ready.length!==1?'entries':'entry')+(pending.length?' · '+pending.length+' need missing source information':'')+'</span>'+button('jump-archive','Open full papers',true)+'</div>'+
-    '<p class="meta">Showing '+escape(selectedLabel)+(selectedPaper?' · '+questions.filter(q=>q.exam===exam&&!q.unresolved).length+' total Q&amp;A entries across all papers':'')+'</p>'+selectedPaperSource(exam)+
+    '<p class="meta">Showing '+escape(selectedLabel)+(selectedPaper?' · '+(isME?questions.filter(q=>q.exam===exam&&!q.unresolved).length:ecCatalog.filter(p=>p.exam===exam).reduce((n,p)=>n+p.resolvedCount,0))+' total Q&amp;A entries across all papers':'')+'</p>'+selectedPaperSource(exam)+
     (list.length?'<div class="stack">'+byTopic.map(({topic,items})=>'<section class="pyq-topic"><h2>'+topic.name+'</h2><div class="stack">'+items.map(questionCard).join('')+'</div></section>').join('')+'</div>':'<p class="card">No worked solutions match this paper and topic yet. Choose another paper or open the source paper below.</p>')+
     (pending.length?'<details class="card section"><summary><strong>Questions needing complete source material ('+pending.length+')</strong></summary><p>The supplied memory-based copy omits essential figures or data for these questions. Their exact limitations are shown below.</p><div class="stack">'+pending.map(questionCard).join('')+'</div></details>':'')+paperArchive(exam);
 }
@@ -398,6 +397,12 @@ async function route() {
       if(token!==routeSerial)return;
     }
   }
+  if(!isME&&['gate','isro','drdo','practice','revision'].includes(active)){
+    main.innerHTML='<p role="status">Loading study material…</p>';
+    try{for(const q of await ensureECEStudy(active,state))questionMap[q.id]=q;}
+    catch(error){if(token===routeSerial){main.innerHTML='<h1>Study material could not load</h1><p role="alert">'+escape(error.message)+'</p><button class="btn" data-retry-study>Try again</button>';main.querySelector('[data-retry-study]').onclick=route;}return;}
+    if(token!==routeSerial)return;
+  }
   const menu=document.querySelector('#menu');
   document.querySelector('#sidebar').classList.remove('open');
   menu.setAttribute('aria-expanded','false');
@@ -423,7 +428,7 @@ main.addEventListener('change',event=>{
   const el=event.target;
   if(el.matches('[data-native-jump]')){location.hash=el.value;return;}
   if(aptitudeStudy.handleChange(el)){draw();document.getElementById(el.id)?.focus();return;}
-  if (el.id==='paper-filter') {state.paperFilters[active]=el.value;save();if(isME&&active==='gate'){history.replaceState(null,'',location.pathname+location.search+'#gate');route();return;}draw();document.querySelector('#paper-filter')?.focus();}
+  if (el.id==='paper-filter') {state.paperFilters[active]=el.value;save();if(['gate','isro','drdo'].includes(active)){history.replaceState(null,'',location.pathname+location.search+'#'+active);route();return;}draw();document.querySelector('#paper-filter')?.focus();}
   if (el.id==='topic-filter') {filters[active]=el.value;if(active==='practice') newPractice();draw();document.querySelector('#topic-filter')?.focus();}
   if (el.id==='exam-date') {state.date=el.value;save();draw();document.querySelector('#exam-date')?.focus();}
   if (el.dataset.road) {updateFlag(state.done,el.dataset.road,true);draw();document.getElementById(el.id)?.focus();}
