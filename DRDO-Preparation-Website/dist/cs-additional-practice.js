@@ -1,16 +1,18 @@
 import {csSubjects} from './cs-content.js';
+import {extendedCSQuestions} from './cs-practice-extension.js';
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-export const csAdditionalQuestions=csSubjects.flatMap(subject=>subject.topics.flatMap((topic,index)=>[
+const originalQuestions=csSubjects.flatMap(subject=>subject.topics.flatMap((topic,index)=>[
  {id:`${subject.id}-${index+1}-base`,subject:subject.id,subjectName:subject.name,topic:topic.title,...topic.quiz},
  ...topic.terms.map(([term,description],i)=>({id:`${subject.id}-${index+1}-recall-${i+1}`,subject:subject.id,subjectName:subject.name,topic:topic.title,question:'Which term matches this description? '+description,correct:term,distractors:topic.terms.filter(([other])=>other!==term).map(([other])=>other),reason:term+' — '+description}))
 ]));
+export const csAdditionalQuestions=[...originalQuestions,...extendedCSQuestions.map(q=>({...q,subjectName:csSubjects.find(s=>s.id===q.subject).name}))];
 export function setupCSAdditionalPractice({state,save,today}){
  state.saved??={};state.wrong??={};state.attempts??={};
  const progress=state.csAdditional??={answers:{},position:0};progress.answers??={};
  let subject='',view='all',selected;
  const list=()=>csAdditionalQuestions.filter(q=>(!subject||q.subject===subject)&&(view==='all'||view==='saved'&&state.saved[q.id]||view==='mistakes'&&progress.answers[q.id]!==undefined&&progress.answers[q.id]!==q.correct));
  const current=()=>list()[Math.max(0,Math.min(progress.position||0,list().length-1))];
- function render(){const qs=list(),q=current();progress.position=q?qs.indexOf(q):0;const title='<div class="heading"><h1>Additional practice</h1><p class="sub">CS concept questions from the topic quizzes, organised for individual practice. These are authored study questions, not previous exam papers.</p></div>';
+ function render(){const qs=list(),q=current();progress.position=q?qs.indexOf(q):0;const title='<div class="heading"><h1>Additional practice</h1><p class="sub">Practise CS concepts and numerical problems by subject, with explanations after each answer.</p></div>';
  const filters='<div class="toolbar"><label class="field">Subject<select id="cs-extra-subject"><option value="">All CS subjects</option>'+csSubjects.map(s=>'<option value="'+s.id+'" '+(subject===s.id?'selected':'')+'>'+e(s.name)+'</option>').join('')+'</select></label><label class="field">Questions<select id="cs-extra-view">'+[['all','All questions'],['mistakes','Mistakes'],['saved','Saved for revision']].map(([value,label])=>'<option value="'+value+'" '+(view===value?'selected':'')+'>'+label+'</option>').join('')+'</select></label></div>';
  if(!q)return title+filters+'<section class="card"><p>No questions in this selection.</p></section>';
  const answer=progress.answers[q.id],judged=answer!==undefined,choices=[q.correct,...q.distractors].sort((a,b)=>a.localeCompare(b));
