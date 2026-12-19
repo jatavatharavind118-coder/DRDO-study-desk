@@ -6,8 +6,8 @@ const {richText,legacyFormula}=isME?await import('./me-typeset.js'):{};
 const {nativeGatePapers,gatePaperForQuestion}=isME?await import('./me-gate-loader.js?v=20261219-speed1'):{nativeGatePapers:[]};
 import {enhancedExam as ecEnhancedExam,examTextMarkup} from './exam-presentation.js';
 import {workedSolutionMarkup as ecWorkedSolutionMarkup,questionContextMarkup as ecQuestionContextMarkup,questionPromptMarkup as ecQuestionPromptMarkup,finalAnswerMarkup as ecFinalAnswerMarkup} from './worked-solutions.js?v=20261124-gate-layout';
-const {examArchive:ecExamArchive,examSeries:ecExamSeries,ensureECEStudy,ecCatalog}=isME?{examArchive:{},examSeries:null}:await import('./ec-data.js?v=20261219-branch-speed1');
-import {setupExamSeries} from './exam-series.js?v=20261219-speed1';
+const {examArchive:ecExamArchive,examSeries:ecExamSeries,ensureECEStudy,ensureECEPaper,ecCatalog}=isME?{examArchive:{},examSeries:null}:await import('./ec-data.js?v=20261219-branch-speed1');
+import {setupExamSeries} from './exam-series.js?v=cbt4';
 import {topics,papers,questions,drills,interview,formulaBank,lessons,questionPrep,calculations} from './desk-data.js?v=20261219-speed1';
 import {isME,storageKey,profileName,leaveDesk} from './desk-profile.js?v=20261218-auth1';
 const {meExamArchive,meExamSeries,ensureMechanicalGatePaper}=isME?await import('./me-data.js?v=20261219-speed1'):{meExamArchive:{},meExamSeries:{}};
@@ -363,7 +363,7 @@ function mockPage() {
 
 setupRoutines(main,{state,save});startStudyClock(main);
 const topicStudy=setupTopicStudy(main,{state,save,today,escape});
-const series=setupExamSeries(main,{state,save,escape,section,ext,archiveLink,draw,...(isME?{tests:meExamSeries,discipline:'ME',nativePrompt,nativeSolution,nativeChoiceFigure,nativeChoices,richText}:{tests:ecExamSeries})});
+const series=setupExamSeries(main,{state,save,questions,ensureECEPaper,questionPromptMarkup,escape,section,ext,archiveLink,draw,...(isME?{tests:meExamSeries,discipline:'ME',nativePrompt,nativeSolution,nativeChoiceFigure,nativeChoices,richText}:{tests:ecExamSeries})});
 const pages={'gate-tests':()=>series.render('gate'),'isro-tests':()=>series.render('isro'),aptitude:aptitudeStudy.render,'topic-lessons':topicStudy.render,'topic-quizzes':topicStudy.render,'topic-matching':topicStudy.render,'topic-plan':topicStudy.render,dashboard,roadmap,progress,gate:()=>pyq('gate'),isro:()=>pyq('isro'),drdo:()=>pyq('drdo'),practice,theory:()=>studyPage(false),formulas:()=>studyPage(true),revision,interview:interviewPage,mock:mockPage};
 function draw() {
   for(const link of nav.querySelectorAll('a')) {
