@@ -1,6 +1,6 @@
 import {testSummary,summaryHTML} from './test-summary.js';
 import {timedDesk,handleDesk,refreshPalette} from './timed-desk.js?v=4';
-import {prepareQuestions} from './test-questions.js?v=3';
+import {prepareQuestions} from './test-questions.js?v=me-reference1';
 
 export function grade(item, answer) {
   if (item.manualReview) return 'Review needed';
@@ -61,6 +61,7 @@ export function setupExamSeries(main,{state,save,questions,ensureECEPaper,questi
 
   function tick() {
     const clock=main.querySelector('[data-series-clock]');
+    if(main.querySelector('[data-reference-region]'))import('./reference-test-loader.js?v=1').then(m=>m.hydrateReferences(main)).catch(()=>{});
     if (!clock) return;
     const test=allTests().find(item=>item.id===clock.dataset.seriesClock);
     const seconds=Math.max(0,Math.ceil((current(test).until-Date.now())/1000));
@@ -115,7 +116,7 @@ export function setupExamSeries(main,{state,save,questions,ensureECEPaper,questi
     const results=gradePaper(test.items,attempt.answers);
     return testSummary(test.items.map((item,index)=>({answer:attempt.answers[index],status:results[index],possible:item.manualReview?0:item.marks,
       score:['Correct','Awarded'].includes(results[index])?item.marks:results[index]==='Incorrect'?-(item.penalty||0):0,
-      section:test.technicalFirst||test.id.startsWith('gate-2013-')||test.id==='gate-2012'?test.items.length===65&&index>=55?'Aptitude':'Technical':item.ecQuestion?.topic==='apt'||item.nativeQuestion?.topic==='me-apt'?'Aptitude':test.paper?'Technical':'Practice'})),attempt);
+      section:test.reference?index<80?'Technical':'Aptitude':test.technicalFirst||test.id.startsWith('gate-2013-')||test.id==='gate-2012'?test.items.length===65&&index>=55?'Aptitude':'Technical':item.ecQuestion?.topic==='apt'||item.nativeQuestion?.topic==='me-apt'?'Aptitude':test.paper?'Technical':'Practice'})),attempt);
   }
 
   function review(test,attempt) {

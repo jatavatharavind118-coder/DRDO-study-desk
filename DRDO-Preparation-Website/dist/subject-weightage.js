@@ -2,7 +2,7 @@ import {context} from './desk-profile.js?v=20261218-auth1';
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let bank;
 async function read(){
- if(!bank)bank=fetch('./subject-weightage.json?v=1').then(r=>{if(!r.ok)throw Error('Weightage could not load. Please try again.');return r.json();}).catch(error=>{bank=null;throw error;});
+ if(!bank)bank=fetch('./subject-weightage.json?v=2').then(r=>{if(!r.ok)throw Error('Weightage could not load. Please try again.');return r.json();}).catch(error=>{bank=null;throw error;});
  return bank;
 }
 const pct=n=>n.toFixed(1)+'%';

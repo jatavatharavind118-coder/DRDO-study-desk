@@ -1,6 +1,6 @@
 // Keys use section numbering in older EC papers, but bank IDs use absolute position.
 export async function prepareQuestions(test,mechanical,bank,loadEC){
- if(!test.paper||test.manual||test.items[0]?.nativeQuestion)return;
+ if(test.reference||!test.paper||test.manual||test.items[0]?.nativeQuestion)return;
  if(/^gate-2014-[234]$/.test(test.id)){
   const r=await fetch('./ec-bank/'+test.id+'.bin');
   if(!r.ok)throw Error('Question artwork unavailable. Please retry.');

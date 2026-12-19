@@ -1,0 +1,11 @@
+{
+  "paperSha256": "2e96e910d901b8da4806c2808a0529eac22452b0cbf9cf43fc592b59f573d95d",
+  "keySha256": "e60811ceac539cd56fdf4d79471a49a36ea4a6b4f03fc9849f09e8e7efb14daa",
+  "keySource": "https://www.isro.gov.in/media_isro/pdf/recruitmentNotice/2024_March/MECHANICAL.pdf",
+  "excluded": [
+    55
+  ],
+  "marks": 99,
+  "questions": 95,
+  "minutes": 120
+}

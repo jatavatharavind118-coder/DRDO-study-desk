@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import {readFileSync,readdirSync} from 'node:fs';
+import {gunzipSync} from 'node:zlib';
+import {gradePaper} from '../DRDO-Preparation-Website/dist/exam-series.js';
+import {loadReferenceTest} from '../DRDO-Preparation-Website/dist/reference-test-loader.js';
+const root=new URL('../DRDO-Preparation-Website/dist/',import.meta.url);
+let requests=[];
+globalThis.fetch=async path=>{requests.push(path);return new Response(readFileSync(new URL(path.replace(/^\.\//,'').split('?')[0],root)));};
+globalThis.sessionStorage={getItem:()=>JSON.stringify({profile:'legacy',branch:'me'})};
+globalThis.localStorage={getItem:()=>null};
+const {meExamSeries}=await import('../DRDO-Preparation-Website/dist/me-data.js');
+const t=meExamSeries.isro.find(x=>x.id==='me-isro-2023');
+assert.equal(t.minutes,120);assert.equal(t.manual,false);assert.equal(t.reference,true);
+assert.equal(t.items.length,0);
+await t.load();
+assert.equal(t.items.length,95);assert.equal(requests.filter(p=>p.endsWith('.bin')).length,1,'Starting loads only the first artwork pack');
+const answers=Object.fromEntries(t.items.map((q,i)=>[i,q.key]));
+const results=gradePaper(t.items,answers);
+assert.equal(results.filter(x=>x==='Correct').length,94);
+assert.equal(results.filter(x=>x==='Review needed').length,1);
+assert.equal(t.items.reduce((n,q,i)=>n+(results[i]==='Correct'?q.marks:0),0),99);
+assert.equal(t.items.filter(q=>q.manualReview)[0].number,55);
+assert.equal(t.items.filter(q=>q.number>80).reduce((n,q)=>n+q.marks,0),20);
+assert.equal(t.items[0].key,'A');assert.equal(t.items[15].key,'C');assert.equal(t.items[59].key,'A');assert.equal(t.items[81].key,'B');
+assert.equal(t.items[0].penalty,1/3);assert.ok(t.items.slice(80).every(q=>q.penalty===0));
+for(const q of t.items){assert.ok(q.why.split('\n\n').length>=2);assert.ok(q.art().includes('Original paper question')||q.art().includes('data-reference-region'));for(const r of q.regions){assert.ok(r.height>0);const pages=JSON.parse(gunzipSync(readFileSync(new URL(r.pack,root))));assert.match(pages[r.page],/^<svg/);}}
+assert.equal(readdirSync(new URL('reference-bank/',root)).filter(p=>p.endsWith('.bin')).length,13);
+console.log('PASS 95 ME ISRO 2023 questions, 94 official keys, 99 scored marks, 120 minutes, exclusions, weighted aptitude and on-demand lossless artwork');
