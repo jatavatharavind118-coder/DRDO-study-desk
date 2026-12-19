@@ -9,6 +9,16 @@ export function enhanceDashboard(main){
  hero.querySelector('h1').textContent='Ready for today?';const statCaption=main.querySelector('.stat>span:last-child');if(statCaption)statCaption.textContent='Automatic + offline study';hero.querySelector('.sub').textContent='Your study plan, progress and revision — one step at a time.';
  const actions=hero.querySelector('.actions'),plan=actions?.querySelector('[href="#topic-plan"]'),papers=actions?.querySelector('[href="#gate"]');
  if(actions&&plan&&papers){plan.className='btn';plan.textContent='What to study today';papers.className='btn secondary';papers.textContent='Practise past questions';actions.replaceChildren(plan,papers);}
+ if(actions){
+  const button=document.createElement('button');button.type='button';button.className='btn secondary';button.textContent='Subject weightage';
+  button.onclick=async()=>{
+   button.disabled=true;
+   try{const {showWeightage}=await import('./subject-weightage.js?v=1');await showWeightage(button);}
+   catch(error){const note=document.createElement('p');note.setAttribute('role','alert');note.textContent=error.message;button.after(note);}
+   finally{button.disabled=false;}
+  };
+  actions.append(button);
+ }
  const stat=main.querySelector('.stat strong');if(stat)stat.dataset.manual=Math.max(0,(parseFloat(stat.textContent)||0)-automaticMinutes(localDay()));
  const goals=main.querySelector('#daily-goal-form,#cs-goal-form');if(goals&&!goals.closest('.dashboard-goals')){
   const section=goals.closest('section'),summary=section.querySelector('.sub');section.classList.add('dashboard-goals');section.classList.remove('section');
