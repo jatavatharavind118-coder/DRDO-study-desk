@@ -3,14 +3,15 @@ import {enhanceDashboard} from './desk-layout.js?v=20261218-auth1';
 import {setupThemePicker} from './theme-picker.js?v=20261218-themeicon2';
 import {nativeQuestionCard,nativeQuestionBrowser,nativePrompt,nativeSolution,nativeChoiceFigure,nativeChoices} from './me-question-view.js?v=20261130-allpapers1';
 import {richText,legacyFormula} from './me-typeset.js';
-const {nativeGatePapers}=isME?await import('./me-native-gate.js?v=20261130-allpapers1'):{nativeGatePapers:[]};
+const {nativeGatePapers,gatePaperForQuestion}=isME?await import('./me-gate-loader.js?v=20261219-speed1'):{nativeGatePapers:[]};
 import {enhancedExam as ecEnhancedExam,examTextMarkup} from './exam-presentation.js';
 import {workedSolutionMarkup as ecWorkedSolutionMarkup,questionContextMarkup as ecQuestionContextMarkup,questionPromptMarkup as ecQuestionPromptMarkup,finalAnswerMarkup as ecFinalAnswerMarkup} from './worked-solutions.js?v=20261124-gate-layout';
-import {examArchive as ecExamArchive} from './exam-archive.js';
-import {setupExamSeries} from './exam-series.js?v=20261130-allpapers1';
-import {topics,papers,questions,drills,interview,formulaBank,lessons,questionPrep,calculations} from './desk-data.js?v=20261218-auth1';
+const {examArchive:ecExamArchive}=isME?{examArchive:{}}:await import('./exam-archive.js');
+const {examSeries:ecExamSeries}=isME?{examSeries:null}:await import('./exam-series-data.js');
+import {setupExamSeries} from './exam-series.js?v=20261219-speed1';
+import {topics,papers,questions,drills,interview,formulaBank,lessons,questionPrep,calculations} from './desk-data.js?v=20261219-speed1';
 import {isME,storageKey,profileName,leaveDesk} from './desk-profile.js?v=20261218-auth1';
-const {meExamArchive,meExamSeries}=isME?await import('./me-data.js?v=20261130-allpapers1'):{meExamArchive:{},meExamSeries:{}};
+const {meExamArchive,meExamSeries,ensureMechanicalGatePaper}=isME?await import('./me-data.js?v=20261219-speed1'):{meExamArchive:{},meExamSeries:{}};
 const examArchive=isME?meExamArchive:ecExamArchive;
 
 import {equationMarkup} from './math.js?v=20261124-gate-layout';
@@ -363,7 +364,7 @@ function mockPage() {
 
 setupRoutines(main,{state,save});startStudyClock(main);
 const topicStudy=setupTopicStudy(main,{state,save,today,escape});
-const series=setupExamSeries(main,{state,save,escape,section,ext,archiveLink,draw,...(isME?{tests:meExamSeries,discipline:'ME',nativePrompt,nativeSolution,nativeChoiceFigure,nativeChoices,richText}:{})});
+const series=setupExamSeries(main,{state,save,escape,section,ext,archiveLink,draw,...(isME?{tests:meExamSeries,discipline:'ME',nativePrompt,nativeSolution,nativeChoiceFigure,nativeChoices,richText}:{tests:ecExamSeries})});
 const pages={'gate-tests':()=>series.render('gate'),'isro-tests':()=>series.render('isro'),aptitude:aptitudeStudy.render,'topic-lessons':topicStudy.render,'topic-quizzes':topicStudy.render,'topic-matching':topicStudy.render,'topic-plan':topicStudy.render,dashboard,roadmap,progress,gate:()=>pyq('gate'),isro:()=>pyq('isro'),drdo:()=>pyq('drdo'),practice,theory:()=>studyPage(false),formulas:()=>studyPage(true),revision,interview:interviewPage,mock:mockPage};
 function draw() {
   for(const link of nav.querySelectorAll('a')) {
@@ -380,11 +381,23 @@ function draw() {
   series.tick();
   updateClock();
 }
-function route() {
+let routeSerial=0;
+async function route() {
+  const token=++routeSerial;
   const target=location.hash.slice(1).split('/')[0];
   if (target==='main') {main.focus(); return;}
   active=Object.hasOwn(routes,target)?target:'dashboard';
-  if(isME&&target==='gate'){const id=location.hash.split('/')[1];const q=questions.find(q=>q.id===id&&q.native);if(q&&state.paperFilters.gate)state.paperFilters.gate=q.paperId;}
+  if(isME){
+    const questionId=location.hash.split('/')[1];
+    if(target==='gate'&&gatePaperForQuestion(questionId))state.paperFilters.gate=gatePaperForQuestion(questionId);
+    const needed=target==='gate'?(state.paperFilters.gate?[state.paperFilters.gate]:nativeGatePapers.map(p=>p.id)):target==='revision'?[...new Set([...Object.keys(state.saved),...Object.keys(state.wrong)].map(gatePaperForQuestion).filter(Boolean))]:[];
+    if(needed.length){
+      main.innerHTML='<p role="status">Loading Mechanical questions…</p>';
+      try{const loaded=await Promise.all(needed.map(ensureMechanicalGatePaper));for(const q of loaded.flat())questionMap[q.id]=q;}
+      catch(error){if(token===routeSerial){main.innerHTML='<h1>Paper could not load</h1><p role="alert">'+escape(error.message)+'</p><button class="btn" data-retry-me>Try again</button>';main.querySelector('[data-retry-me]').onclick=route;}return;}
+      if(token!==routeSerial)return;
+    }
+  }
   const menu=document.querySelector('#menu');
   document.querySelector('#sidebar').classList.remove('open');
   menu.setAttribute('aria-expanded','false');
@@ -410,7 +423,7 @@ main.addEventListener('change',event=>{
   const el=event.target;
   if(el.matches('[data-native-jump]')){location.hash=el.value;return;}
   if(aptitudeStudy.handleChange(el)){draw();document.getElementById(el.id)?.focus();return;}
-  if (el.id==='paper-filter') {state.paperFilters[active]=el.value;save();draw();document.querySelector('#paper-filter')?.focus();}
+  if (el.id==='paper-filter') {state.paperFilters[active]=el.value;save();if(isME&&active==='gate'){history.replaceState(null,'',location.pathname+location.search+'#gate');route();return;}draw();document.querySelector('#paper-filter')?.focus();}
   if (el.id==='topic-filter') {filters[active]=el.value;if(active==='practice') newPractice();draw();document.querySelector('#topic-filter')?.focus();}
   if (el.id==='exam-date') {state.date=el.value;save();draw();document.querySelector('#exam-date')?.focus();}
   if (el.dataset.road) {updateFlag(state.done,el.dataset.road,true);draw();document.getElementById(el.id)?.focus();}
