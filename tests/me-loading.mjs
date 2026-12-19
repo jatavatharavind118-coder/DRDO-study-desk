@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict';
+import {readFileSync,statSync} from 'node:fs';
+import {nativeGateQuestions as original,nativeGatePapers as originalPapers} from '../DRDO-Preparation-Website/dist/me-native-gate.js';
+import {nativeGatePapers,loadGatePaper,gatePaperForQuestion} from '../DRDO-Preparation-Website/dist/me-gate-loader.js?v=20261219-speed1';
+import {grade,gradePaper} from '../DRDO-Preparation-Website/dist/exam-series.js';
+const root=new URL('../DRDO-Preparation-Website/dist/',import.meta.url);let calls=0,fail=false,broken=false;
+globalThis.fetch=async path=>{calls++;if(fail)throw Error('Offline');const id=path.match(/(me-gate-[^/]+)\.json/)[1];return {ok:true,json:async()=>broken?[]:JSON.parse(readFileSync(new URL('me-gate-bank/'+id+'.json',root)))};};
+globalThis.localStorage={getItem:()=>null};globalThis.sessionStorage={getItem:()=>JSON.stringify({profile:'legacy',branch:'me'})};
+const data=await import('../DRDO-Preparation-Website/dist/me-data.js?v=20261219-speed1');
+assert.equal(calls,0,'Dashboard and test catalog must not fetch paper questions');assert.equal(data.questions.filter(q=>q.paperId?.startsWith('me-gate-')).length,0);
+assert.deepEqual(nativeGatePapers.map(({questionIds,...p})=>p),originalPapers);
+let count=0,max=0;
+for(const p of nativeGatePapers){const file=new URL('me-gate-bank/'+p.id+'.json',root);const qs=JSON.parse(readFileSync(file));assert.deepEqual(qs,original.filter(q=>q.paperId===p.id));for(const q of qs)assert.equal(gatePaperForQuestion(q.id),p.id);count+=qs.length;max=Math.max(max,statSync(file).size);}
+assert.equal(count,2375);assert.ok(max<200000);
+fail=true;await assert.rejects(loadGatePaper('me-gate-2026'));fail=false;
+const [a,b]=await Promise.all([data.ensureMechanicalGatePaper('me-gate-2026'),data.ensureMechanicalGatePaper('me-gate-2026')]);assert.equal(a,b);assert.equal(calls,2,'Concurrent requests share one retry');assert.equal(data.questions.filter(q=>q.paperId?.startsWith('me-gate-')).length,65);
+const test=data.meExamSeries.gate.find(p=>p.id==='me-gate-2026');assert.equal(test.items.length,65);assert.equal(test.questionCount,65);
+const answers=Object.fromEntries(test.items.map((q,i)=>[i,q.kind==='NAT'?q.key.split('|')[0].split(':')[0]:q.key.split('|')[0]]));assert.ok(gradePaper(test.items,answers).every(r=>['Correct','Awarded','Review needed'].includes(r)));
+await test.load();assert.equal(calls,2);assert.equal(data.questions.filter(q=>q.paperId?.startsWith('me-gate-')).length,65);
+broken=true;await assert.rejects(loadGatePaper('me-gate-2025'),/incomplete/);broken=false;await data.ensureMechanicalGatePaper('me-gate-2025');assert.equal(data.questions.filter(q=>q.paperId?.startsWith('me-gate-')).length,130);
+await assert.rejects(loadGatePaper('missing'),/Unknown/);
+console.log(`PASS ${count} unchanged questions, ${nativeGatePapers.length} paper chunks (largest ${max} bytes), no startup fetch, deduplication, retry, incomplete-data rejection, lazy test metadata and scoring`);
+// Loading must finish before starting the exam clock or changing saved attempts.
+const {setupExamSeries}=await import('../DRDO-Preparation-Website/dist/exam-series.js');
+const interval=globalThis.setInterval;globalThis.setInterval=()=>0;globalThis.location={hash:'#gate-tests'};globalThis.window={scrollTo(){}};
+const listeners={};const main={addEventListener(k,fn){listeners[k]=fn;},querySelector(){return null;},focus(){}};
+let resolveLoad;const lazy={id:'lazy',minutes:180,items:[],load:()=>new Promise(resolve=>{resolveLoad=()=>{lazy.items=[{kind:'MCQ',key:'B',marks:1}];resolve();};})};
+const state={};let draws=0;setupExamSeries(main,{state,tests:{gate:[lazy],isro:[]},save(){},draw(){draws++;}});
+const control={dataset:{test:'lazy',seriesAction:'start'},textContent:'Start test',isConnected:true};const event={target:{closest(selector){return selector==='[data-series-action]'?control:null;}}};
+const starting=listeners.click(event);assert.equal(control.disabled,true);assert.equal(state.examSeries.lazy,undefined);resolveLoad();await starting;assert.ok(state.examSeries.lazy.until>Date.now());assert.equal(draws,1);
+delete state.examSeries.lazy;const leaving=listeners.click(event);globalThis.location.hash='#dashboard';resolveLoad();await leaving;assert.equal(state.examSeries.lazy,undefined,'Leaving during loading must not start an attempt');globalThis.setInterval=interval;
+console.log('PASS lazy timed attempt waits for data, starts its clock after loading and cancels on navigation');

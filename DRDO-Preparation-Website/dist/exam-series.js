@@ -1,4 +1,3 @@
-import {examSeries} from './exam-series-data.js';
 
 export function grade(item, answer) {
   if (item.manualReview) return 'Review needed';
@@ -18,9 +17,9 @@ export function gradePaper(items,answers){
  return results;
 }
 
-export function setupExamSeries(main,{state,save,escape,section,ext,archiveLink,draw,tests=examSeries,discipline='EC',nativePrompt,nativeSolution,nativeChoiceFigure,nativeChoices,richText}) {
+export function setupExamSeries(main,{state,save,escape,section,ext,archiveLink,draw,tests={gate:[],isro:[]},discipline='EC',nativePrompt,nativeSolution,nativeChoiceFigure,nativeChoices,richText}) {
   state.examSeries ??= {};
-  let visible;
+  let visible,loadSerial=0;
   const filters={gate:'all',isro:'all'};
   const format = value => String(Math.round(value*100)/100);
   const current = test => state.examSeries[test.id];
@@ -34,7 +33,7 @@ export function setupExamSeries(main,{state,save,escape,section,ext,archiveLink,
   const notesField = (answer,readonly=false) =>
     `<label class="field">Your numbered answers<textarea name="notes" data-answer maxlength="16000" rows="12" ${readonly?'readonly':''}
       placeholder="1. B&#10;2. 4.25&#10;3. A, D">${escape(answer)}</textarea></label>`;
-  const allTests = Object.values(tests).flat();
+  const allTests = () => Object.values(tests).flat();
 
   function finish(test) {
     const attempt=current(test);
@@ -46,7 +45,7 @@ export function setupExamSeries(main,{state,save,escape,section,ext,archiveLink,
   function tick() {
     const clock=main.querySelector('[data-series-clock]');
     if (!clock) return;
-    const test=allTests.find(item=>item.id===clock.dataset.seriesClock);
+    const test=allTests().find(item=>item.id===clock.dataset.seriesClock);
     const seconds=Math.max(0,Math.ceil((current(test).until-Date.now())/1000));
     clock.textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
     if (!seconds) {finish(test);draw();}
@@ -131,7 +130,7 @@ export function setupExamSeries(main,{state,save,escape,section,ext,archiveLink,
         </select></label><span class="meta">${matches.length} tests</span></div>
         <div class="exam-catalog">${matches.map(item=>{
       const attempt=current(item);
-      return `<article class="card"><h2>${item.title}</h2><p class="sub">${item.manual?'Manual review':item.items.length+' scored questions'} · ${item.minutes} minutes</p>
+      return `<article class="card"><h2>${item.title}</h2><p class="sub">${item.manual?'Manual review':(item.questionCount??item.items.length)+' scored questions'} · ${item.minutes} minutes</p>
         <div class="actions">${button(attempt?(attempt.finished||attempt.until<=Date.now()?'View results':'Resume test'):'Start test',attempt?'open':'start',item.id)}</div></article>`;
     }).join('')}</div>`;
     }
@@ -164,7 +163,7 @@ export function setupExamSeries(main,{state,save,escape,section,ext,archiveLink,
     if (form.matches('[data-series-form]')) event.preventDefault();
     if (!form.matches('[data-series-retry]')) return;
     event.preventDefault();
-    const test=allTests.find(item=>item.id===form.dataset.seriesRetry);
+    const test=allTests().find(item=>item.id===form.dataset.seriesRetry);
     const item=test.items[Number(form.dataset.question)];
     const field=form.querySelector('[data-answer]');
     const answer=field.type==='radio'?form.querySelector('input:checked')?.value:readAnswer(field);
@@ -185,13 +184,13 @@ export function setupExamSeries(main,{state,save,escape,section,ext,archiveLink,
   main.addEventListener('input',event=>{
     const field=event.target;
     if (!field.matches('[data-series-form] [data-answer]')) return;
-    const test=allTests.find(item=>item.id===field.form.dataset.seriesForm);
+    const test=allTests().find(item=>item.id===field.form.dataset.seriesForm);
     const attempt=current(test);
     if (attempt.until<=Date.now()) {finish(test);draw();return;}
     attempt.answers[field.name]=readAnswer(field);
     save();
   });
-  main.addEventListener('click',event=>{
+  main.addEventListener('click',async event=>{
     const clear=event.target.closest('[data-clear-answer],[data-clear-notes]');
     if (clear) {
       const container=clear.hasAttribute('data-clear-notes')?main.querySelector('[data-series-form]'):clear.closest('fieldset');
@@ -201,7 +200,7 @@ export function setupExamSeries(main,{state,save,escape,section,ext,archiveLink,
         else field.value='';
       }
       const field=fields[0];
-      const test=allTests.find(item=>item.id===field.form.dataset.seriesForm);
+      const test=allTests().find(item=>item.id===field.form.dataset.seriesForm);
       const attempt=current(test);
       if (attempt.until<=Date.now()) {finish(test);draw();return;}
       delete attempt.answers[field.name];
@@ -211,8 +210,15 @@ export function setupExamSeries(main,{state,save,escape,section,ext,archiveLink,
     }
     const control=event.target.closest('[data-series-action]');
     if (!control) return;
-    const test=allTests.find(item=>item.id===control.dataset.test);
+    const test=allTests().find(item=>item.id===control.dataset.test);
     const action=control.dataset.seriesAction;
+    if((action==='start'||action==='open')&&test.load){
+      control.disabled=true;const previous=control.textContent;control.textContent='Loading paper…';
+      const hash=location.hash,token=++loadSerial;
+      try{await test.load();}catch(error){if(token===loadSerial&&location.hash===hash&&control.isConnected!==false){control.disabled=false;control.textContent=previous;const note=document.createElement('p');note.setAttribute('role','alert');note.textContent=error.message;control.after(note);}return;}
+      if(token!==loadSerial||location.hash!==hash||control.isConnected===false)return;
+      control.disabled=false;control.textContent=previous;
+    }else ++loadSerial;
     visible=action==='list'?null:test.id;
     if (action==='start') {
       state.examSeries[test.id]={until:Date.now()+test.minutes*60000,answers:{}};
