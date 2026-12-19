@@ -7,8 +7,8 @@ const {nativeGatePapers,gatePaperForQuestion}=isME?await import('./me-gate-loade
 import {enhancedExam as ecEnhancedExam,examTextMarkup} from './exam-presentation.js';
 import {workedSolutionMarkup as ecWorkedSolutionMarkup,questionContextMarkup as ecQuestionContextMarkup,questionPromptMarkup as ecQuestionPromptMarkup,finalAnswerMarkup as ecFinalAnswerMarkup} from './worked-solutions.js?v=20261124-gate-layout';
 const {examArchive:ecExamArchive,examSeries:ecExamSeries,ensureECEStudy,ensureECEPaper,ecCatalog}=isME?{examArchive:{},examSeries:null}:await import('./ec-data.js?v=ec-tests7');
-import {setupExamSeries} from './exam-series.js?v=summaries8';
-import {topics,papers,questions,drills,interview,formulaBank,lessons,questionPrep,calculations} from './desk-data.js?v=summaries8';
+import {setupExamSeries} from './exam-series.js?v=practice-bank2';
+import {topics,papers,questions,drills,interview,formulaBank,lessons,questionPrep,calculations} from './desk-data.js?v=practice-bank2';
 import {isME,storageKey,profileName,leaveDesk} from './desk-profile.js?v=20261218-auth1';
 const {meExamArchive,meExamSeries,ensureMechanicalGatePaper}=isME?await import('./me-data.js?v=20261219-speed1'):{meExamArchive:{},meExamSeries:{}};
 const examArchive=isME?meExamArchive:ecExamArchive;
@@ -280,9 +280,9 @@ function practice() {
   const item=practiceSession[practiceIndex];
   const selected=practiceAnswer;
   const judged=selected!==null;
-  return section('Additional practice','100 questions per subject · 1,000 total. Practise core concepts and original GATE-style numerical problems with detailed worked solutions. Numerical answers are rounded to four decimal places unless stated otherwise. These include numerical variants; official past questions are in GATE PYQs.')+
-    '<div class="toolbar">'+topicSelect(active)+'<span class="meta">'+practiceSession.length+' questions in this selection</span>'+button('restart-practice','Shuffle questions',true)+'</div>'+
-    '<article class="card review-card"><p class="meta">'+topicMap[item.topic].name+' · '+(item.level||'Core concept')+' · '+(practiceIndex+1)+' of '+practiceSession.length+'</p>'+
+  return section('Additional practice','Practise core concepts and original GATE-style numerical problems with detailed worked solutions. Numerical answers are rounded to four decimal places unless stated otherwise. These include numerical variants; official past questions are in GATE PYQs.')+
+    '<div class="toolbar">'+topicSelect(active)+button('restart-practice','Shuffle questions',true)+'</div>'+
+    '<article class="card review-card"><p class="meta">'+topicMap[item.topic].name+' · '+(item.level||'Core concept')+' · Question '+(practiceIndex+1)+'</p>'+
     '<h2>'+escape(item.prompt)+'</h2><div class="choices">'+item.choices.map((option,i)=>
        '<button type="button" class="choice '+(judged&&i===item.key?'correct':judged&&selected===i?'wrong':!judged&&practiceSelection===i?'selected':'')+'" aria-pressed="'+(!judged&&practiceSelection===i)+'" data-action="choice" data-id="'+i+'" '+(judged?'disabled':'')+'>'+String.fromCharCode(65+i)+'. '+escape(option)+'</button>').join('')+'</div>'+
     '<div class="actions">'+button('submit-practice','Submit answer',false,judged||practiceSelection===null?'disabled':'')+
