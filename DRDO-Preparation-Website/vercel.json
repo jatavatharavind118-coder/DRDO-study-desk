@@ -8,6 +8,79 @@
     {
       "source": "/admin",
       "destination": "/admin.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html"
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms.html"
+    },
+    {
+      "source": "/help",
+      "destination": "/help.html"
+    },
+    {
+      "source": "/guidelines",
+      "destination": "/guidelines.html"
+    },
+    {
+      "source": "/sitemap",
+      "destination": "/sitemap.html"
+    },
+    {
+      "source": "/refund-policy",
+      "destination": "/refund-policy.html"
+    },
+    {
+      "source": "/takedown-policy",
+      "destination": "/takedown-policy.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/help.html"
+    },
+    {
+      "source": "/help-centre",
+      "destination": "/help.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/privacy/",
+      "destination": "/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/terms/",
+      "destination": "/terms",
+      "permanent": true
+    },
+    {
+      "source": "/help/",
+      "destination": "/help",
+      "permanent": true
+    },
+    {
+      "source": "/guidelines/",
+      "destination": "/guidelines",
+      "permanent": true
+    },
+    {
+      "source": "/sitemap/",
+      "destination": "/sitemap",
+      "permanent": true
+    },
+    {
+      "source": "/refund-policy/",
+      "destination": "/refund-policy",
+      "permanent": true
+    },
+    {
+      "source": "/takedown-policy/",
+      "destination": "/takedown-policy",
+      "permanent": true
     }
   ]
 }
