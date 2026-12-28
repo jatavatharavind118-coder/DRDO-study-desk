@@ -1,13 +1,13 @@
 // QR material stays only in the enrollment page; never store or log it.
 export function totpQrImage(qr){
  if(typeof qr!=='string'||!qr.trim())throw Error('The authenticator QR code was not returned. Restart setup.');
- const value=qr.trim();let svg=value;
+ const value=qr.trimStart();let svg=value;
  if(/^data:image\/svg\+xml(?:;[^,]*)?,/i.test(value)){
   const comma=value.indexOf(','),header=value.slice(0,comma),payload=value.slice(comma+1);
   if(/;base64/i.test(header))return value;
   svg=payload.trimStart().startsWith('<')?payload:decodeURIComponent(payload);
  }
- if(!/^\s*(?:<\?xml[^>]*>\s*)?<svg\b/i.test(svg))throw Error('The authenticator QR image is invalid. Restart setup.');
+ if(!/^\s*</.test(svg)||!/<svg(?:\s|>)/i.test(svg))throw Error('The authenticator QR image is invalid. Restart setup.');
  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
 }
 const pendingFactors=data=>(data.all||data.totp||[]).filter(f=>f.factor_type==='totp'&&f.status==='unverified'&&f.friendly_name==='GateBlitzz Admin');
