@@ -3,5 +3,11 @@
   "framework": null,
   "buildCommand": "node scripts/unpack-pyq-assets.mjs",
   "installCommand": "",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/admin",
+      "destination": "/admin.html"
+    }
+  ]
 }
