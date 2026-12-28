@@ -1,1 +1,1 @@
-{"name":"gateblitzz-admin-tests","private":true,"type":"module","scripts":{"test":"node ui.mjs && node auth.mjs"},"devDependencies":{"jsdom":"26.1.0"}}
+{"name":"gateblitzz-admin-tests","private":true,"type":"module","scripts":{"test":"node ui.mjs && node auth.mjs && node mfa.mjs"},"devDependencies":{"jsdom":"26.1.0"}}
