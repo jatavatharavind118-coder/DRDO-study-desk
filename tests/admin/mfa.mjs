@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import {JSDOM} from 'jsdom';
 import {totpQrImage,renderMFA} from '../../DRDO-Preparation-Website/dist/admin-mfa.js';
 const svg='<svg xmlns="http://www.w3.org/2000/svg"><rect width="10" height="10"/></svg>';
-for(const input of [svg,'data:image/svg+xml;utf-8,'+svg,'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)]){const result=totpQrImage(input);assert.equal(decodeURIComponent(result.slice(result.indexOf(',')+1)),svg);}
+const documentSvg='<?xml version="1.0" encoding="UTF-8"?>\n<!-- Created with the provider SVG encoder -->\n'+svg+'\n';
+for(const document of [svg,documentSvg])for(const input of [document,'data:image/svg+xml;utf-8,'+document,'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(document)]){const result=totpQrImage(input);assert.equal(decodeURIComponent(result.slice(result.indexOf(',')+1)),document);}
 assert.throws(()=>totpQrImage('https://example.invalid/qr'),/invalid/);
 const dom=new JSDOM('<section id="mfa"></section>'),root=dom.window.document.querySelector('#mfa');let factors=[],enrolls=0,removals=[],verifiedCalls=[];globalThis.confirm=()=>true;
 const api={auth:{mfa:{listFactors:async()=>({data:{all:factors,totp:factors.filter(f=>f.status==='verified')}}),enroll:async()=>{enrolls++;factors.push({id:'new',factor_type:'totp',status:'unverified',friendly_name:'GateBlitzz Admin'});return {data:{id:'new',totp:{qr_code:'data:image/svg+xml;utf-8,'+svg}}};},unenroll:async({factorId})=>{removals.push(factorId);factors=factors.filter(f=>f.id!==factorId);return {};},challengeAndVerify:async args=>{verifiedCalls.push(args);return {};}}}};
