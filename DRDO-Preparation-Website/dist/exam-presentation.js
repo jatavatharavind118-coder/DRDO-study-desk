@@ -23,7 +23,12 @@ export function normalizeExamEquation(raw){
  const tokens=[];let i=0;
  while(i<s.length){
   if(/\s/.test(s[i])){i++;continue;}
-  if('([{'.includes(s[i])){const end=closeAt(s,i);if(end<0)throw Error('Unbalanced source math');const a=s[i],b=s[end];tokens.push(a+normalizeExamEquation(s.slice(i+1,end))+b);i=end+1;}
+  if('([{'.includes(s[i])){const end=closeAt(s,i);if(end<0)throw Error('Unbalanced source math');const a=s[i],b=s[end],group=a+normalizeExamEquation(s.slice(i+1,end))+b;
+   // A function and its argument form one operand: C(s)/R(s), exp(x)/y.
+   // Keep coefficient/group products together too, as in 2(s+1)/(s+2).
+   const previous=tokens.at(-1);
+   if(a==='('&&previous&&/^(?:[A-Za-zα-ωΑ-Ω]+|\d+(?:\.\d+)?)(?:[_^]\{[^{}]+\})*$/.test(previous))tokens[tokens.length-1]+=group;
+   else tokens.push(group);i=end+1;}
   else if(s[i]==='√'){i++;while(s[i]===' ')i++;let val;if('([{'.includes(s[i])){const end=closeAt(s,i);if(end<0)throw Error('Unbalanced root');val=normalizeExamEquation(s.slice(i+1,end));i=end+1;}else{const match=s.slice(i).match(/^(?:\d+(?:\.\d+)?|[A-Za-zα-ωΑ-Ω]+(?:_\{[^}]+\}|_[A-Za-zα-ω])?)/);if(!match)throw Error('Unknown root');val=match[0];i+=val.length;}tokens.push('sqrt{'+val+'}');}
   else if(s[i]==='^'||s[i]==='_'){
    const op=s[i++];let val='';
@@ -36,7 +41,7 @@ export function normalizeExamEquation(raw){
   const left=tokens[p-1],right=tokens[p+1];if(!left||!right||/[=≈<>+−]/.test(left.slice(-1))||/^[=≈<>+−]$/.test(right))continue;
   tokens.splice(p-1,3,'frac{'+ungroup(left)+'}{'+ungroup(right)+'}');p--;
  }
- return tokens.join('');
+ return tokens.join(' ');
 }
 function isMathWord(word){return word.length===1||names.has(word)||/^\d/.test(word)||/^[α-ωΑ-Ω]+$/.test(word);}
 export function examTextParts(value){
