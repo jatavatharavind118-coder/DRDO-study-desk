@@ -20,7 +20,7 @@ client.from=table=>{assert.equal(table,'student_progress');let branch;return {se
 globalThis.document={querySelector:()=>null};globalThis.window={dispatchEvent(){}};Object.defineProperty(globalThis,'navigator',{value:{onLine:true},configurable:true});
 const sync=await import('../DRDO-Preparation-Website/dist/student-sync.js?v=20261218-auth1');await sync.prepareStudentProgress('cs');const key='gateblitzz:student:'+session.user.id+':cs';data.set(key,JSON.stringify({lessons:{one:true}}));assert.equal(await sync.flushStudentProgress(),true);assert.equal(cloud.cs.state.lessons.one,true);
 unavailable=true;data.set(key,JSON.stringify({lessons:{one:true,two:true}}));assert.equal(await sync.flushStudentProgress(),false);unavailable=false;await sync.prepareStudentProgress('cs');assert.equal(cloud.cs.state.lessons.two,true,'Offline outbox survives reload');
-data.set('gate-ece-desk-v1',JSON.stringify({lessons:{old:true}}));data.set('gate-ece-desk-v1:clock',JSON.stringify({'2026-12-18':60000}));await sync.importBrowserProgress('legacy');await sync.importBrowserProgress('legacy');assert.equal(clockTotals(cloud.ec.clock)['2026-12-18'],60000,'Importing twice must not duplicate study time');
+data.set('gate-ece-desk-v1',JSON.stringify({lessons:{old:true}}));data.set('gate-ece-desk-v1:clock',JSON.stringify({'2026-12-18':60000}));await sync.importBrowserProgress('legacy','ec');await sync.importBrowserProgress('legacy','ec');assert.equal(clockTotals(cloud.ec.clock)['2026-12-18'],60000,'Importing twice must not duplicate study time');
 console.log('PASS sync transport hydration, offline outbox retry and idempotent legacy time import');
 
 // A save during a pending RPC must be uploaded before "synced" is reported.

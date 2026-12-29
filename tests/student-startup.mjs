@@ -10,7 +10,8 @@ globalThis.document={body:{classList:{remove(){}}},querySelector:()=>({textConte
 try{
  const modules={
  'student-auth.js':`export async function initializeStudentAuth(){await Promise.resolve();startupTrace.push('auth');studentReady=true;}export const getStudent=()=>studentReady?{id:'qa'}:null;export const isPasswordRecovery=()=>false;export function renderStudentAuth(){}export const escapeStudentText=s=>s;`,
- 'desk-profile.js':`export function refreshDesk(){if(!studentReady)throw Error('Auth missing');startupTrace.push('profile');branchReady=true;}export const context=()=>branchReady?{branch:'cs',profile:'student:qa'}:null;export const readProfiles=()=>[];export const readBrowserProfiles=()=>[];export function selectDesk(){}export function leaveDesk(){}`,
+ 'desk-profile.js':`export function refreshDesk(){if(!studentReady)throw Error('Auth missing');startupTrace.push('profile');branchReady=true;}export const context=()=>branchReady?{branch:'cs',profile:'student:qa'}:null;export const readProfiles=()=>[{id:'student:qa'}];export const readBrowserProfiles=()=>[];export function selectDesk(){startupTrace.push('select');}export function leaveDesk(){}`,
+ 'student-branch.js':`export async function loadStudentBranch(){startupTrace.push('assignment');return {branch:'cs',locked:true};}export function chooseStudentBranch(){}export const studentBranchNames={cs:'CSE'};`,
  'student-sync.js':`export async function prepareStudentProgress(){if(!branchReady)throw Error('Branch missing');startupTrace.push('progress');}export function mountStudentSync(){startupTrace.push('mounted');}export function importBrowserProgress(){}`,
  'cs-app.js':`if(!branchReady)throw Error('CS modules loaded before branch');startupTrace.push('cs');`,
  'desk-layout.js':`if(!branchReady)throw Error('Curriculum loaded before branch');startupTrace.push('layout');export function setupMobileNavigation(){startupTrace.push('navigation');}`
@@ -20,6 +21,6 @@ try{
  await writeFile(join(dir,'boot.js'),await readFile(new URL('../DRDO-Preparation-Website/dist/boot.js',import.meta.url),'utf8'));
  await import(pathToFileURL(join(dir,'boot.js')).href);
  for(let i=0;i<100&&!startupTrace.includes('mounted');i++)await new Promise(r=>setTimeout(r,5));
- assert.deepEqual(startupTrace,['auth','profile','progress','cs','layout','navigation','mounted']);
+ assert.deepEqual(startupTrace,['auth','profile','assignment','select','progress','cs','layout','navigation','mounted']);
  console.log('PASS account and branch restore before curriculum evaluation, progress hydration before app loading');
 }finally{await rm(dir,{recursive:true,force:true});}
