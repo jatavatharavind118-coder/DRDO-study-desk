@@ -24,15 +24,21 @@ export function gradePaper(items,answers={}){
 export function setupExamSeries(main,{state,save,questions,ensureECEPaper,questionPromptMarkup,escape,section,ext,archiveLink,draw,tests={gate:[],isro:[]},discipline='EC',nativePrompt,nativeSolution,nativeChoiceFigure,nativeChoices,richText}) {
   state.examSeries ??= {};
   let visible,loadSerial=0;
-  function prompt(item){
+  function figure(q,review){
+    if(!q.figure)return '';
+    const src=escape(q.figure),alt=escape(q.figureAlt||'Question diagram');
+    const img='<img loading="lazy" decoding="async" src="'+src+'" alt="'+alt+'">';
+    return '<figure class="pyq-figure">'+(review&&discipline==='EC'?'<a class="review-diagram-original" href="'+src+'" target="_blank" rel="noopener">'+img+'<span>Open diagram at full size ↗</span></a>':img)+'</figure>';
+  }
+  function prompt(item,review=false){
     if(item.nativeQuestion){
       const q=item.nativeQuestion;
-      return nativePrompt(q)+(q.figure?'<figure class="pyq-figure"><img loading="lazy" src="'+escape(q.figure)+'" alt="'+escape(q.figureAlt||'Question diagram')+'"></figure>':'');
+      return nativePrompt(q)+figure(q,review);
     }
     if(item.art)return item.art();
     const q=item.ecQuestion;
     if(!q)return item.prompt?'<p>'+escape(item.prompt)+'</p>':'';
-    return questionPromptMarkup(q)+(q.figure?'<figure class="pyq-figure"><img loading="lazy" src="'+escape(q.figure)+'" alt="'+escape(q.figureAlt||'Question diagram')+'"></figure>':'')+(q.response.unit?'<small>Unit: '+escape(q.response.unit)+'</small>':'');
+    return questionPromptMarkup(q)+figure(q,review)+(q.response.unit?'<small>Unit: '+escape(q.response.unit)+'</small>':'');
   }
   const filters={gate:'ready',isro:'ready'};
   const format = value => String(Math.round(value*100)/100);
@@ -100,9 +106,9 @@ export function setupExamSeries(main,{state,save,questions,ensureECEPaper,questi
     const missed=result==='Incorrect'||result==='Skipped';
     const solution=item.nativeQuestion?.solution?nativeSolution(item.nativeQuestion):`<p>${escape(item.choices&&!item.nativeQuestion?.figure&&/^[ABCD]$/.test(item.key)?item.key+' · '+item.choices['ABCD'.indexOf(item.key)]:item.key.replaceAll(':',' to ').replaceAll('|',' or '))}</p>
       ${item.why?item.why.split('\n\n').map(part=>`<p>${escape(part)}</p>`).join(''):''}`;
-    return `<article class="card">
+    return `<article class="card${discipline==='EC'?' ec-paper-review':''}">
       <h3>Question ${item.label??item.number??index+1} · ${result}</h3>
-      ${prompt(item)}
+      ${prompt(item,true)}
       <p>Your answer: ${escape(answer||'Skipped')}</p>
       ${missed?`<details><summary>Try again</summary>
         <form data-series-retry="${test.id}" data-question="${index}">
