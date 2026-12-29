@@ -10,3 +10,5 @@ body{font-size:14px}.admin-theme-toolbar{height:58px;min-height:58px;padding:9px
 #detail{scroll-margin-top:80px}
 
 html[data-theme=dark] .sidebar nav a[aria-current=page]{color:#c1d5ff}
+
+.feedback-filters select{width:auto;max-width:240px}.feedback-heading{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}.feedback-heading h2{font-size:18px}.feedback-heading p{font-size:12px;overflow-wrap:anywhere}.feedback-category{font-size:12px;color:var(--muted);margin:12px 0}.feedback-item .body-text{margin-bottom:20px}.feedback-item form{max-width:780px}.feedback-item select{max-width:220px}.button.primary{background:var(--green);color:white;border-color:var(--green)}@media(max-width:760px){.feedback-filters{display:grid}.feedback-filters select{width:100%;max-width:none}.feedback-heading{display:block}}

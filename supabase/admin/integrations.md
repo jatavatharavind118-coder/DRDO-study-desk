@@ -1,6 +1,6 @@
 # Integration preparation
 
-No payment, email, anonymous traffic or automated backup provider is connected. The dashboard represents this explicitly. No secret keys belong in browser files, database site settings, Git, screenshots or chat.
+No payment, campaign email, anonymous traffic or automated backup provider is connected. Resend is used for existing account emails and the separately configured owner support alerts described below. The dashboard represents this explicitly. No secret keys belong in browser files, database site settings, Git, screenshots or chat.
 
 ## Razorpay
 
@@ -35,3 +35,15 @@ The console shows Supabase audit events and integration status. It does not clai
 ## Account deletion requests
 
 Requests and support replies work. Actual deletion is a separate owner-reviewed procedure: verify identity, apply payment/legal retention rules, revoke sessions, remove personal database and Storage records, and use the Auth Admin API. Existing access tokens must not retain usable access. No automatic deletion job is enabled.
+
+## Owner support email alerts
+
+The Free Resend account has the verified `auth.gateblitzz.com` sending domain. A separate sending-only key, restricted to that domain, is kept in Supabase Vault under `gateblitzz_support_resend_key`. It must never appear in source, browser settings, chat, SQL literals committed to Git, or network queues.
+
+`support-email.sql` queues only newly submitted website Feedback and Support/contact requests. No historical tickets are backfilled. A private pg_cron worker runs once a minute and sends at most five alerts using the `http` extension's default five-second timeout. Student submissions do not wait for email delivery. The fixed recipient is `gateblitzz@gmail.com`; there is no caller-supplied recipient. The notification contains only category, reference, received time and the admin link. Full student content stays in the support system. Reply inside admin; Gmail replies are not imported into the student portal.
+
+Local caps are 50 unique attempted notifications/day and 1,500/month (UTC), leaving part of the provider's shared Free quota for authentication mail. Provider throttling is still possible if account emails use the remaining quota. Sending remains on the Free plan with pay-as-you-go disabled. Requests stay saved and queued when paused or capped. Retry backoff is bounded to eight attempts within 23 hours of the first recorded attempt, using a stable Resend idempotency key and immutable payload. Failed/expired jobs need manual review; there is no automatic replay after the provider's 24-hour deduplication window. An accepted provider response is not a claim of inbox delivery.
+
+Only the owner can view notification status or pause/enable sending; existing role, active-session and MFA checks apply. `feedback.sql` adds support-role feedback search and version-checked replies without changing student branches, grants, account MFA or progress. Private sender/config/outbox objects have no public/client privileges. Campaign notifications and promotional mail remain unconnected.
+
+Apply and verify staging first. Keep alerts disabled until the key is in Vault and the account/domain/free-plan checks pass. `support-email-tests.sql` replaces the private transport only within a rollback transaction; it never sends real emails. Actual delivery validation must use one clearly labelled owner test, never a real student's request.
