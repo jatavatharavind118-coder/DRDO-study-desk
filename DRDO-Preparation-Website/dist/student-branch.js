@@ -1,5 +1,5 @@
 import {getStudent,getStudentClient} from './student-auth.js?v=20261218-auth1';
-export const studentBranchNames=Object.freeze({ec:'ECE',cs:'CSE',me:'ME'});
+export const studentBranchNames=Object.freeze({ec:'ECE',cs:'CSE',me:'ME',ce:'Civil'});
 async function assignment(branch=null){
  const user=getStudent();if(!user)throw Error('Sign in to choose your branch');
  const {data,error}=await getStudentClient().rpc('gateblitzz_student_branch',{p_branch:branch});
@@ -9,4 +9,4 @@ async function assignment(branch=null){
  return data;
 }
 export const loadStudentBranch=()=>assignment();
-export function chooseStudentBranch(branch){if(!Object.hasOwn(studentBranchNames,branch))throw Error('Choose ECE, CSE or ME');return assignment(branch);}
+export function chooseStudentBranch(branch){if(!Object.hasOwn(studentBranchNames,branch))throw Error('Choose ECE, CSE, ME or Civil');return assignment(branch);}

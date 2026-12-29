@@ -1,6 +1,6 @@
 export const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const date=value=>value?new Date(value).toLocaleString():'—';
-export const branch=value=>({ec:'ECE',me:'ME',cs:'CS',all:'All branches'}[value]||value);
+export const branch=value=>({ec:'ECE',me:'ME',cs:'CS',ce:'Civil',all:'All branches'}[value]||value);
 export const pill=(text,active=true)=>`<span class="pill${active?'':' neutral'}">${esc(text)}</span>`;
 export const options=(items,value)=>items.map(([v,label])=>`<option value="${esc(v)}"${v===value?' selected':''}>${esc(label)}</option>`).join('');
 export const localDate=value=>{if(!value)return '';const d=new Date(value);return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,16);};

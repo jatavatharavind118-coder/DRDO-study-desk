@@ -11,7 +11,7 @@ const primarySections=['overview','students','grants','courses','questions','tes
 const canOpenSection=key=>key==='feedback'?access.sections.includes('support'):key==='contacted-mails'?access.role==='owner':access.sections.includes(key);
 const simpleTitles={overview:'Home',students:'Students',grants:'Free access',courses:'Study content',questions:'Question bank',tests:'Tests'};
 const titleFor=key=>simpleTitles[key]||sections[key];
-const branches=[['ec','ECE'],['me','ME'],['cs','CS']];
+const branches=[['ec','ECE'],['me','ME'],['cs','CS'],['ce','Civil']];
 const notify=text=>{const notice=document.querySelector('#notice');if(!notice)return;notice.textContent=text;setTimeout(()=>{if(notice.isConnected)notice.textContent='';},5000);};
 async function rpc(action,data={}){const {data:result,error}=await api.rpc('gateblitzz_admin',{p_action:action,p_data:data});if(error){if(error.code==='42501'){app.innerHTML='<main class="login"><h1>Admin access required</h1><p>This account is not an approved administrator. Ask the owner to check your access.</p><button id="logout">Sign out</button><button id="create-account">Create a different account</button><p><a href="/">Back to study desk</a></p></main>';document.querySelector('#logout').onclick=logout;document.querySelector('#create-account').onclick=async()=>{try{await signOutStudent();location.hash='signup';login();}catch(err){notify(err.message);}};}throw Object.assign(Error(error.message||'Could not complete this request.'),{code:error.code});}return result;}
 async function logout(){try{await signOutStudent();location.reload();}catch(err){notify(err.message);}}
