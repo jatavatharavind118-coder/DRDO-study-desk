@@ -1,0 +1,74 @@
+-- Isolated staging only. All fixture changes roll back.
+begin;
+select set_config('branch_test.student',(select id::text from auth.users where email='loadtest-0001@example.invalid'),true);
+select set_config('branch_test.owner',(select id::text from auth.users where email='loadtest-0000@example.invalid'),true);
+select set_config('branch_test.support',(select id::text from auth.users where email='loadtest-0002@example.invalid'),true);
+delete from private.student_branches where user_id=current_setting('branch_test.student')::uuid;
+insert into public.student_progress(user_id,branch,state) values(current_setting('branch_test.student')::uuid,'ce','{"preserved":"ce"}'),(current_setting('branch_test.student')::uuid,'me','{"preserved":"me"}') on conflict(user_id,branch) do update set state=excluded.state;
+insert into public.managed_content(kind,title,body,branch,status,access_level) values('lesson','Branch guard CE fixture','Synthetic lesson','ce','published','free'),('lesson','Branch guard ME fixture','Synthetic lesson','me','published','free');
+insert into private.admin_records(module,title,branch,status,data) values('tests','Branch guard wrong test','me','published','{"duration":30,"question_ids":[]}');
+select set_config('request.jwt.claim.sub',current_setting('branch_test.student'),true);
+select set_config('request.jwt.claims','{"aal":"aal1","user_metadata":{"branch":"me","role":"owner"}}',true);
+set local role authenticated;
+do $$declare r jsonb;begin
+ r:=public.gateblitzz_student_branch();if r->'branch'<>'null'::jsonb then raise exception 'Expected an unassigned student';end if;
+ r:=public.gateblitzz_student_branch('ce');if r->>'branch'<>'ce' then raise exception 'First choice failed';end if;
+ r:=public.gateblitzz_student_branch('cs');if r->>'branch'<>'ce' then raise exception 'Student changed assigned branch';end if;
+ perform public.sync_student_progress('ce','[{"kind":"set","path":["civilPapers","attempts","ce-gate-2025-1","answers","1"],"value":"B"}]',gen_random_uuid(),'{}');
+ if not exists(select 1 from public.student_progress where branch='ce' and state#>>'{civilPapers,attempts,ce-gate-2025-1,answers,1}'='B') then raise exception 'Civil answer did not save';end if;
+ begin perform public.sync_student_progress('me','[]',gen_random_uuid(),'{}');raise exception 'Cross-branch save allowed';exception when insufficient_privilege then null;end;
+ if exists(select 1 from public.student_progress where branch<>'ce') then raise exception 'Cross-branch progress read allowed';end if;
+ if not exists(select 1 from public.managed_content where title='Branch guard CE fixture') or exists(select 1 from public.managed_content where title='Branch guard ME fixture') then raise exception 'Branch content RLS failed';end if;
+ begin perform public.gateblitzz_student('catalog','{"branch":"me"}');raise exception 'Foreign branch catalog allowed';exception when insufficient_privilege then null;end;
+ begin perform public.gateblitzz_admin('student_branch',jsonb_build_object('user_id',current_setting('branch_test.student'),'branch','me','version',1,'reason','Synthetic test'));raise exception 'Student gained owner access';exception when insufficient_privilege then null;end;
+ begin perform private.gateblitzz_student_before_branch('catalog','{"branch":"me"}');raise exception 'Student bypassed wrapper';exception when insufficient_privilege then null;end;
+ begin perform 1 from private.student_branches;raise exception 'Private assignment table exposed';exception when insufficient_privilege then null;end;
+end $$;
+reset role;
+select set_config('request.jwt.claim.sub',current_setting('branch_test.owner'),true);
+select set_config('request.jwt.claims','{"aal":"aal2"}',true);
+set local role authenticated;
+do $$declare r jsonb;begin
+ r:=public.gateblitzz_admin('student',jsonb_build_object('user_id',current_setting('branch_test.student')));if r->>'assigned_branch'<>'ce' or (r->>'branch_version')::int<>1 then raise exception 'Admin assignment detail missing';end if;
+ perform public.gateblitzz_admin('student_branch',jsonb_build_object('user_id',current_setting('branch_test.student'),'branch','me','version',1,'reason','Synthetic owner branch change'));
+ begin perform public.gateblitzz_admin('student_branch',jsonb_build_object('user_id',current_setting('branch_test.student'),'branch','cs','version',1,'reason','Stale update'));raise exception 'Stale branch update accepted';exception when serialization_failure then null;end;
+end $$;
+reset role;
+insert into private.admin_members(user_id,role) values(current_setting('branch_test.support')::uuid,'support') on conflict(user_id) do update set role='support';
+select set_config('request.jwt.claim.sub',current_setting('branch_test.support'),true);
+set local role authenticated;
+do $$begin
+ begin perform public.gateblitzz_admin('student_branch',jsonb_build_object('user_id',current_setting('branch_test.student'),'branch','cs','version',2,'reason','Support must not change branch'));raise exception 'Support changed branch';exception when insufficient_privilege then null;end;
+end $$;
+reset role;
+select set_config('request.jwt.claim.sub',current_setting('branch_test.student'),true);
+set local role authenticated;
+do $$declare r jsonb;begin
+ r:=public.gateblitzz_student_branch('ce');if r->>'branch'<>'me' then raise exception 'Student reverted owner change';end if;
+ perform public.sync_student_progress('me','[]',gen_random_uuid(),'{}');
+ begin perform public.sync_student_progress('ce','[]',gen_random_uuid(),'{}');raise exception 'Old branch still writable';exception when insufficient_privilege then null;end;
+ if exists(select 1 from public.student_progress where branch<>'me') then raise exception 'Old branch still readable';end if;
+end $$;
+reset role;
+do $$begin if (select count(*) from public.student_progress where user_id=current_setting('branch_test.student')::uuid and state ? 'preserved')<>2 then raise exception 'Old progress was lost';end if;end $$;
+select set_config('request.jwt.claim.sub',current_setting('branch_test.owner'),true);
+select set_config('request.jwt.claims','{"aal":"aal2"}',true);
+set local role authenticated;
+do $$begin perform public.gateblitzz_admin('student_branch',jsonb_build_object('user_id',current_setting('branch_test.student'),'branch','ce','version',2,'reason','Return synthetic student to Civil'));end $$;
+reset role;
+select set_config('request.jwt.claim.sub',current_setting('branch_test.student'),true);
+set local role authenticated;
+do $$begin
+ if public.gateblitzz_student_branch()->>'branch'<>'ce' then raise exception 'Owner could not set Civil';end if;
+ if not exists(select 1 from public.student_progress where branch='ce' and state#>>'{civilPapers,attempts,ce-gate-2025-1,answers,1}'='B') then raise exception 'Civil answer history not hydrated';end if;
+end $$;
+reset role;
+insert into private.suspended_accounts(user_id,reason) values(current_setting('branch_test.student')::uuid,'Synthetic suspension') on conflict do nothing;
+set local role authenticated;
+do $$begin begin perform public.gateblitzz_student_branch('cs');raise exception 'Suspended student chose branch';exception when insufficient_privilege then null;end;end $$;
+reset role;
+set local role anon;
+do $$begin begin perform public.gateblitzz_student_branch();raise exception 'Anonymous branch access';exception when insufficient_privilege then null;end;end $$;
+reset role;
+rollback;
+select 'PASS Civil answer save/hydration, owner assignment to Civil, student first-choice lock, branch RLS/write guards, private helper revocation, owner-only changes, optimistic versions, retained history, suspended and anonymous denial' as result;

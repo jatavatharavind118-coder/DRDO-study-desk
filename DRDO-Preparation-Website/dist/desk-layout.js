@@ -9,7 +9,7 @@ export function enhanceDashboard(main){
  hero.querySelector('h1').textContent='Ready for today?';const statCaption=main.querySelector('.stat>span:last-child');if(statCaption)statCaption.textContent='Automatic + offline study';hero.querySelector('.sub').textContent='Your study plan, progress and revision — one step at a time.';
  const actions=hero.querySelector('.actions'),plan=actions?.querySelector('[href="#topic-plan"]'),papers=actions?.querySelector('[href="#gate"]');
  if(actions&&plan&&papers){plan.className='btn';plan.textContent='What to study today';papers.className='btn secondary';papers.textContent='Practise past questions';actions.replaceChildren(plan,papers);}
- if(actions){
+ if(actions&&!document.body.classList.contains('civil-desk')){
   const button=document.createElement('button');button.type='button';button.className='btn secondary';button.textContent='Subject weightage';
   button.onclick=async()=>{
    button.disabled=true;

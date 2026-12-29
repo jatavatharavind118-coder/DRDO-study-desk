@@ -6,10 +6,10 @@ const {richText,legacyFormula}=isME?await import('./me-typeset.js'):{};
 const {nativeGatePapers,gatePaperForQuestion}=isME?await import('./me-gate-loader.js?v=20261219-speed1'):{nativeGatePapers:[]};
 import {enhancedExam as ecEnhancedExam,examTextMarkup} from './exam-presentation.js';
 import {workedSolutionMarkup as ecWorkedSolutionMarkup,questionContextMarkup as ecQuestionContextMarkup,questionPromptMarkup as ecQuestionPromptMarkup,finalAnswerMarkup as ecFinalAnswerMarkup} from './worked-solutions.js?v=20261124-gate-layout';
-const {examArchive:ecExamArchive,examSeries:ecExamSeries,ensureECEStudy,ensureECEPaper,ecCatalog}=isME?{examArchive:{},examSeries:null}:await import('./ec-data.js?v=ec-tests7');
+const {examArchive:ecExamArchive,examSeries:ecExamSeries,ensureECEStudy,ensureECEPaper,ecCatalog}=isME?{examArchive:{},examSeries:null}:isCE?await import('./ce-data.js?v=ce1'):await import('./ec-data.js?v=ec-tests7');
 import {setupExamSeries} from './exam-series.js?v=blank-attempt1';
 import {topics,papers,questions,drills,interview,formulaBank,lessons,questionPrep,calculations} from './desk-data.js?v=me-reference1';
-import {isME,storageKey,profileName,leaveDesk} from './desk-profile.js?v=20261218-auth1';
+import {isME,isCE,storageKey,profileName,leaveDesk} from './desk-profile.js?v=20261218-auth1';
 const {meExamArchive,meExamSeries,ensureMechanicalGatePaper}=isME?await import('./me-data.js?v=me-reference1'):{meExamArchive:{},meExamSeries:{}};
 const examArchive=isME?meExamArchive:ecExamArchive;
 
@@ -27,6 +27,7 @@ const routes = {
   interview:['◉','Interview prep'], mock:['◷','Mock interview'], progress:['▥','Daily progress']
 };
 if(isME)delete routes.drdo;
+if(isCE){delete routes.isro;delete routes['isro-tests'];delete routes.drdo;}
 const groups = [
   ['Overview',['dashboard','roadmap','progress']],
   ['Questions',['gate','gate-tests','isro','isro-tests','drdo','practice','aptitude']],
@@ -63,7 +64,7 @@ const aptitudeStudy=setupAptitudeStudy({state,save,today,escape,explanation:prac
 state.topicStudy={seen:{},answers:{},matches:{},scores:{},...state.topicStudy};
 let active = 'dashboard';
 const filters = {};
-state.paperFilters={gate:isME?'me-gate-2026':'gate-2026',isro:isME?'me-isro-2025':'isro-2025',...state.paperFilters};
+state.paperFilters={gate:isME?'me-gate-2026':isCE?'ce-gate-2025-1':'gate-2026',isro:isME?'me-isro-2025':'isro-2025',...state.paperFilters};
 if(isME&&!nativeGatePapers.some(p=>p.id===state.paperFilters.gate))state.paperFilters.gate='me-gate-2026';
 let practiceSession = [];
 let practiceIndex = 0;
@@ -73,6 +74,7 @@ let mock = null;
 let showMockResults = false;
 let mockClock;
 let toastTimer;
+if(isCE){document.body.classList.add('civil-desk');const css=document.createElement('link');css.rel='stylesheet';css.href='./ce-study.css?v=ce1';document.head.append(css);}
 const main = document.querySelector('#main');
 const nav = document.querySelector('#nav');
 
@@ -121,17 +123,17 @@ function countdown() {
   const chosen=examWindow.includes(state.date);
   const target=chosen ? state.date : examWindow[0];
   const count=daysBetween(today(),target);
-  const label=chosen?'Your selected EC exam day':'Start of the official exam window';
-  return '<div class="countdown"><span class="eyebrow">'+label+'</span><strong class="days">'+Math.max(count,0)+'</strong><strong>'+ (count===0?'Today':count<0?'Target date passed':'days remaining')+'</strong><p>'+dateLabel(target)+'</p><p>'+ (chosen?'Update your date if your admit card changes.':'Select your EC date when the official schedule or admit card confirms it.')+'</p></div>';
+  const label=chosen?'Your selected '+(isCE?'CE':'EC')+' exam day':'Start of the official exam window';
+  return '<div class="countdown"><span class="eyebrow">'+label+'</span><strong class="days">'+Math.max(count,0)+'</strong><strong>'+ (count===0?'Today':count<0?'Target date passed':'days remaining')+'</strong><p>'+dateLabel(target)+'</p><p>'+ (chosen?'Update your date if your admit card changes.':'Select your '+(isCE?'CE':'EC')+' date when the official schedule or admit card confirms it.')+'</p></div>';
 }
 function dashboard() {
   const date=today(), score=accuracy(date), completed=Object.keys(state.done).length;
-  return '<section class="hero"><div><p class="eyebrow">GATE 2027 · Electronics &amp; Communication</p><h1>Your GATEBlitzz · GATE ECE</h1><p class="sub">Work through past questions, study the theory behind them, and track your preparation each day.</p><div class="actions">'+link('gate','Open GATE PYQs')+link('topic-lessons','Study by topic',true)+link('topic-plan','What to study today',true)+link('practice','Start practice',true)+'</div></div>'+countdown()+'</section>'+
+  return '<section class="hero"><div><p class="eyebrow">GATE 2027 · '+(isCE?'Civil Engineering':'Electronics &amp; Communication')+'</p><h1>Your GATEBlitzz · GATE '+(isCE?'CE':'ECE')+'</h1><p class="sub">Work through past questions, study the theory behind them, and track your preparation each day.</p><div class="actions">'+link('gate','Open GATE PYQs')+link('topic-lessons','Study by topic',true)+link('topic-plan','What to study today',true)+link('practice','Start practice',true)+'</div></div>'+countdown()+'</section>'+
     '<div class="stats">'+stat('Study time today',minutes(date)+' min','Logged study time')+
     stat('Practice accuracy',score===null?'—':score+'%',Object.keys(attempts(date)).length+' distinct questions today')+
     stat('Roadmap progress',completed+' / '+topics.length,'Subjects marked complete')+'</div>'+
-    '<div class="two"><section class="card"><h2>Study by exam</h2><div class="actions">'+link('gate','GATE',true)+link('isro','ISRO',true)+(isME?'':link('drdo','DRDO',true))+'</div></section>'+
-    '<section class="card"><h2>GATE EC exam date</h2><div class="toolbar"><label class="field">Set the date from your admit card<select id="exam-date"><option value="">Use exam-window opening day</option>'+examWindow.map(d=>'<option value="'+d+'" '+(d===state.date?'selected':'')+'>'+dateLabel(d)+'</option>').join('')+'</select></label></div>'+ext(examSource,'Official GATE 2027 exam dates')+'</section></div>'+
+    '<div class="two"><section class="card"><h2>Study by exam</h2><div class="actions">'+link('gate','GATE',true)+(isCE?'':link('isro','ISRO',true))+(isME||isCE?'':link('drdo','DRDO',true))+'</div></section>'+
+    '<section class="card"><h2>GATE '+(isCE?'CE':'EC')+' exam date</h2><div class="toolbar"><label class="field">Set the date from your admit card<select id="exam-date"><option value="">Use exam-window opening day</option>'+examWindow.map(d=>'<option value="'+d+'" '+(d===state.date?'selected':'')+'>'+dateLabel(d)+'</option>').join('')+'</select></label></div>'+ext(examSource,'Official GATE 2027 exam dates')+'</section></div>'+
     '<h2>Continue studying</h2><div class="route-grid">'+routeCard('aptitude','200 original aptitude questions and 100 previous GATE questions.')+routeCard('revision','Revisit saved questions and practice mistakes.')+routeCard('formulas','Review formulas by subject.')+routeCard('progress','Log study time and rate your day.')+'</div>';
 }
 
@@ -243,7 +245,7 @@ function applyFormulaSearch(){
 }
 function studyPage(formula) {
   const title=formula?'Formula revision':'Theory notes';
-  const instructions=formula?'Revise the ECE formula collection by subject and chapter. Each card explains its symbols, conditions and a quick example. Search by formula name, concept or symbol.':'Study each concept, connect it to the equations, and check your understanding with a worked example.';
+  const instructions=formula?'Revise the '+(isCE?'Civil':'ECE')+' formula collection by subject and chapter. Each card explains its symbols, conditions and a quick example. Search by formula name, concept or symbol.':'Study each concept, connect it to the equations, and check your understanding with a worked example.';
   const selected=topics.filter(t=>!currentTopic(active)||currentTopic(active)===t.id);
   const total=selected.reduce((count,topic)=>count+(formula?formulaBank[topic.id]:lessons[topic.id]).length,0);
   return section(title,instructions)+'<div class="toolbar">'+topicSelect(active)+'<span class="meta"'+(formula?' id="formula-count" role="status" aria-live="polite"':'')+'>'+total+(formula?' formula cards':' lessons')+'</span></div>'+
@@ -363,21 +365,25 @@ function mockPage() {
 
 setupRoutines(main,{state,save});startStudyClock(main);
 const topicStudy=setupTopicStudy(main,{state,save,today,escape});
+const civilPapers=isCE?(await import('./ce-paper-study.js?v=ce1')).setupCivilPapers(main,{state,save,draw,escape}):null;
 const series=setupExamSeries(main,{state,save,questions,ensureECEPaper,questionPromptMarkup,escape,section,ext,archiveLink,draw,...(isME?{tests:meExamSeries,discipline:'ME',nativePrompt,nativeSolution,nativeChoiceFigure,nativeChoices,richText}:{tests:ecExamSeries})});
 const pages={'gate-tests':()=>series.render('gate'),'isro-tests':()=>series.render('isro'),aptitude:aptitudeStudy.render,'topic-lessons':topicStudy.render,'topic-quizzes':topicStudy.render,'topic-matching':topicStudy.render,'topic-plan':topicStudy.render,dashboard,roadmap,progress,gate:()=>pyq('gate'),isro:()=>pyq('isro'),drdo:()=>pyq('drdo'),practice,theory:()=>studyPage(false),formulas:()=>studyPage(true),revision,interview:interviewPage,mock:mockPage};
+if(isCE){pages.gate=civilPapers.renderPapers;pages['gate-tests']=civilPapers.renderTests;}
 function draw() {
   for(const link of nav.querySelectorAll('a')) {
     if (link.hash==='#'+active) link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
   }
-  document.querySelector('#breadcrumb').innerHTML='<img class="gateblitzz-logo" src="./assets/gateblitzz.png" width="1254" height="1254" alt=""><span>GATEBlitzz<small>GATE '+(isME?'ME':'ECE')+'</small></span>';
-  document.title=routes[active][1]+' · GATEBlitzz · GATE ECE';
+  document.querySelector('#breadcrumb').innerHTML='<img class="gateblitzz-logo" src="./assets/gateblitzz.png" width="1254" height="1254" alt=""><span>GATEBlitzz<small>GATE '+(isME?'ME':isCE?'CE':'ECE')+'</small></span>';
+  document.title=routes[active][1]+' · GATEBlitzz · GATE '+(isCE?'CE':'ECE');
   main.innerHTML=pages[active]();
   if(active==='dashboard')main.insertAdjacentHTML('beforeend',dailyGoalMarkup());
   if(isME) adaptMechanicalLabels();
+  if(isCE) adaptCivilLabels();
   if(active==='dashboard')enhanceDashboard(main);else main.classList.remove('desk-dashboard');
   applyFormulaSearch();
   series.tick();
+  civilPapers?.tick();
   updateClock();
 }
 let routeSerial=0;
@@ -416,7 +422,7 @@ async function route() {
   main.focus({preventScroll:true});
 }
 
-document.querySelector('.brand').innerHTML='<img class="gateblitzz-logo" src="./assets/gateblitzz.png" width="1254" height="1254" alt=""><span>GATEBlitzz<small>GATE '+(isME?'ME':'ECE')+'</small></span>';
+document.querySelector('.brand').innerHTML='<img class="gateblitzz-logo" src="./assets/gateblitzz.png" width="1254" height="1254" alt=""><span>GATEBlitzz<small>GATE '+(isME?'ME':isCE?'CE':'ECE')+'</small></span>';
 nav.innerHTML=groups.map(([name,ids])=>'<div class="nav-group"><p class="nav-label">'+name+'</p>'+ids.filter(id=>Object.hasOwn(routes,id)).map(id=>'<a class="nav-link" href="#'+id+'"><span aria-hidden="true">'+routes[id][0]+'</span>'+routes[id][1]+'</a>').join('')+'</div>').join('');
 nav.insertAdjacentHTML('beforeend','<div class="nav-group"><p class="nav-label">Your desk</p><p class="profile-label"></p><button class="nav-link desk-switch" type="button">Log out</button></div>');
 setupDeskControls();
@@ -545,8 +551,15 @@ function adaptMechanicalLabels(){
  const search=main.querySelector('#formula-search');if(search)search.placeholder='Search, e.g. entropy, torsion, Reynolds or EOQ';
  const scope=main.querySelector('.formula-scope');if(scope)scope.innerHTML='Coverage: '+topics.map(t=>escape(t.name)).join(', ')+'. <a target="_blank" rel="noopener" href="https://gate2026.iitg.ac.in/doc/GATE2026_Syllabus/ME_2026_Syllabus.pdf">Official ME syllabus</a>. Recruitment requirements are mapped in the roadmap.';
 }
+function adaptCivilLabels(){
+ const search=main.querySelector('#formula-search');if(search)search.placeholder='Search, e.g. effective stress, bending, Darcy or traffic';
+ const scope=main.querySelector('.formula-scope');if(scope)scope.textContent='Starter formula collection for Civil Engineering. Check the conditions on each card. These notes do not replace the full syllabus or applicable design codes.';
+ if(active==='roadmap')main.querySelector('.heading').insertAdjacentHTML('afterend','<p class="notice">Civil starter collection: 10 subjects, 20 lessons and 100 topic-quiz questions. More lessons will be added; marking a subject complete is your own preparation checklist.</p>');
+ if(active==='practice')main.querySelector('.heading .sub').textContent='20 original Civil concept checks with explanations. These are authored practice, not past GATE questions.';
+ if(active==='dashboard')main.querySelector('.hero').insertAdjacentHTML('afterend','<p class="notice">Civil Engineering · 14 original PDFs covering 17 sessions, plus starter lessons and quizzes. Some papers require manual review where a complete source key has not been verified.</p>');
+}
 function setupDeskControls(){
- nav.querySelector('.profile-label').textContent=profileName+' · '+(isME?'ME':'EC');
+ nav.querySelector('.profile-label').textContent=profileName+' · '+(isME?'ME':isCE?'CE':'EC');
  nav.querySelector('.desk-switch').onclick=leaveDesk;
 }
 function dailyGoalMarkup(){
