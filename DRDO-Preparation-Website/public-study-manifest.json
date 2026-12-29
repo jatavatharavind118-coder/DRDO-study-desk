@@ -1,0 +1,305 @@
+{
+  "origin": "https://www.gateblitzz.com",
+  "pages": [
+    {
+      "path": "/gate",
+      "file": "gate.html",
+      "title": "GATE Preparation for ECE, CSE & ME | GateBlitzz",
+      "description": "Explore GATE ECE, CSE and ME subjects with free public notes, worked examples and study plans. Sign in to GateBlitzz for practice and saved progress."
+    },
+    {
+      "path": "/gate/ece",
+      "file": "gate/ece.html",
+      "title": "GATE ECE Preparation: Subjects & Study Notes | GateBlitzz",
+      "description": "Study Electronics and Communication Engineering for GATE ECE. Explore subject notes, worked examples, revision guidance and the GateBlitzz study desk."
+    },
+    {
+      "path": "/gate/ece/engineering-mathematics",
+      "file": "gate/ece/engineering-mathematics.html",
+      "title": "Engineering Mathematics for GATE ECE: Notes & Examples | GateBlitzz",
+      "description": "Learn Engineering Mathematics with ECE concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/ece/network-theory",
+      "file": "gate/ece/network-theory.html",
+      "title": "Network Theory for GATE ECE: Notes & Examples | GateBlitzz",
+      "description": "Learn Network Theory with ECE concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/ece/electronic-devices",
+      "file": "gate/ece/electronic-devices.html",
+      "title": "Electronic Devices for GATE ECE: Notes & Examples | GateBlitzz",
+      "description": "Learn Electronic Devices with ECE concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/ece/analog-electronics",
+      "file": "gate/ece/analog-electronics.html",
+      "title": "Analog Electronics for GATE ECE: Notes & Examples | GateBlitzz",
+      "description": "Learn Analog Electronics with ECE concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/ece/digital-electronics",
+      "file": "gate/ece/digital-electronics.html",
+      "title": "Digital Electronics for GATE ECE: Notes & Examples | GateBlitzz",
+      "description": "Learn Digital Electronics with ECE concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/ece/signals-and-systems",
+      "file": "gate/ece/signals-and-systems.html",
+      "title": "Signals and Systems for GATE ECE: Notes & Examples | GateBlitzz",
+      "description": "Learn Signals and Systems with ECE concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/ece/digital-signal-processing",
+      "file": "gate/ece/digital-signal-processing.html",
+      "title": "Digital Signal Processing Notes for ECE | GateBlitzz",
+      "description": "Learn Digital Signal Processing with ECE concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/ece/control-systems",
+      "file": "gate/ece/control-systems.html",
+      "title": "Control Systems for GATE ECE: Notes & Examples | GateBlitzz",
+      "description": "Learn Control Systems with ECE concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/ece/communication-systems",
+      "file": "gate/ece/communication-systems.html",
+      "title": "Communication Systems for GATE ECE: Notes & Examples | GateBlitzz",
+      "description": "Learn Communication Systems with ECE concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/ece/electromagnetics-transmission-lines-and-rf",
+      "file": "gate/ece/electromagnetics-transmission-lines-and-rf.html",
+      "title": "Electromagnetics, Transmission Lines, and RF for GATE ECE: Notes & Examples | GateBlitzz",
+      "description": "Learn Electromagnetics, Transmission Lines, and RF with ECE concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/ece/antennas-propagation-and-radar",
+      "file": "gate/ece/antennas-propagation-and-radar.html",
+      "title": "Antennas, Propagation, and Radar Notes for ECE | GateBlitzz",
+      "description": "Learn Antennas, Propagation, and Radar with ECE concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/ece/microprocessors-microcontrollers-and-embedded-systems",
+      "file": "gate/ece/microprocessors-microcontrollers-and-embedded-systems.html",
+      "title": "Microprocessors, Microcontrollers, and Embedded Systems Notes for ECE | GateBlitzz",
+      "description": "Learn Microprocessors, Microcontrollers, and Embedded Systems with ECE concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/ece/measurements-and-instrumentation",
+      "file": "gate/ece/measurements-and-instrumentation.html",
+      "title": "Measurements and Instrumentation Notes for ECE | GateBlitzz",
+      "description": "Learn Measurements and Instrumentation with ECE concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/ece/general-aptitude",
+      "file": "gate/ece/general-aptitude.html",
+      "title": "General Aptitude for GATE ECE: Notes & Examples | GateBlitzz",
+      "description": "Learn General Aptitude with ECE concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/cse",
+      "file": "gate/cse.html",
+      "title": "GATE CSE Preparation: Subjects & Study Notes | GateBlitzz",
+      "description": "Study Computer Science and Information Technology for GATE CSE. Explore subject notes, worked examples, revision guidance and the GateBlitzz study desk."
+    },
+    {
+      "path": "/gate/cse/programming-and-data-structures",
+      "file": "gate/cse/programming-and-data-structures.html",
+      "title": "Programming and Data Structures for GATE CSE: Notes & Examples | GateBlitzz",
+      "description": "Learn Programming and Data Structures with CSE concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/cse/algorithms",
+      "file": "gate/cse/algorithms.html",
+      "title": "Algorithms for GATE CSE: Notes & Examples | GateBlitzz",
+      "description": "Learn Algorithms with CSE concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/cse/digital-logic",
+      "file": "gate/cse/digital-logic.html",
+      "title": "Digital Logic for GATE CSE: Notes & Examples | GateBlitzz",
+      "description": "Learn Digital Logic with CSE concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/cse/computer-organization-and-architecture",
+      "file": "gate/cse/computer-organization-and-architecture.html",
+      "title": "Computer Organization and Architecture for GATE CSE: Notes & Examples | GateBlitzz",
+      "description": "Learn Computer Organization and Architecture with CSE concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/cse/operating-systems",
+      "file": "gate/cse/operating-systems.html",
+      "title": "Operating Systems for GATE CSE: Notes & Examples | GateBlitzz",
+      "description": "Learn Operating Systems with CSE concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/cse/database-management-systems",
+      "file": "gate/cse/database-management-systems.html",
+      "title": "Database Management Systems for GATE CSE: Notes & Examples | GateBlitzz",
+      "description": "Learn Database Management Systems with CSE concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/cse/computer-networks",
+      "file": "gate/cse/computer-networks.html",
+      "title": "Computer Networks for GATE CSE: Notes & Examples | GateBlitzz",
+      "description": "Learn Computer Networks with CSE concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/cse/theory-of-computation",
+      "file": "gate/cse/theory-of-computation.html",
+      "title": "Theory of Computation for GATE CSE: Notes & Examples | GateBlitzz",
+      "description": "Learn Theory of Computation with CSE concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/cse/compiler-design",
+      "file": "gate/cse/compiler-design.html",
+      "title": "Compiler Design for GATE CSE: Notes & Examples | GateBlitzz",
+      "description": "Learn Compiler Design with CSE concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/cse/discrete-mathematics",
+      "file": "gate/cse/discrete-mathematics.html",
+      "title": "Discrete Mathematics for GATE CSE: Notes & Examples | GateBlitzz",
+      "description": "Learn Discrete Mathematics with CSE concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/cse/engineering-mathematics",
+      "file": "gate/cse/engineering-mathematics.html",
+      "title": "Engineering Mathematics for GATE CSE: Notes & Examples | GateBlitzz",
+      "description": "Learn Engineering Mathematics with CSE concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/me",
+      "file": "gate/me.html",
+      "title": "GATE ME Preparation: Subjects & Study Notes | GateBlitzz",
+      "description": "Study Mechanical Engineering for GATE ME. Explore subject notes, worked examples, revision guidance and the GateBlitzz study desk."
+    },
+    {
+      "path": "/gate/me/engineering-mathematics",
+      "file": "gate/me/engineering-mathematics.html",
+      "title": "Engineering Mathematics for GATE ME: Notes & Examples | GateBlitzz",
+      "description": "Learn Engineering Mathematics with ME concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/me/engineering-mechanics",
+      "file": "gate/me/engineering-mechanics.html",
+      "title": "Engineering Mechanics for GATE ME: Notes & Examples | GateBlitzz",
+      "description": "Learn Engineering Mechanics with ME concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/me/strength-of-materials",
+      "file": "gate/me/strength-of-materials.html",
+      "title": "Strength of Materials for GATE ME: Notes & Examples | GateBlitzz",
+      "description": "Learn Strength of Materials with ME concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/me/theory-of-machines",
+      "file": "gate/me/theory-of-machines.html",
+      "title": "Theory of Machines for GATE ME: Notes & Examples | GateBlitzz",
+      "description": "Learn Theory of Machines with ME concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/me/mechanical-vibrations",
+      "file": "gate/me/mechanical-vibrations.html",
+      "title": "Mechanical Vibrations for GATE ME: Notes & Examples | GateBlitzz",
+      "description": "Learn Mechanical Vibrations with ME concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/me/machine-design",
+      "file": "gate/me/machine-design.html",
+      "title": "Machine Design for GATE ME: Notes & Examples | GateBlitzz",
+      "description": "Learn Machine Design with ME concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/me/fluid-mechanics",
+      "file": "gate/me/fluid-mechanics.html",
+      "title": "Fluid Mechanics for GATE ME: Notes & Examples | GateBlitzz",
+      "description": "Learn Fluid Mechanics with ME concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/me/hydraulic-machines",
+      "file": "gate/me/hydraulic-machines.html",
+      "title": "Hydraulic Machines Notes for ME | GateBlitzz",
+      "description": "Learn Hydraulic Machines with ME concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/me/thermodynamics",
+      "file": "gate/me/thermodynamics.html",
+      "title": "Thermodynamics for GATE ME: Notes & Examples | GateBlitzz",
+      "description": "Learn Thermodynamics with ME concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/me/heat-transfer",
+      "file": "gate/me/heat-transfer.html",
+      "title": "Heat Transfer for GATE ME: Notes & Examples | GateBlitzz",
+      "description": "Learn Heat Transfer with ME concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/me/refrigeration-and-air-conditioning",
+      "file": "gate/me/refrigeration-and-air-conditioning.html",
+      "title": "Refrigeration and Air Conditioning Notes for ME | GateBlitzz",
+      "description": "Learn Refrigeration and Air Conditioning with ME concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/me/power-plant-engineering",
+      "file": "gate/me/power-plant-engineering.html",
+      "title": "Power Plant Engineering Notes for ME | GateBlitzz",
+      "description": "Learn Power Plant Engineering with ME concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/me/internal-combustion-engines",
+      "file": "gate/me/internal-combustion-engines.html",
+      "title": "Internal Combustion Engines Notes for ME | GateBlitzz",
+      "description": "Learn Internal Combustion Engines with ME concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/me/renewable-energy-and-fuel-cells",
+      "file": "gate/me/renewable-energy-and-fuel-cells.html",
+      "title": "Renewable Energy and Fuel Cells Notes for ME | GateBlitzz",
+      "description": "Learn Renewable Energy and Fuel Cells with ME concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/me/engineering-materials",
+      "file": "gate/me/engineering-materials.html",
+      "title": "Engineering Materials for GATE ME: Notes & Examples | GateBlitzz",
+      "description": "Learn Engineering Materials with ME concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/me/manufacturing-engineering",
+      "file": "gate/me/manufacturing-engineering.html",
+      "title": "Manufacturing Engineering for GATE ME: Notes & Examples | GateBlitzz",
+      "description": "Learn Manufacturing Engineering with ME concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/me/industrial-engineering",
+      "file": "gate/me/industrial-engineering.html",
+      "title": "Industrial Engineering for GATE ME: Notes & Examples | GateBlitzz",
+      "description": "Learn Industrial Engineering with ME concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/me/operations-research",
+      "file": "gate/me/operations-research.html",
+      "title": "Operations Research for GATE ME: Notes & Examples | GateBlitzz",
+      "description": "Learn Operations Research with ME concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/me/general-aptitude",
+      "file": "gate/me/general-aptitude.html",
+      "title": "General Aptitude for GATE ME: Notes & Examples | GateBlitzz",
+      "description": "Learn General Aptitude with ME concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/me/maintenance-reliability-and-nondestructive-testing",
+      "file": "gate/me/maintenance-reliability-and-nondestructive-testing.html",
+      "title": "Maintenance, Reliability and Nondestructive Testing Notes for ME | GateBlitzz",
+      "description": "Learn Maintenance, Reliability and Nondestructive Testing with ME concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/me/mechatronics-and-robotics",
+      "file": "gate/me/mechatronics-and-robotics.html",
+      "title": "Mechatronics and Robotics Notes for ME | GateBlitzz",
+      "description": "Learn Mechatronics and Robotics with ME concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    }
+  ]
+}

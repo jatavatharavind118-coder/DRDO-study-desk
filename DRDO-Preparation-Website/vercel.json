@@ -44,6 +44,206 @@
     {
       "source": "/help-centre",
       "destination": "/help.html"
+    },
+    {
+      "source": "/gate",
+      "destination": "/gate.html"
+    },
+    {
+      "source": "/gate/ece",
+      "destination": "/gate/ece.html"
+    },
+    {
+      "source": "/gate/ece/engineering-mathematics",
+      "destination": "/gate/ece/engineering-mathematics.html"
+    },
+    {
+      "source": "/gate/ece/network-theory",
+      "destination": "/gate/ece/network-theory.html"
+    },
+    {
+      "source": "/gate/ece/electronic-devices",
+      "destination": "/gate/ece/electronic-devices.html"
+    },
+    {
+      "source": "/gate/ece/analog-electronics",
+      "destination": "/gate/ece/analog-electronics.html"
+    },
+    {
+      "source": "/gate/ece/digital-electronics",
+      "destination": "/gate/ece/digital-electronics.html"
+    },
+    {
+      "source": "/gate/ece/signals-and-systems",
+      "destination": "/gate/ece/signals-and-systems.html"
+    },
+    {
+      "source": "/gate/ece/digital-signal-processing",
+      "destination": "/gate/ece/digital-signal-processing.html"
+    },
+    {
+      "source": "/gate/ece/control-systems",
+      "destination": "/gate/ece/control-systems.html"
+    },
+    {
+      "source": "/gate/ece/communication-systems",
+      "destination": "/gate/ece/communication-systems.html"
+    },
+    {
+      "source": "/gate/ece/electromagnetics-transmission-lines-and-rf",
+      "destination": "/gate/ece/electromagnetics-transmission-lines-and-rf.html"
+    },
+    {
+      "source": "/gate/ece/antennas-propagation-and-radar",
+      "destination": "/gate/ece/antennas-propagation-and-radar.html"
+    },
+    {
+      "source": "/gate/ece/microprocessors-microcontrollers-and-embedded-systems",
+      "destination": "/gate/ece/microprocessors-microcontrollers-and-embedded-systems.html"
+    },
+    {
+      "source": "/gate/ece/measurements-and-instrumentation",
+      "destination": "/gate/ece/measurements-and-instrumentation.html"
+    },
+    {
+      "source": "/gate/ece/general-aptitude",
+      "destination": "/gate/ece/general-aptitude.html"
+    },
+    {
+      "source": "/gate/cse",
+      "destination": "/gate/cse.html"
+    },
+    {
+      "source": "/gate/cse/programming-and-data-structures",
+      "destination": "/gate/cse/programming-and-data-structures.html"
+    },
+    {
+      "source": "/gate/cse/algorithms",
+      "destination": "/gate/cse/algorithms.html"
+    },
+    {
+      "source": "/gate/cse/digital-logic",
+      "destination": "/gate/cse/digital-logic.html"
+    },
+    {
+      "source": "/gate/cse/computer-organization-and-architecture",
+      "destination": "/gate/cse/computer-organization-and-architecture.html"
+    },
+    {
+      "source": "/gate/cse/operating-systems",
+      "destination": "/gate/cse/operating-systems.html"
+    },
+    {
+      "source": "/gate/cse/database-management-systems",
+      "destination": "/gate/cse/database-management-systems.html"
+    },
+    {
+      "source": "/gate/cse/computer-networks",
+      "destination": "/gate/cse/computer-networks.html"
+    },
+    {
+      "source": "/gate/cse/theory-of-computation",
+      "destination": "/gate/cse/theory-of-computation.html"
+    },
+    {
+      "source": "/gate/cse/compiler-design",
+      "destination": "/gate/cse/compiler-design.html"
+    },
+    {
+      "source": "/gate/cse/discrete-mathematics",
+      "destination": "/gate/cse/discrete-mathematics.html"
+    },
+    {
+      "source": "/gate/cse/engineering-mathematics",
+      "destination": "/gate/cse/engineering-mathematics.html"
+    },
+    {
+      "source": "/gate/me",
+      "destination": "/gate/me.html"
+    },
+    {
+      "source": "/gate/me/engineering-mathematics",
+      "destination": "/gate/me/engineering-mathematics.html"
+    },
+    {
+      "source": "/gate/me/engineering-mechanics",
+      "destination": "/gate/me/engineering-mechanics.html"
+    },
+    {
+      "source": "/gate/me/strength-of-materials",
+      "destination": "/gate/me/strength-of-materials.html"
+    },
+    {
+      "source": "/gate/me/theory-of-machines",
+      "destination": "/gate/me/theory-of-machines.html"
+    },
+    {
+      "source": "/gate/me/mechanical-vibrations",
+      "destination": "/gate/me/mechanical-vibrations.html"
+    },
+    {
+      "source": "/gate/me/machine-design",
+      "destination": "/gate/me/machine-design.html"
+    },
+    {
+      "source": "/gate/me/fluid-mechanics",
+      "destination": "/gate/me/fluid-mechanics.html"
+    },
+    {
+      "source": "/gate/me/hydraulic-machines",
+      "destination": "/gate/me/hydraulic-machines.html"
+    },
+    {
+      "source": "/gate/me/thermodynamics",
+      "destination": "/gate/me/thermodynamics.html"
+    },
+    {
+      "source": "/gate/me/heat-transfer",
+      "destination": "/gate/me/heat-transfer.html"
+    },
+    {
+      "source": "/gate/me/refrigeration-and-air-conditioning",
+      "destination": "/gate/me/refrigeration-and-air-conditioning.html"
+    },
+    {
+      "source": "/gate/me/power-plant-engineering",
+      "destination": "/gate/me/power-plant-engineering.html"
+    },
+    {
+      "source": "/gate/me/internal-combustion-engines",
+      "destination": "/gate/me/internal-combustion-engines.html"
+    },
+    {
+      "source": "/gate/me/renewable-energy-and-fuel-cells",
+      "destination": "/gate/me/renewable-energy-and-fuel-cells.html"
+    },
+    {
+      "source": "/gate/me/engineering-materials",
+      "destination": "/gate/me/engineering-materials.html"
+    },
+    {
+      "source": "/gate/me/manufacturing-engineering",
+      "destination": "/gate/me/manufacturing-engineering.html"
+    },
+    {
+      "source": "/gate/me/industrial-engineering",
+      "destination": "/gate/me/industrial-engineering.html"
+    },
+    {
+      "source": "/gate/me/operations-research",
+      "destination": "/gate/me/operations-research.html"
+    },
+    {
+      "source": "/gate/me/general-aptitude",
+      "destination": "/gate/me/general-aptitude.html"
+    },
+    {
+      "source": "/gate/me/maintenance-reliability-and-nondestructive-testing",
+      "destination": "/gate/me/maintenance-reliability-and-nondestructive-testing.html"
+    },
+    {
+      "source": "/gate/me/mechatronics-and-robotics",
+      "destination": "/gate/me/mechatronics-and-robotics.html"
     }
   ],
   "redirects": [
@@ -80,6 +280,256 @@
     {
       "source": "/takedown-policy/",
       "destination": "/takedown-policy",
+      "permanent": true
+    },
+    {
+      "source": "/gate/",
+      "destination": "/gate",
+      "permanent": true
+    },
+    {
+      "source": "/gate/ece/",
+      "destination": "/gate/ece",
+      "permanent": true
+    },
+    {
+      "source": "/gate/ece/engineering-mathematics/",
+      "destination": "/gate/ece/engineering-mathematics",
+      "permanent": true
+    },
+    {
+      "source": "/gate/ece/network-theory/",
+      "destination": "/gate/ece/network-theory",
+      "permanent": true
+    },
+    {
+      "source": "/gate/ece/electronic-devices/",
+      "destination": "/gate/ece/electronic-devices",
+      "permanent": true
+    },
+    {
+      "source": "/gate/ece/analog-electronics/",
+      "destination": "/gate/ece/analog-electronics",
+      "permanent": true
+    },
+    {
+      "source": "/gate/ece/digital-electronics/",
+      "destination": "/gate/ece/digital-electronics",
+      "permanent": true
+    },
+    {
+      "source": "/gate/ece/signals-and-systems/",
+      "destination": "/gate/ece/signals-and-systems",
+      "permanent": true
+    },
+    {
+      "source": "/gate/ece/digital-signal-processing/",
+      "destination": "/gate/ece/digital-signal-processing",
+      "permanent": true
+    },
+    {
+      "source": "/gate/ece/control-systems/",
+      "destination": "/gate/ece/control-systems",
+      "permanent": true
+    },
+    {
+      "source": "/gate/ece/communication-systems/",
+      "destination": "/gate/ece/communication-systems",
+      "permanent": true
+    },
+    {
+      "source": "/gate/ece/electromagnetics-transmission-lines-and-rf/",
+      "destination": "/gate/ece/electromagnetics-transmission-lines-and-rf",
+      "permanent": true
+    },
+    {
+      "source": "/gate/ece/antennas-propagation-and-radar/",
+      "destination": "/gate/ece/antennas-propagation-and-radar",
+      "permanent": true
+    },
+    {
+      "source": "/gate/ece/microprocessors-microcontrollers-and-embedded-systems/",
+      "destination": "/gate/ece/microprocessors-microcontrollers-and-embedded-systems",
+      "permanent": true
+    },
+    {
+      "source": "/gate/ece/measurements-and-instrumentation/",
+      "destination": "/gate/ece/measurements-and-instrumentation",
+      "permanent": true
+    },
+    {
+      "source": "/gate/ece/general-aptitude/",
+      "destination": "/gate/ece/general-aptitude",
+      "permanent": true
+    },
+    {
+      "source": "/gate/cse/",
+      "destination": "/gate/cse",
+      "permanent": true
+    },
+    {
+      "source": "/gate/cse/programming-and-data-structures/",
+      "destination": "/gate/cse/programming-and-data-structures",
+      "permanent": true
+    },
+    {
+      "source": "/gate/cse/algorithms/",
+      "destination": "/gate/cse/algorithms",
+      "permanent": true
+    },
+    {
+      "source": "/gate/cse/digital-logic/",
+      "destination": "/gate/cse/digital-logic",
+      "permanent": true
+    },
+    {
+      "source": "/gate/cse/computer-organization-and-architecture/",
+      "destination": "/gate/cse/computer-organization-and-architecture",
+      "permanent": true
+    },
+    {
+      "source": "/gate/cse/operating-systems/",
+      "destination": "/gate/cse/operating-systems",
+      "permanent": true
+    },
+    {
+      "source": "/gate/cse/database-management-systems/",
+      "destination": "/gate/cse/database-management-systems",
+      "permanent": true
+    },
+    {
+      "source": "/gate/cse/computer-networks/",
+      "destination": "/gate/cse/computer-networks",
+      "permanent": true
+    },
+    {
+      "source": "/gate/cse/theory-of-computation/",
+      "destination": "/gate/cse/theory-of-computation",
+      "permanent": true
+    },
+    {
+      "source": "/gate/cse/compiler-design/",
+      "destination": "/gate/cse/compiler-design",
+      "permanent": true
+    },
+    {
+      "source": "/gate/cse/discrete-mathematics/",
+      "destination": "/gate/cse/discrete-mathematics",
+      "permanent": true
+    },
+    {
+      "source": "/gate/cse/engineering-mathematics/",
+      "destination": "/gate/cse/engineering-mathematics",
+      "permanent": true
+    },
+    {
+      "source": "/gate/me/",
+      "destination": "/gate/me",
+      "permanent": true
+    },
+    {
+      "source": "/gate/me/engineering-mathematics/",
+      "destination": "/gate/me/engineering-mathematics",
+      "permanent": true
+    },
+    {
+      "source": "/gate/me/engineering-mechanics/",
+      "destination": "/gate/me/engineering-mechanics",
+      "permanent": true
+    },
+    {
+      "source": "/gate/me/strength-of-materials/",
+      "destination": "/gate/me/strength-of-materials",
+      "permanent": true
+    },
+    {
+      "source": "/gate/me/theory-of-machines/",
+      "destination": "/gate/me/theory-of-machines",
+      "permanent": true
+    },
+    {
+      "source": "/gate/me/mechanical-vibrations/",
+      "destination": "/gate/me/mechanical-vibrations",
+      "permanent": true
+    },
+    {
+      "source": "/gate/me/machine-design/",
+      "destination": "/gate/me/machine-design",
+      "permanent": true
+    },
+    {
+      "source": "/gate/me/fluid-mechanics/",
+      "destination": "/gate/me/fluid-mechanics",
+      "permanent": true
+    },
+    {
+      "source": "/gate/me/hydraulic-machines/",
+      "destination": "/gate/me/hydraulic-machines",
+      "permanent": true
+    },
+    {
+      "source": "/gate/me/thermodynamics/",
+      "destination": "/gate/me/thermodynamics",
+      "permanent": true
+    },
+    {
+      "source": "/gate/me/heat-transfer/",
+      "destination": "/gate/me/heat-transfer",
+      "permanent": true
+    },
+    {
+      "source": "/gate/me/refrigeration-and-air-conditioning/",
+      "destination": "/gate/me/refrigeration-and-air-conditioning",
+      "permanent": true
+    },
+    {
+      "source": "/gate/me/power-plant-engineering/",
+      "destination": "/gate/me/power-plant-engineering",
+      "permanent": true
+    },
+    {
+      "source": "/gate/me/internal-combustion-engines/",
+      "destination": "/gate/me/internal-combustion-engines",
+      "permanent": true
+    },
+    {
+      "source": "/gate/me/renewable-energy-and-fuel-cells/",
+      "destination": "/gate/me/renewable-energy-and-fuel-cells",
+      "permanent": true
+    },
+    {
+      "source": "/gate/me/engineering-materials/",
+      "destination": "/gate/me/engineering-materials",
+      "permanent": true
+    },
+    {
+      "source": "/gate/me/manufacturing-engineering/",
+      "destination": "/gate/me/manufacturing-engineering",
+      "permanent": true
+    },
+    {
+      "source": "/gate/me/industrial-engineering/",
+      "destination": "/gate/me/industrial-engineering",
+      "permanent": true
+    },
+    {
+      "source": "/gate/me/operations-research/",
+      "destination": "/gate/me/operations-research",
+      "permanent": true
+    },
+    {
+      "source": "/gate/me/general-aptitude/",
+      "destination": "/gate/me/general-aptitude",
+      "permanent": true
+    },
+    {
+      "source": "/gate/me/maintenance-reliability-and-nondestructive-testing/",
+      "destination": "/gate/me/maintenance-reliability-and-nondestructive-testing",
+      "permanent": true
+    },
+    {
+      "source": "/gate/me/mechatronics-and-robotics/",
+      "destination": "/gate/me/mechatronics-and-robotics",
       "permanent": true
     }
   ]
