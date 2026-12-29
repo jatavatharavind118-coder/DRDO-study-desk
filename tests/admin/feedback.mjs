@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {JSDOM} from 'jsdom';
+import {renderFeedback,renderContactedMails} from '../../DRDO-Preparation-Website/dist/admin-feedback.js';
+const dom=new JSDOM('<div id="root"></div>');Object.assign(globalThis,{document:dom.window.document});const root=document.querySelector('#root'),calls=[];
+const attack='<img src=x onerror="alert(1)">';let stale=false;
+const rpc=async(action,data)=>{calls.push({action,data});if(action==='feedback_reply'){if(stale)throw Error('Feedback changed. Refresh before saving.');return {saved:true};}return {total:1,items:[{id:'feedback-id',version:2,title:attack,body:attack,sender_name:attack,sender_email:'student@example.invalid',category:'feedback',status:'open',reply:''}]};};
+await renderFeedback(root,{rpc,notify(){}});assert.equal(root.querySelector('img'),null);assert.ok(root.textContent.includes(attack));
+let form=root.querySelector('[data-feedback-reply]');form.elements.reply.value='Thank you';form.elements.status.value='resolved';await form.onsubmit({preventDefault(){}});assert.deepEqual(calls.find(x=>x.action==='feedback_reply').data,{id:'feedback-id',version:2,reply:'Thank you',status:'resolved'});
+form=root.querySelector('#feedback-filters');form.elements.search.value='topic';form.elements.category.value='feature_request';form.elements.status.value='open';form.onsubmit({preventDefault(){},currentTarget:form});await new Promise(r=>setTimeout(r,0));assert.deepEqual(calls.at(-1).data,{page:0,search:'topic',status:'open',category:'feature_request'});
+stale=true;form=root.querySelector('[data-feedback-reply]');await form.onsubmit({preventDefault(){}});assert.match(form.querySelector('.error').textContent,/Refresh before saving/);assert.equal(form.querySelector('button').disabled,false);
+let enabled=false;
+const mailRPC=async(action,data)=>{if(action==='support_mail_toggle'){enabled=data.enabled;return {};}assert.equal(action,'support_mail_status');return {email:'gateblitzz@gmail.com',configured:true,enabled,queued:1,failed:0,items:[{ticket_id:'test',title:attack,category:'feedback',status:'accepted',created_at:new Date().toISOString(),last_error:''}]};};
+await renderContactedMails(root,{rpc:mailRPC});assert.equal(root.querySelector('img'),null);assert.match(root.textContent,/Accepted by provider/);assert.match(root.textContent,/does not confirm inbox delivery/);assert.match(root.querySelector('#email-toggle').textContent,/Enable/);await root.querySelector('#email-toggle').onclick({currentTarget:root.querySelector('#email-toggle')});assert.equal(enabled,true);assert.match(root.querySelector('#email-toggle').textContent,/Pause/);
+dom.window.close();console.log('PASS feedback rendering, XSS protection, category/status/search filters, reply payload, stale-version errors, truthful notification status and owner pause/enable controls');
