@@ -1,6 +1,6 @@
 const STORAGE_KEY='gateblitzz-admin-theme';
 const modes=new Set(['dark','light','system']);
-let mode='dark';
+let mode='light';
 let media;
 try{media=window.matchMedia?.('(prefers-color-scheme: dark)');}catch{}
 export function resolveAdminTheme(choice,systemDark=false){return choice==='system'?(systemDark?'dark':'light'):modes.has(choice)?choice:'dark';}
