@@ -80,7 +80,7 @@ async function checkForUpdates(target,force=false){
   if(Date.now()-read(key+':checked',0)<delay)return;
   const data=await selectProgress(target,'revision');
   if(data&&data.revision!==read(key+':sync').revision){
-   if(target.branch==='ce'){await syncBranch(target,true,true);announce(snapshot(target).pending?'Saving progress…':'Progress synced',false);}
+   if(target.branch==='ce'){await syncBranch(target,true,true);announce(snapshot(target).operations.length||target.branch!=='ce'&&snapshot(target).pending?'Saving progress…':'Progress synced',false);}
    else announce('Progress saved · updates available',true);
   }
   write(key+':checked',Date.now());
@@ -109,7 +109,7 @@ export async function prepareStudentProgress(branch){
  if(inflight)await inflight;
  clearSaveTimers();resetRetry();current={id:user.id,branch};stopped=false;remoteAvailable=false;lastClockFlush=Date.now();
  const target={...current};
- try{await locked(target,()=>syncBranch(target,true));announce(snapshot(target).pending?'Saving progress…':'Progress synced',false);}
+ try{await locked(target,()=>syncBranch(target,true));announce(snapshot(target).operations.length||target.branch!=='ce'&&snapshot(target).pending?'Saving progress…':'Progress synced',false);}
  catch(error){if(!localStorage.getItem(keyFor(user.id,branch)))throw new Error('Your saved progress could not load. Reconnect and try again.');announce(navigator.onLine?'Saved on this device · sync will retry':'Offline · saved on this device',false);scheduleRetry();}
  scheduleMaintenance();
 }
@@ -158,7 +158,8 @@ export function mountStudentSync(){
   });
  }
  scheduleMaintenance();
- if(snapshot(current).pending)notifyProgressSaved();
+ const pending=snapshot(current);
+ if(pending.pending&&(current.branch!=='ce'||pending.operations.length))notifyProgressSaved();
 }
 export async function finishStudentSync(){
  window.dispatchEvent(new Event('gateblitzz:logging-out'));
