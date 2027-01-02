@@ -26,7 +26,10 @@ export function setupCivilLiveProgress(main,{state,storageKey,defaultState,draw}
  const editable=()=>main.contains(document.activeElement)&&document.activeElement.matches('input,textarea,select,[contenteditable="true"]');
  const busy=()=>editable()||!!main.querySelector('dialog[open]');
  function paint(){
-  clearTimeout(timer);timer=null;if(stopped||!dirty||(!force&&busy()))return;
+  clearTimeout(timer);timer=null;if(stopped||!dirty)return;
+  if(!force&&document.visibilityState==='hidden')return;
+  // Focus-out can be missed when another window owns focus; retry only a pending repaint.
+  if(!force&&busy()){timer=setTimeout(paint,500);return;}
   const question=main.querySelector('[data-cq-form]')?.dataset.cqForm;
   const details=[...main.querySelectorAll('details')].map(x=>x.open),x=window.scrollX,y=window.scrollY;
   dirty=force=false;draw();
@@ -52,8 +55,9 @@ export function setupCivilLiveProgress(main,{state,storageKey,defaultState,draw}
   if(form){const id=form.dataset.seriesForm,before=state.examSeries?.[id],after=next.examSeries[id];if(before&&after&&!after.finished)after.cursor=before.cursor;else if(after?.finished&&!before?.finished)force=true;}
   replaceProgressInPlace(state,next);dirty=true;schedule();
  }
- function stop(){stopped=true;clearTimeout(timer);window.removeEventListener('gateblitzz:progress-updated',receive);window.removeEventListener('storage',receive);main.removeEventListener('focusout',schedule);main.removeEventListener('input',schedule);main.removeEventListener('click',schedule);}
+ function stop(){stopped=true;clearTimeout(timer);window.removeEventListener('gateblitzz:progress-updated',receive);window.removeEventListener('storage',receive);main.removeEventListener('focusout',schedule);main.removeEventListener('input',schedule);main.removeEventListener('click',schedule);document.removeEventListener('visibilitychange',schedule);}
  window.addEventListener('gateblitzz:progress-updated',receive);window.addEventListener('storage',receive);
+ document.addEventListener('visibilitychange',schedule);
  main.addEventListener('focusout',schedule);main.addEventListener('input',schedule);main.addEventListener('click',schedule);
  window.addEventListener('gateblitzz:logging-out',stop,{once:true});
  return {stop};

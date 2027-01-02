@@ -15,9 +15,12 @@ const receive=(data,detail={branch:'ce',key})=>{localStorage.setItem(key,JSON.st
 receive({saved:{remote:true},civilPapers:{notes:{paper:'local draft',other:'remote note'},positions:{paper:2}},aptitude:{answers:{a:1},positions:{original:0},mode:'pyq'}});await wait();
 assert.equal(draws,1);assert.equal(saves,0);assert.equal(state.civilPapers,refs.civil);assert.equal(state.civilPapers.notes,refs.notes);assert.equal(state.aptitude,refs.apt);assert.equal(state.topicStudy,refs.topic);assert.deepEqual(state.saved,{remote:true});assert.equal(state.civilPapers.positions.paper,12);assert.equal(state.aptitude.positions.original,7);assert.equal(state.aptitude.mode,'original');assert.equal(state.aptitude.answers.a,1);assert.ok(main.querySelector('details').open);
 main.querySelector('textarea').focus();receive({saved:{new:true},civilPapers:{notes:{paper:'local draft',other:'changed remotely'}}});await wait();assert.equal(draws,1,'Typing must not lose its DOM/caret');assert.equal(document.activeElement.value,'local draft');assert.equal(state.civilPapers.notes.other,'changed remotely');main.querySelector('textarea').blur();await wait();assert.equal(draws,2);
-receive({saved:{wrong:true}},{branch:'ec',key});await wait();assert.equal(draws,2,'Other branches ignored');
-localStorage.setItem(key,JSON.stringify({saved:{tab:true}}));w.dispatchEvent(new w.StorageEvent('storage',{key,newValue:'updated'}));await wait();assert.equal(draws,3);assert.equal(state.saved.tab,true);
-ui.stop();receive({saved:{afterLogout:true}});await wait();assert.equal(draws,3);assert.equal(state.saved.afterLogout,undefined);
+// Some browsers omit/bypass bubbling focusout when a different window owns focus.
+const editor=main.querySelector('textarea');editor.focus();receive({saved:{missedBlur:true}});await wait();assert.equal(draws,2);
+editor.addEventListener('focusout',event=>event.stopPropagation(),{once:true});editor.blur();await new Promise(r=>setTimeout(r,650));assert.equal(draws,3,'Pending repaint must not rely only on a focusout event');
+receive({saved:{wrong:true}},{branch:'ec',key});await wait();assert.equal(draws,3,'Other branches ignored');
+localStorage.setItem(key,JSON.stringify({saved:{tab:true}}));w.dispatchEvent(new w.StorageEvent('storage',{key,newValue:'updated'}));await wait();assert.equal(draws,4);assert.equal(state.saved.tab,true);
+ui.stop();receive({saved:{afterLogout:true}});await wait();assert.equal(draws,4);assert.equal(state.saved.afterLogout,undefined);
 const object={a:{old:true},array:[1]};const a=object.a,arr=object.array;replaceProgressInPlace(object,{a:{new:true},array:[2,3]});assert.equal(object.a,a);assert.equal(object.array,arr);assert.deepEqual(object,{a:{new:true},array:[2,3]});replaceProgressInPlace(object,JSON.parse('{"__proto__":{"polluted":true}}'));assert.equal({}.polluted,undefined);
 // A test submitted elsewhere must lock immediately even while an answer has focus.
 state.civilPapers={attempts:{paper:{finished:false,cursor:1}}};main.innerHTML='<input data-ce-answer="paper">';main.querySelector('input').focus();let finishedDraw=false;
