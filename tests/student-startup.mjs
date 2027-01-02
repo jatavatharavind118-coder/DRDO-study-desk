@@ -4,9 +4,10 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 const dir=await mkdtemp(join(tmpdir(),'gateblitzz-startup-'));
+const preloads=[];
 globalThis.startupTrace=[];globalThis.studentReady=false;globalThis.branchReady=false;
 const mark=name=>startupTrace.push(name);
-globalThis.document={body:{classList:{remove(){}}},querySelector:()=>({textContent:''})};globalThis.location={hash:'#dashboard'};
+globalThis.document={createElement:()=>({}),head:{append(link){assert.equal(link.rel,'modulepreload');assert.ok(branchReady,'Preload before branch assignment');preloads.push(link.href);}},body:{classList:{remove(){}}},querySelector:()=>({textContent:''})};globalThis.location={hash:'#dashboard'};
 try{
  const modules={
  'student-auth.js':`export async function initializeStudentAuth(){await Promise.resolve();startupTrace.push('auth');studentReady=true;}export const getStudent=()=>studentReady?{id:'qa'}:null;export const isPasswordRecovery=()=>false;export function renderStudentAuth(){}export const escapeStudentText=s=>s;`,
@@ -21,6 +22,7 @@ try{
  await writeFile(join(dir,'boot.js'),await readFile(new URL('../DRDO-Preparation-Website/dist/boot.js',import.meta.url),'utf8'));
  await import(pathToFileURL(join(dir,'boot.js')).href);
  for(let i=0;i<100&&!startupTrace.includes('mounted');i++)await new Promise(r=>setTimeout(r,5));
+ assert.ok(preloads.includes('./cs-app.js?v=blank-attempt1'));assert.ok(!preloads.some(path=>/me-content|ec-data|ce-data/.test(path)));
  assert.deepEqual(startupTrace,['auth','profile','assignment','select','progress','cs','layout','navigation','mounted']);
  console.log('PASS account and branch restore before curriculum evaluation, progress hydration before app loading');
 }finally{await rm(dir,{recursive:true,force:true});}

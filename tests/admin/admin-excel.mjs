@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {JSDOM} from 'jsdom';
+import {readFile} from 'node:fs/promises';
+import vm from 'node:vm';
+import {loadExcelReader} from '../../DRDO-Preparation-Website/dist/admin-excel.js';
+const dom=new JSDOM('<!doctype html><head></head><body></body>',{url:'https://example.invalid/admin'});
+globalThis.document=dom.window.document;
+assert.equal(document.querySelector('script'),null);
+const first=loadExcelReader(),duplicate=loadExcelReader();assert.equal(first,duplicate);assert.equal(document.querySelectorAll('script').length,1);
+let script=document.querySelector('script');assert.equal(script.src,'https://example.invalid/vendor/xlsx/xlsx.full.min.js');script.onerror();await assert.rejects(first,/retry/);assert.equal(document.querySelector('script'),null);
+const next=loadExcelReader();script=document.querySelector('script');assert.ok(script);
+const context={};vm.runInNewContext(await readFile(new URL('../../DRDO-Preparation-Website/dist/vendor/xlsx/xlsx.full.min.js',import.meta.url),'utf8'),context);globalThis.XLSX=context.XLSX;script.onload();const xlsx=await next;assert.equal(xlsx,globalThis.XLSX);assert.equal(await loadExcelReader(),xlsx);assert.equal(document.querySelectorAll('script').length,1);
+const book=xlsx.utils.book_new();xlsx.utils.book_append_sheet(book,xlsx.utils.json_to_sheet([{title:'Question',answer:'2'}]),'Questions');const data=xlsx.write(book,{type:'buffer',bookType:'xlsx'});assert.equal(xlsx.utils.sheet_to_json(xlsx.read(data,{type:'buffer'}).Sheets.Questions)[0].title,'Question');
+delete globalThis.XLSX;dom.window.close();console.log('PASS Excel loads once on demand, retries after failure, and retains workbook parsing');

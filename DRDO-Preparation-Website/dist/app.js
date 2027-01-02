@@ -15,7 +15,12 @@ const examArchive=isME?meExamArchive:ecExamArchive;
 
 import {equationMarkup} from './math.js?v=20261124-gate-layout';
 import {setupTopicStudy} from './topic-study.js?v=20261218-auth1';
-import {setupAptitudeStudy,aptitudeQuestions} from './aptitude-study.js';
+// Aptitude banks are fetched only when opened or needed for saved revision.
+let aptitudeStudy,aptitudeReady;
+function ensureAptitude(){
+ if(!aptitudeReady)aptitudeReady=(async()=>{const {setupAptitudeStudy,aptitudeQuestions}=await import('./aptitude-study.js');aptitudeStudy=setupAptitudeStudy({state,save,today,escape,explanation:practiceExplanation,preserveSelection:isCE});for(const q of aptitudeQuestions)questionMap[q.id]=q;})().catch(error=>{aptitudeReady=null;throw error;});
+ return aptitudeReady;
+}
 
 const routes = {
   dashboard:['⊞','Dashboard'], roadmap:['☷','Roadmap'],
@@ -40,7 +45,7 @@ const topicMap = Object.fromEntries(topics.map(topic=>[topic.id,topic]));
 if(isME)topicMap.apt=topicMap['me-apt'];
 if(isCE)topicMap.apt={id:'apt',name:'General Aptitude',scope:'Quantitative, verbal, analytical and spatial reasoning'};
 const formulaIndex = Object.fromEntries(Object.entries(formulaBank).map(([topic, formulas]) => [topic, Object.fromEntries(formulas.map(formula => [formula.id, formula]))]));
-const questionMap = Object.fromEntries([...questions,...drills,...aptitudeQuestions].map(question=>[question.id,question]));
+const questionMap = Object.fromEntries([...questions,...drills].map(question=>[question.id,question]));
 const examWindow = ['2027-02-06','2027-02-07','2027-02-13','2027-02-14','2027-02-20','2027-02-21'];
 const examSource = 'https://gate2027.iitm.ac.in/important_dates';
 
@@ -62,7 +67,6 @@ const defaultState = {background:'#ffffff',date:'',logs:{},attempts:{},solved:{}
 let state;
 try { state = {...defaultState,...JSON.parse(localStorage.getItem(storageKey) || '{}')}; }
 catch { state = {...defaultState}; }
-const aptitudeStudy=setupAptitudeStudy({state,save,today,escape,explanation:practiceExplanation,preserveSelection:isCE});
 state.topicStudy={seen:{},answers:{},matches:{},scores:{},...state.topicStudy};
 let active = 'dashboard';
 const filters = {};
@@ -371,7 +375,7 @@ const topicStudy=setupTopicStudy(main,{state,save,today,escape});
 const civilPapers=isCE?(await import('./ce-paper-study.js?v=ce1')).setupCivilPapers(main,{state,save,draw,escape,today}):null;
 const civilExams=isCE?await import('./ce-exam-resources.js?v=ce2'):null;
 const series=setupExamSeries(main,{state,save,questions,ensureECEPaper,questionPromptMarkup,escape,section,ext,archiveLink,draw,...(isME?{tests:meExamSeries,discipline:'ME',nativePrompt,nativeSolution,nativeChoiceFigure,nativeChoices,richText}:isCE?{tests:civilExams.civilOriginalTests,discipline:'CE'}:{tests:ecExamSeries})});
-const pages={'gate-tests':()=>series.render('gate'),'isro-tests':()=>series.render('isro'),aptitude:aptitudeStudy.render,'topic-lessons':topicStudy.render,'topic-quizzes':topicStudy.render,'topic-matching':topicStudy.render,'topic-plan':topicStudy.render,dashboard,roadmap,progress,gate:()=>pyq('gate'),isro:()=>pyq('isro'),drdo:()=>pyq('drdo'),practice,theory:()=>studyPage(false),formulas:()=>studyPage(true),revision,interview:interviewPage,mock:mockPage};
+const pages={'gate-tests':()=>series.render('gate'),'isro-tests':()=>series.render('isro'),aptitude:()=>aptitudeStudy.render(),'topic-lessons':topicStudy.render,'topic-quizzes':topicStudy.render,'topic-matching':topicStudy.render,'topic-plan':topicStudy.render,dashboard,roadmap,progress,gate:()=>pyq('gate'),isro:()=>pyq('isro'),drdo:()=>pyq('drdo'),practice,theory:()=>studyPage(false),formulas:()=>studyPage(true),revision,interview:interviewPage,mock:mockPage};
 if(isCE){pages.gate=civilPapers.renderPapers;pages['gate-tests']=()=>civilPapers.renderTests()+'<div class="actions section"><a class="btn secondary" href="#civil-mocks">Additional original Civil mock tests</a></div>';pages.isro=()=>civilExams.renderCivilResources('isro',escape);pages.drdo=()=>civilExams.renderCivilResources('drdo',escape);pages['drdo-tests']=()=>series.render('drdo');pages['civil-mocks']=()=>series.render('gate');}
 function draw() {
   for(const link of nav.querySelectorAll('a')) {
@@ -398,6 +402,11 @@ async function route() {
   if (target==='main') {main.focus(); return;}
   const token=++routeSerial;
   active=Object.hasOwn(routes,target)?target:'dashboard';
+  if(active==='aptitude'||active==='revision'){
+    main.innerHTML='<p role="status">Loading practice material…</p>';
+    try{await ensureAptitude();}catch(error){if(token===routeSerial){main.innerHTML='<h1>Practice could not load</h1><p role="alert">'+escape(error.message)+'</p><button class="btn" data-retry-aptitude>Try again</button>';main.querySelector('[data-retry-aptitude]').onclick=route;}return;}
+    if(token!==routeSerial)return;
+  }
   if(isME){
     const questionId=location.hash.split('/')[1];
     if(target==='gate'&&state.paperFilters.gate!==''&&gatePaperForQuestion(questionId))state.paperFilters.gate=gatePaperForQuestion(questionId);
@@ -444,7 +453,7 @@ document.querySelector('#menu').addEventListener('click',event=>{
 main.addEventListener('change',event=>{
   const el=event.target;
   if(el.matches('[data-native-jump]')){location.hash=el.value;return;}
-  if(aptitudeStudy.handleChange(el)){draw();document.getElementById(el.id)?.focus();return;}
+  if(aptitudeStudy?.handleChange(el)){draw();document.getElementById(el.id)?.focus();return;}
   if (el.id==='paper-filter') {state.paperFilters[active]=el.value;save();if(['gate','isro','drdo'].includes(active)){history.replaceState(null,'',location.pathname+location.search+'#'+active);const next=routeSerial+1;route().then(()=>{if(next===routeSerial)document.querySelector('#paper-filter')?.focus();});return;}draw();document.querySelector('#paper-filter')?.focus();}
   if (el.id==='topic-filter') {filters[active]=el.value;if(active==='practice') newPractice();draw();document.querySelector('#topic-filter')?.focus();}
   if (el.id==='exam-date') {state.date=el.value;save();draw();document.querySelector('#exam-date')?.focus();}
@@ -463,7 +472,7 @@ main.addEventListener('click',event=>{
   const el=event.target.closest('button[data-action]');
   if (!el) return;
   const id=el.dataset.id;
-  if(aptitudeStudy.handleClick(el)){
+  if(aptitudeStudy?.handleClick(el)){
     draw();
     if (el.dataset.action==='apt-select') main.querySelector('[data-action="apt-select"][aria-pressed="true"]')?.focus();
     if (el.dataset.action==='apt-erase') main.querySelector('[data-action="apt-select"]')?.focus();
