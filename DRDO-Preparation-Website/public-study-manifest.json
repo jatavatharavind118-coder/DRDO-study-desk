@@ -4,8 +4,8 @@
     {
       "path": "/gate",
       "file": "gate.html",
-      "title": "GATE Preparation for ECE, CSE & ME | GateBlitzz",
-      "description": "Explore GATE ECE, CSE and ME subjects with free public notes, worked examples and study plans. Sign in to GateBlitzz for practice and saved progress."
+      "title": "GATE ECE, CSE, ME & Civil Preparation | GateBlitzz",
+      "description": "Explore GATE ECE, CSE, ME and Civil subjects with free public notes, worked examples and study plans. Sign in to GateBlitzz for practice and saved progress."
     },
     {
       "path": "/gate/ece",
@@ -300,6 +300,78 @@
       "file": "gate/me/mechatronics-and-robotics.html",
       "title": "Mechatronics and Robotics Notes for ME | GateBlitzz",
       "description": "Learn Mechatronics and Robotics with ME concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/ce",
+      "file": "gate/ce.html",
+      "title": "GATE CE Preparation: Subjects & Study Notes | GateBlitzz",
+      "description": "Study Civil Engineering for GATE CE. Explore subject notes, worked examples, revision guidance and the GateBlitzz study desk."
+    },
+    {
+      "path": "/gate/ce/engineering-mathematics",
+      "file": "gate/ce/engineering-mathematics.html",
+      "title": "Engineering Mathematics for GATE CE: Notes & Examples | GateBlitzz",
+      "description": "Learn Engineering Mathematics with CE concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/ce/engineering-mechanics",
+      "file": "gate/ce/engineering-mechanics.html",
+      "title": "Engineering Mechanics for GATE CE: Notes & Examples | GateBlitzz",
+      "description": "Learn Engineering Mechanics with CE concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/ce/strength-of-materials",
+      "file": "gate/ce/strength-of-materials.html",
+      "title": "Strength of Materials for GATE CE: Notes & Examples | GateBlitzz",
+      "description": "Learn Strength of Materials with CE concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/ce/structural-analysis",
+      "file": "gate/ce/structural-analysis.html",
+      "title": "Structural Analysis for GATE CE: Notes & Examples | GateBlitzz",
+      "description": "Learn Structural Analysis with CE concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/ce/concrete-steel-and-construction",
+      "file": "gate/ce/concrete-steel-and-construction.html",
+      "title": "Concrete, Steel and Construction for GATE CE: Notes & Examples | GateBlitzz",
+      "description": "Learn Concrete, Steel and Construction with CE concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/ce/geotechnical-engineering",
+      "file": "gate/ce/geotechnical-engineering.html",
+      "title": "Geotechnical Engineering for GATE CE: Notes & Examples | GateBlitzz",
+      "description": "Learn Geotechnical Engineering with CE concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/ce/fluid-mechanics-and-water-resources",
+      "file": "gate/ce/fluid-mechanics-and-water-resources.html",
+      "title": "Fluid Mechanics and Water Resources for GATE CE: Notes & Examples | GateBlitzz",
+      "description": "Learn Fluid Mechanics and Water Resources with CE concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/ce/environmental-engineering",
+      "file": "gate/ce/environmental-engineering.html",
+      "title": "Environmental Engineering for GATE CE: Notes & Examples | GateBlitzz",
+      "description": "Learn Environmental Engineering with CE concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/ce/transportation-engineering",
+      "file": "gate/ce/transportation-engineering.html",
+      "title": "Transportation Engineering for GATE CE: Notes & Examples | GateBlitzz",
+      "description": "Learn Transportation Engineering with CE concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/gate/ce/geomatics-and-surveying",
+      "file": "gate/ce/geomatics-and-surveying.html",
+      "title": "Geomatics and Surveying for GATE CE: Notes & Examples | GateBlitzz",
+      "description": "Learn Geomatics and Surveying with CE concept notes, worked examples and revision prompts. Preview GateBlitzz lessons, then continue in your study desk."
+    },
+    {
+      "path": "/about",
+      "file": "about.html",
+      "title": "About GateBlitzz & Aravind Jatavath | GATE Study Platform",
+      "description": "GateBlitzz is an independent GATE preparation website built by Aravind Jatavath, an IIT Patna student, for ECE, CSE, ME and Civil Engineering."
     }
   ]
 }

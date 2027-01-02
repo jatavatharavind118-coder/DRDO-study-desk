@@ -244,6 +244,54 @@
     {
       "source": "/gate/me/mechatronics-and-robotics",
       "destination": "/gate/me/mechatronics-and-robotics.html"
+    },
+    {
+      "source": "/gate/ce",
+      "destination": "/gate/ce.html"
+    },
+    {
+      "source": "/gate/ce/engineering-mathematics",
+      "destination": "/gate/ce/engineering-mathematics.html"
+    },
+    {
+      "source": "/gate/ce/engineering-mechanics",
+      "destination": "/gate/ce/engineering-mechanics.html"
+    },
+    {
+      "source": "/gate/ce/strength-of-materials",
+      "destination": "/gate/ce/strength-of-materials.html"
+    },
+    {
+      "source": "/gate/ce/structural-analysis",
+      "destination": "/gate/ce/structural-analysis.html"
+    },
+    {
+      "source": "/gate/ce/concrete-steel-and-construction",
+      "destination": "/gate/ce/concrete-steel-and-construction.html"
+    },
+    {
+      "source": "/gate/ce/geotechnical-engineering",
+      "destination": "/gate/ce/geotechnical-engineering.html"
+    },
+    {
+      "source": "/gate/ce/fluid-mechanics-and-water-resources",
+      "destination": "/gate/ce/fluid-mechanics-and-water-resources.html"
+    },
+    {
+      "source": "/gate/ce/environmental-engineering",
+      "destination": "/gate/ce/environmental-engineering.html"
+    },
+    {
+      "source": "/gate/ce/transportation-engineering",
+      "destination": "/gate/ce/transportation-engineering.html"
+    },
+    {
+      "source": "/gate/ce/geomatics-and-surveying",
+      "destination": "/gate/ce/geomatics-and-surveying.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/about.html"
     }
   ],
   "redirects": [
@@ -280,6 +328,11 @@
     {
       "source": "/takedown-policy/",
       "destination": "/takedown-policy",
+      "permanent": true
+    },
+    {
+      "source": "/favicon.ico",
+      "destination": "/assets/gateblitzz.png",
       "permanent": true
     },
     {
@@ -530,6 +583,66 @@
     {
       "source": "/gate/me/mechatronics-and-robotics/",
       "destination": "/gate/me/mechatronics-and-robotics",
+      "permanent": true
+    },
+    {
+      "source": "/gate/ce/",
+      "destination": "/gate/ce",
+      "permanent": true
+    },
+    {
+      "source": "/gate/ce/engineering-mathematics/",
+      "destination": "/gate/ce/engineering-mathematics",
+      "permanent": true
+    },
+    {
+      "source": "/gate/ce/engineering-mechanics/",
+      "destination": "/gate/ce/engineering-mechanics",
+      "permanent": true
+    },
+    {
+      "source": "/gate/ce/strength-of-materials/",
+      "destination": "/gate/ce/strength-of-materials",
+      "permanent": true
+    },
+    {
+      "source": "/gate/ce/structural-analysis/",
+      "destination": "/gate/ce/structural-analysis",
+      "permanent": true
+    },
+    {
+      "source": "/gate/ce/concrete-steel-and-construction/",
+      "destination": "/gate/ce/concrete-steel-and-construction",
+      "permanent": true
+    },
+    {
+      "source": "/gate/ce/geotechnical-engineering/",
+      "destination": "/gate/ce/geotechnical-engineering",
+      "permanent": true
+    },
+    {
+      "source": "/gate/ce/fluid-mechanics-and-water-resources/",
+      "destination": "/gate/ce/fluid-mechanics-and-water-resources",
+      "permanent": true
+    },
+    {
+      "source": "/gate/ce/environmental-engineering/",
+      "destination": "/gate/ce/environmental-engineering",
+      "permanent": true
+    },
+    {
+      "source": "/gate/ce/transportation-engineering/",
+      "destination": "/gate/ce/transportation-engineering",
+      "permanent": true
+    },
+    {
+      "source": "/gate/ce/geomatics-and-surveying/",
+      "destination": "/gate/ce/geomatics-and-surveying",
+      "permanent": true
+    },
+    {
+      "source": "/about/",
+      "destination": "/about",
       "permanent": true
     }
   ],
