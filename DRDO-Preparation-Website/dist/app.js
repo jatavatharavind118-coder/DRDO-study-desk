@@ -27,7 +27,7 @@ const routes = {
   interview:['◉','Interview prep'], mock:['◷','Mock interview'], progress:['▥','Daily progress']
 };
 if(isME)delete routes.drdo;
-if(isCE){delete routes.isro;delete routes['isro-tests'];delete routes.drdo;}
+if(isCE){routes.drdo=['△','DRDO preparation'];routes['drdo-tests']=['◷','DRDO practice tests'];routes['civil-mocks']=['◷','Original Civil mock tests'];}
 const groups = [
   ['Overview',['dashboard','roadmap','progress']],
   ['Questions',['gate','gate-tests','isro','isro-tests','drdo','practice','aptitude']],
@@ -35,8 +35,10 @@ const groups = [
   ['Study',['theory','formulas','revision']],
   ['Interview',['interview','mock']]
 ];
+if(isCE)groups[1][1].push('drdo-tests','civil-mocks');
 const topicMap = Object.fromEntries(topics.map(topic=>[topic.id,topic]));
 if(isME)topicMap.apt=topicMap['me-apt'];
+if(isCE)topicMap.apt={id:'apt',name:'General Aptitude',scope:'Quantitative, verbal, analytical and spatial reasoning'};
 const formulaIndex = Object.fromEntries(Object.entries(formulaBank).map(([topic, formulas]) => [topic, Object.fromEntries(formulas.map(formula => [formula.id, formula]))]));
 const questionMap = Object.fromEntries([...questions,...drills,...aptitudeQuestions].map(question=>[question.id,question]));
 const examWindow = ['2027-02-06','2027-02-07','2027-02-13','2027-02-14','2027-02-20','2027-02-21'];
@@ -132,7 +134,7 @@ function dashboard() {
     '<div class="stats">'+stat('Study time today',minutes(date)+' min','Logged study time')+
     stat('Practice accuracy',score===null?'—':score+'%',Object.keys(attempts(date)).length+' distinct questions today')+
     stat('Roadmap progress',completed+' / '+topics.length,'Subjects marked complete')+'</div>'+
-    '<div class="two"><section class="card"><h2>Study by exam</h2><div class="actions">'+link('gate','GATE',true)+(isCE?'':link('isro','ISRO',true))+(isME||isCE?'':link('drdo','DRDO',true))+'</div></section>'+
+    '<div class="two"><section class="card"><h2>Study by exam</h2><div class="actions">'+link('gate','GATE',true)+link('isro','ISRO',true)+(isME?'':link('drdo','DRDO',true))+'</div></section>'+
     '<section class="card"><h2>GATE '+(isCE?'CE':'EC')+' exam date</h2><div class="toolbar"><label class="field">Set the date from your admit card<select id="exam-date"><option value="">Use exam-window opening day</option>'+examWindow.map(d=>'<option value="'+d+'" '+(d===state.date?'selected':'')+'>'+dateLabel(d)+'</option>').join('')+'</select></label></div>'+ext(examSource,'Official GATE 2027 exam dates')+'</section></div>'+
     '<h2>Continue studying</h2><div class="route-grid">'+routeCard('aptitude','200 original aptitude questions and 100 previous GATE questions.')+routeCard('revision','Revisit saved questions and practice mistakes.')+routeCard('formulas','Review formulas by subject.')+routeCard('progress','Log study time and rate your day.')+'</div>';
 }
@@ -169,6 +171,7 @@ function responsePrompt(response, rich=false) {
       (typeof item==='string'?(rich?examTextMarkup(item):escape(item)):equationMarkup(item.equation))+'</div></li>').join('')+'</ol>';
 }
 function questionCard(q) {
+  if(isCE&&q.paperId)return civilPapers.questionCard(q);
   if(q.native)return nativeQuestionCard(q,{topicMap,state,archiveLink});
   const topic=topicMap[q.topic];
   const prep=questionPrep[q.id]||{title:topic.name,idea:topic.scope,refs:[],approach:q.steps[0],trap:q.trap};
@@ -365,10 +368,11 @@ function mockPage() {
 
 setupRoutines(main,{state,save});startStudyClock(main);
 const topicStudy=setupTopicStudy(main,{state,save,today,escape});
-const civilPapers=isCE?(await import('./ce-paper-study.js?v=ce1')).setupCivilPapers(main,{state,save,draw,escape}):null;
-const series=setupExamSeries(main,{state,save,questions,ensureECEPaper,questionPromptMarkup,escape,section,ext,archiveLink,draw,...(isME?{tests:meExamSeries,discipline:'ME',nativePrompt,nativeSolution,nativeChoiceFigure,nativeChoices,richText}:{tests:ecExamSeries})});
+const civilPapers=isCE?(await import('./ce-paper-study.js?v=ce1')).setupCivilPapers(main,{state,save,draw,escape,today}):null;
+const civilExams=isCE?await import('./ce-exam-resources.js?v=ce2'):null;
+const series=setupExamSeries(main,{state,save,questions,ensureECEPaper,questionPromptMarkup,escape,section,ext,archiveLink,draw,...(isME?{tests:meExamSeries,discipline:'ME',nativePrompt,nativeSolution,nativeChoiceFigure,nativeChoices,richText}:isCE?{tests:civilExams.civilOriginalTests,discipline:'CE'}:{tests:ecExamSeries})});
 const pages={'gate-tests':()=>series.render('gate'),'isro-tests':()=>series.render('isro'),aptitude:aptitudeStudy.render,'topic-lessons':topicStudy.render,'topic-quizzes':topicStudy.render,'topic-matching':topicStudy.render,'topic-plan':topicStudy.render,dashboard,roadmap,progress,gate:()=>pyq('gate'),isro:()=>pyq('isro'),drdo:()=>pyq('drdo'),practice,theory:()=>studyPage(false),formulas:()=>studyPage(true),revision,interview:interviewPage,mock:mockPage};
-if(isCE){pages.gate=civilPapers.renderPapers;pages['gate-tests']=civilPapers.renderTests;}
+if(isCE){pages.gate=civilPapers.renderPapers;pages['gate-tests']=()=>civilPapers.renderTests()+'<div class="actions section"><a class="btn secondary" href="#civil-mocks">Additional original Civil mock tests</a></div>';pages.isro=()=>civilExams.renderCivilResources('isro',escape);pages.drdo=()=>civilExams.renderCivilResources('drdo',escape);pages['drdo-tests']=()=>series.render('drdo');pages['civil-mocks']=()=>series.render('gate');}
 function draw() {
   for(const link of nav.querySelectorAll('a')) {
     if (link.hash==='#'+active) link.setAttribute('aria-current','page');
@@ -376,6 +380,7 @@ function draw() {
   }
   document.querySelector('#breadcrumb').innerHTML='<img class="gateblitzz-logo" src="./assets/gateblitzz.png" width="1254" height="1254" alt=""><span>GATEBlitzz<small>GATE '+(isME?'ME':isCE?'CE':'ECE')+'</small></span>';
   document.title=routes[active][1]+' · GATEBlitzz · GATE '+(isCE?'CE':'ECE');
+  if(isCE)for(const q of questions)questionMap[q.id]=q;
   main.innerHTML=pages[active]();
   if(active==='dashboard')main.insertAdjacentHTML('beforeend',dailyGoalMarkup());
   if(isME) adaptMechanicalLabels();
@@ -384,6 +389,7 @@ function draw() {
   applyFormulaSearch();
   series.tick();
   civilPapers?.tick();
+  civilPapers?.hydrate();
   updateClock();
 }
 let routeSerial=0;
@@ -554,8 +560,8 @@ function adaptMechanicalLabels(){
 function adaptCivilLabels(){
  const search=main.querySelector('#formula-search');if(search)search.placeholder='Search, e.g. effective stress, bending, Darcy or traffic';
  const scope=main.querySelector('.formula-scope');if(scope)scope.textContent='Starter formula collection for Civil Engineering. Check the conditions on each card. These notes do not replace the full syllabus or applicable design codes.';
- if(active==='roadmap')main.querySelector('.heading').insertAdjacentHTML('afterend','<p class="notice">Civil starter collection: 10 subjects, 20 lessons and 100 topic-quiz questions. More lessons will be added; marking a subject complete is your own preparation checklist.</p>');
- if(active==='practice')main.querySelector('.heading .sub').textContent='20 original Civil concept checks with explanations. These are authored practice, not past GATE questions.';
+ if(active==='roadmap')main.querySelector('.heading').insertAdjacentHTML('afterend','<p class="notice">Civil collection: 10 subjects, 50 lessons and 250 topic-quiz questions, with worked examples and stated formula conditions. Marking a subject complete is your own preparation checklist.</p>');
+ if(active==='practice')main.querySelector('.heading .sub').textContent='320 original Civil exercises: 20 concept checks and 300 calculation variants with worked explanations. These are authored practice, not past GATE questions.';
  if(active==='dashboard')main.querySelector('.hero').insertAdjacentHTML('afterend','<p class="notice">Civil Engineering · 14 original PDFs covering 17 sessions, plus starter lessons and quizzes. Some papers require manual review where a complete source key has not been verified.</p>');
 }
 function setupDeskControls(){

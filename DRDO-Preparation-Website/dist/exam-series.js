@@ -40,7 +40,7 @@ export function setupExamSeries(main,{state,save,questions,ensureECEPaper,questi
     if(!q)return item.prompt?'<p>'+escape(item.prompt)+'</p>':'';
     return questionPromptMarkup(q)+figure(q,review)+(q.response.unit?'<small>Unit: '+escape(q.response.unit)+'</small>':'');
   }
-  const filters={gate:'ready',isro:'ready'};
+  const filters={gate:'ready',isro:'ready',drdo:'ready'};
   const format = value => String(Math.round(value*100)/100);
   const current = test => {
     const attempt=state.examSeries[test.id];
@@ -157,7 +157,7 @@ export function setupExamSeries(main,{state,save,questions,ensureECEPaper,questi
   function render(exam) {
     const examTests=tests[exam];
     const test=examTests.find(item=>item.id===visible);
-    const header=section(exam==='gate'?'GATE '+discipline+' test series':'ISRO '+(discipline==='ME'?'Mechanical':'Electronics')+' test series',
+    const header=section(discipline==='CE'?exam.toUpperCase()+' Civil test series':exam==='gate'?'GATE '+discipline+' test series':'ISRO '+(discipline==='ME'?'Mechanical':'Electronics')+' test series',
       'Choose a timed past paper or a shorter original practice set.');
     if (!test) {
       const filter=filters[exam];
