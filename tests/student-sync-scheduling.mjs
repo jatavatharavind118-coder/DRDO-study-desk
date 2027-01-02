@@ -170,3 +170,9 @@ function harness({storage=new Map(),cloud=new Map(),random=0,locks,branch='cs'}=
  h.clock(50000);await h.advance(30000);assert.equal(h.writes().length,1);assert.equal(clockTotals(h.cloud.get('ce').clock)['2026-12-19'],50000);
  await h.sync.finishStudentSync();console.log('PASS Civil remote clock adoption stays read-only and retains local unsent time without a two-device echo loop');
 }
+
+{
+ const h=harness({branch:'ce'});await h.sync.prepareStudentProgress('ce');h.clock(5000);h.sync.mountStudentSync();
+ assert.equal(h.status.textContent,'Progress synced','A batched clock tick must not show a stuck answer-saving status');await h.advance(3000);assert.equal(h.writes().length,0);assert.equal(h.status.textContent,'Progress synced');await h.sync.finishStudentSync();
+ console.log('PASS Civil mount does not show Saving progress for clock-only data waiting for its batch');
+}
