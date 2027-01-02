@@ -51,7 +51,7 @@ assert.ok(home.window.document.querySelector('meta[name=description]').content.i
 const gate=new JSDOM(await readFile(new URL('gate.html',dist),'utf8'));
 assert.equal(gate.window.document.querySelectorAll('.branch-card').length,4);assert.ok(gate.window.document.querySelector('a[href="/gate/ce"]'));assert.doesNotMatch(gate.window.document.body.textContent,/CE study desks are not available/);gate.window.close();
 const about=new JSDOM(await readFile(new URL('about.html',dist),'utf8'));
-assert.match(about.window.document.querySelector('main').textContent,/Aravind Jatavath/);assert.match(about.window.document.querySelector('main').textContent,/IIT Patna student/);assert.ok(about.window.document.querySelector('a[href="mailto:gateblitzz@gmail.com"]'));about.window.close();
+assert.match(about.window.document.querySelector('main').textContent,/Aravind Jatavath/);assert.match(about.window.document.querySelector('main').textContent,/IIT Patna student/);assert.match(about.window.document.querySelector('main').textContent,/zero to hero/i);assert.match(about.window.document.querySelector('main').textContent,/Built by an IITian/);assert.ok(about.window.document.querySelector('a[href="mailto:gateblitzz@gmail.com"]'));about.window.close();
 const logo=await readFile(new URL('assets/gateblitzz.png',dist));assert.equal(logo.readUInt32BE(16),logo.readUInt32BE(20));assert.ok(logo.readUInt32BE(16)>48);
 assert.equal(config.redirects.find(r=>r.source==='/favicon.ico').destination,'/assets/gateblitzz.png');
 home.window.close();
