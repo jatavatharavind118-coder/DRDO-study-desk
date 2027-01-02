@@ -7,8 +7,9 @@ const config=JSON.parse(await readFile(new URL('vercel.json',project),'utf8'));
 const profile=JSON.parse(await readFile(new URL('public-study-profile.json',project),'utf8'));
 const resolve=p=>p==='/'?'index.html':config.rewrites.find(r=>r.source===p)?.destination.slice(1)||p.slice(1);
 const sitemap=await readFile(new URL('sitemap.xml',dist),'utf8');
+const urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);assert.equal(new Set(urls).size,urls.length);assert.equal(urls.length,70);
 const titles=new Set(),descriptions=new Set();let subjects=0;
-assert.equal(manifest.pages.length,50);
+assert.equal(manifest.pages.length,62);
 for(const page of manifest.pages){
  const source=await readFile(new URL(page.file,dist),'utf8');
  const dom=new JSDOM(source,{url:manifest.origin+page.path}),d=dom.window.document;
@@ -34,11 +35,24 @@ for(const page of manifest.pages){
  assert.doesNotMatch(d.querySelector('main').textContent,/guaranteed rank|India.s No. ?1/i);
  dom.window.close();
 }
-assert.equal(subjects,46);
+assert.equal(subjects,56);
 const home=new JSDOM(await readFile(new URL('index.html',dist),'utf8'));
 assert.equal(home.window.document.querySelector('#public-study-intro blockquote').textContent,'“Your future is built by the effort you put in today.”');
 assert.equal(home.window.document.querySelectorAll('meta[name="google-site-verification"]').length,2);
 assert.equal(home.window.document.querySelector('link[rel=canonical]').href,manifest.origin+'/');
 assert.equal(home.window.document.querySelectorAll('#main').length,1);
+const homeGraph=JSON.parse(home.window.document.querySelector('script[type="application/ld+json"]').textContent)['@graph'];
+const site=homeGraph.find(x=>x['@type']==='WebSite');assert.equal(site.url,manifest.origin+'/');assert.equal(site.name,'GateBlitzz');assert.equal(site.creator['@id'],manifest.origin+'/about#creator');
+assert.equal(homeGraph.find(x=>x['@type']==='Organization').logo.url,manifest.origin+'/assets/gateblitzz.png');
+assert.equal(homeGraph.find(x=>x['@type']==='Person').name,'Aravind Jatavath');
+assert.ok(home.window.document.querySelector('a[href="/gate"]'));assert.ok(home.window.document.querySelector('a[href="/about"]'));
+assert.equal(home.window.document.querySelector('link[rel=icon]').getAttribute('href'),'/assets/gateblitzz.png');
+assert.ok(home.window.document.querySelector('meta[name=description]').content.includes('Civil'));
+const gate=new JSDOM(await readFile(new URL('gate.html',dist),'utf8'));
+assert.equal(gate.window.document.querySelectorAll('.branch-card').length,4);assert.ok(gate.window.document.querySelector('a[href="/gate/ce"]'));assert.doesNotMatch(gate.window.document.body.textContent,/CE study desks are not available/);gate.window.close();
+const about=new JSDOM(await readFile(new URL('about.html',dist),'utf8'));
+assert.match(about.window.document.querySelector('main').textContent,/Aravind Jatavath/);assert.match(about.window.document.querySelector('main').textContent,/IIT Patna student/);assert.ok(about.window.document.querySelector('a[href="mailto:gateblitzz@gmail.com"]'));about.window.close();
+const logo=await readFile(new URL('assets/gateblitzz.png',dist));assert.equal(logo.readUInt32BE(16),logo.readUInt32BE(20));assert.ok(logo.readUInt32BE(16)>48);
+assert.equal(config.redirects.find(r=>r.source==='/favicon.ico').destination,'/assets/gateblitzz.png');
 home.window.close();
-console.log('PASS 50 public study pages: unique metadata, canonical/OG URLs, structured breadcrumbs, 46 subject previews, clean routes, sitemap, internal links/assets, no auth dependency, and both Google verification tags');
+console.log('PASS 62 public pages: unique metadata, canonical/OG URLs, structured breadcrumbs, 56 subject previews, clean routes, sitemap, internal links/assets, no auth dependency, and both Google verification tags');
