@@ -36,7 +36,7 @@ for(const page of manifest.pages){
 }
 assert.equal(subjects,46);
 const home=new JSDOM(await readFile(new URL('index.html',dist),'utf8'));
-assert.ok(home.window.document.querySelector('#public-study-intro a[href="/gate"]'));
+assert.equal(home.window.document.querySelector('#public-study-intro blockquote').textContent,'“Your future is built by the effort you put in today.”');
 assert.equal(home.window.document.querySelectorAll('meta[name="google-site-verification"]').length,2);
 assert.equal(home.window.document.querySelector('link[rel=canonical]').href,manifest.origin+'/');
 assert.equal(home.window.document.querySelectorAll('#main').length,1);
