@@ -9,10 +9,10 @@ const names=['getStudent','getStudentClient','equalProgress','progressPatch','cl
 const makeSync=new Function(...names,source+'\nreturn {prepareStudentProgress,mountStudentSync,notifyProgressSaved,flushStudentProgress,finishStudentSync};');
 const settle=async()=>{for(let i=0;i<60;i++)await Promise.resolve();};
 function events(){const handlers=new Map();return {handlers,addEventListener(name,fn){const set=handlers.get(name)||new Set();set.add(fn);handlers.set(name,set);},dispatchEvent(event){for(const fn of handlers.get(event.type)||[])fn(event);}};}
-function harness({storage=new Map(),cloud=new Map(),random=0,locks}={}){
+function harness({storage=new Map(),cloud=new Map(),random=0,locks,branch='cs'}={}){
  let now=1000000,sequence=0,unavailable=false,holdRead=null;
  const timers=new Map(),requests=[],user={id:'11111111-1111-4111-8111-111111111111'},day='2026-12-19';
- const key='gateblitzz:student:'+user.id+':cs';
+ const key='gateblitzz:student:'+user.id+':'+branch;
  const localStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,String(v))};
  const status={textContent:'',replaceChildren(node){this.textContent=node.text;},append(button){this.button=button;}};
  const document={...events(),visibilityState:'visible',querySelector:s=>s==='[data-student-sync]'?status:null,createTextNode:text=>({text}),createElement:()=>({})};
@@ -130,4 +130,43 @@ function harness({storage=new Map(),cloud=new Map(),random=0,locks}={}){
  }
  assert.equal(writes,0);assert.ok(reads<=10000);
  console.log(`PASS simulated 2,000 idle sessions / 10 minutes: ${writes} writes, ${reads} revision reads (previous timer: 40,000 write RPCs). This is a scheduler simulation, not a server load test.`);
+}
+
+{
+ const h=harness({branch:'ce'});h.cloud.set('ce',{state:{saved:{old:true}},clock:{},revision:1});
+ await h.sync.prepareStudentProgress('ce');h.sync.mountStudentSync();let updates=0;h.window.addEventListener('gateblitzz:progress-updated',()=>updates++);
+ h.cloud.get('ce').state={saved:{remote:true},civilPapers:{notes:{paper:'another device'}}};h.cloud.get('ce').revision++;
+ await h.advance(30000);assert.deepEqual(JSON.parse(h.storage.get(h.key)).saved,{remote:true});assert.equal(updates,1);assert.equal(h.writes().length,0,'Civil remote adoption must not echo a write');
+ await h.advance(120000);assert.equal(h.writes().length,0);assert.equal(updates,1,'Unchanged revisions must not repaint');
+ await h.visibility('hidden');const requests=h.requests.length;await h.advance(300000);assert.equal(h.requests.length,requests);
+ h.cloud.get('ce').state.saved.focus=true;h.cloud.get('ce').revision++;await h.visibility('visible');await h.advance(1000);assert.ok(JSON.parse(h.storage.get(h.key)).saved.focus);
+ await h.sync.finishStudentSync();console.log('PASS Civil foreground revision checks adopt remote progress automatically, without echo writes; hidden pause and focus catch-up');
+}
+{
+ const h=harness({branch:'ce'});h.cloud.set('ce',{state:{notes:{local:'initial'}},clock:{},revision:1});await h.sync.prepareStudentProgress('ce');h.sync.mountStudentSync();
+ h.save({notes:{local:'typing on this device'}});h.cloud.get('ce').state.remoteAnswer=true;h.cloud.get('ce').revision++;
+ await h.advance(3000);assert.deepEqual(JSON.parse(h.storage.get(h.key)),{notes:{local:'typing on this device'},remoteAnswer:true});assert.equal(h.writes().length,1);
+ const baseline=JSON.parse(h.storage.get(h.key+':sync')).baseline;assert.equal(baseline.remoteAnswer,true);await h.sync.flushStudentProgress();assert.equal(h.writes().length,1,'Adopted remote fields must be part of the baseline');
+ await h.sync.finishStudentSync();console.log('PASS Civil own-save response merges simultaneous remote fields and retains local input without a save loop');
+}
+{
+ const h=harness({branch:'ce'});await h.sync.prepareStudentProgress('ce');h.sync.mountStudentSync();
+ for(let ms=5000;ms<=60000;ms+=5000){h.clock(ms);await h.advance(5000);}
+ assert.equal(h.writes().length,1,'More frequent Civil checks must not double clock writes');assert.equal(clockTotals(h.cloud.get('ce').clock)['2026-12-19'],60000);
+ await h.sync.finishStudentSync();console.log('PASS Civil clock writes stay batched at one minute despite 30-second update checks');
+}
+
+{
+ const h=harness({branch:'ce'});await h.sync.prepareStudentProgress('ce');h.sync.mountStudentSync();
+ h.save({notes:'saved shortly after opening'});await h.advance(3000);h.cloud.get('ce').state.remote=true;h.cloud.get('ce').revision++;
+ await h.advance(30000);assert.ok(JSON.parse(h.storage.get(h.key)).remote,'A recent own save must not defer automatic polling by another full interval');
+ await h.sync.finishStudentSync();console.log('PASS Civil poll deadline follows the last successful save/check without a double-interval delay');
+}
+
+{
+ const h=harness({branch:'ce'});await h.sync.prepareStudentProgress('ce');h.sync.mountStudentSync();h.clock(15000);
+ h.cloud.set('ce',{state:{remote:true},clock:{other:{'2026-12-19':20000}},revision:1});await h.advance(30000);
+ assert.equal(h.writes().length,0,'Remote clock updates must not echo this device clock before its batch');assert.equal(JSON.parse(h.storage.get(h.key+':clock'))['2026-12-19'],35000,'Remote plus unacknowledged local time must be retained');
+ h.clock(50000);await h.advance(30000);assert.equal(h.writes().length,1);assert.equal(clockTotals(h.cloud.get('ce').clock)['2026-12-19'],50000);
+ await h.sync.finishStudentSync();console.log('PASS Civil remote clock adoption stays read-only and retains local unsent time without a two-device echo loop');
 }

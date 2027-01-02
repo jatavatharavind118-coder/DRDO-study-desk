@@ -2,7 +2,7 @@ import {aptitudeOriginal} from './aptitude-original.js';
 import {aptitudePyqs} from './aptitude-pyq.js';
 export const aptitudeQuestions=[...aptitudeOriginal,...aptitudePyqs];
 
-export function setupAptitudeStudy({state,save,today,escape,explanation,showSourceLinks=true}){
+export function setupAptitudeStudy({state,save,today,escape,explanation,showSourceLinks=true,preserveSelection=false}){
  const banks={original:aptitudeOriginal,pyq:aptitudePyqs};
  const progress=state.aptitude??={answers:{},positions:{original:0,pyq:0},mode:'original'};
  progress.answers??={};progress.positions??={original:0,pyq:0};
@@ -34,7 +34,7 @@ export function setupAptitudeStudy({state,save,today,escape,explanation,showSour
     '<p class="meta">'+solved.length+' / '+banks[mode].length+' answered · '+right+' correct'+(solved.length?' · '+Math.round(100*right/solved.length)+'% accuracy':'')+'</p>';
   if(!list.length)return header+'<div class="card"><p>No questions match these filters. Choose another aptitude topic or year.</p></div>';
   const index=Math.max(0,Math.min(progress.positions[mode]||0,list.length-1));progress.positions[mode]=index;
-  const q=list[index],answer=progress.answers[q.id],judged=answered(q),selected=selections.get(q.id),keys=q.acceptedKeys||[q.key];
+  const q=list[index],answer=progress.answers[q.id],judged=answered(q)&&!(preserveSelection&&selections.has(q.id)),selected=selections.get(q.id),keys=q.acceptedKeys||[q.key];
   return header+'<article class="card review-card apt-review"><p class="meta">'+escape(q.category)+' · '+(mode==='pyq'?'GATE '+q.year+' · '+escape(q.session)+' · Q'+q.number:'Original GATE-style practice')+' · '+(index+1)+' of '+list.length+'</p>'+
    '<h2>'+escape(q.prompt)+'</h2>'+source(q)+
    (mode==='pyq'&&q.sourceImage?'<p class="sub">Read the original question and options above, then select the matching option letter.</p>':'')+
@@ -67,7 +67,7 @@ export function setupAptitudeStudy({state,save,today,escape,explanation,showSour
    }
    if(action==='apt-prev'&&index>0)progress.positions[mode]--;
    if(action==='apt-next'&&index<list.length-1)progress.positions[mode]++;
-   if(action==='apt-select'&&q&&!answered(q)){
+   if(action==='apt-select'&&q&&(!answered(q)||(preserveSelection&&selections.has(q.id)))){
      const choice=Number(el.dataset.id);
      if(Number.isInteger(choice)&&choice>=0&&choice<q.choices.length)selections.set(q.id,choice);
      return true;
@@ -78,7 +78,7 @@ export function setupAptitudeStudy({state,save,today,escape,explanation,showSour
      delete state.attempts[today()]?.[q.id];
      delete state.wrong[q.id];
    }
-   if(action==='apt-submit'&&q&&!answered(q)&&selections.has(q.id)){
+   if(action==='apt-submit'&&q&&(!answered(q)||preserveSelection)&&selections.has(q.id)){
      const answer=selections.get(q.id);
      selections.delete(q.id);
      progress.answers[q.id]=answer;

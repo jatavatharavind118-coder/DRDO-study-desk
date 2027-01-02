@@ -62,7 +62,7 @@ const defaultState = {background:'#ffffff',date:'',logs:{},attempts:{},solved:{}
 let state;
 try { state = {...defaultState,...JSON.parse(localStorage.getItem(storageKey) || '{}')}; }
 catch { state = {...defaultState}; }
-const aptitudeStudy=setupAptitudeStudy({state,save,today,escape,explanation:practiceExplanation});
+const aptitudeStudy=setupAptitudeStudy({state,save,today,escape,explanation:practiceExplanation,preserveSelection:isCE});
 state.topicStudy={seen:{},answers:{},matches:{},scores:{},...state.topicStudy};
 let active = 'dashboard';
 const filters = {};
@@ -543,6 +543,7 @@ main.addEventListener('click',event=>{
   }[el.dataset.action];
   if (focusAfterAnswer) main.querySelector(focusAfterAnswer)?.focus();
 });
+if(isCE)(await import('./civil-live-progress.js?v=ce-auto1')).setupCivilLiveProgress(main,{state,storageKey,defaultState,draw});
 window.addEventListener('hashchange',route);
 route();
 mockClock=setInterval(updateClock,1000);

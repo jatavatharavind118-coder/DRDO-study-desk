@@ -1,9 +1,9 @@
 import {getStudent,getStudentClient} from './student-auth.js?v=20261218-auth1';
 import {equalProgress,progressPatch,clockTotals,mergeBrowserProgress,applyProgressPatch} from './progress-patch.js?v=blank-attempt1';
 
-const SAVE_DELAY=3000,MAX_SAVE_DELAY=15000,MAINTENANCE_DELAY=60000,POLL_DELAY=120000;
+const SAVE_DELAY=3000,MAX_SAVE_DELAY=15000,MAINTENANCE_DELAY=60000,POLL_DELAY=120000,CIVIL_POLL_DELAY=30000;
 let current=null,inflight=null,status='Saved on this device',remoteAvailable=false,stopped=false,mounted=false;
-let saveTimer=null,maxSaveTimer=null,maintenanceTimer=null,retryTimer=null,failures=0,retryAt=0;
+let saveTimer=null,maxSaveTimer=null,maintenanceTimer=null,retryTimer=null,failures=0,retryAt=0,lastClockFlush=0;
 const read=(key,fallback={})=>{try{return JSON.parse(localStorage.getItem(key))??fallback;}catch{return fallback;}};
 const same=equalProgress;
 const write=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
@@ -31,29 +31,37 @@ async function selectProgress(target,columns){
  const {data,error}=await getStudentClient().from('student_progress').select(columns).eq('user_id',target.id).eq('branch',target.branch).maybeSingle();
  if(error)throw error;if(!active(target))throw new Error('Student session changed');return data;
 }
-async function syncBranch(target,hydrate){
+async function syncBranch(target,hydrate,readOnly=false){
  if(!active(target))throw new Error('Student session changed');
  const {key,local,clock,counters,operations,pending}=snapshot(target);
  // The writer locks and updates a row. Never use it as an idle heartbeat.
  if(!hydrate&&!pending)return;
  let data;
- if(pending){
+ if(pending&&!readOnly){
   const result=await getStudentClient().rpc('sync_student_progress',{p_branch:target.branch,p_operations:operations,p_device:deviceId(),p_clock:counters});
   if(result.error)throw result.error;data=result.data;
  }else data=await selectProgress(target,'state,clock,revision');
  if(!active(target))throw new Error('Student session changed');
  data??={state:{},clock:{},revision:0};
- if(hydrate){
-  const during=progressPatch(local,read(key)),merged=applyProgressPatch(data.state,during),total=clockTotals(data.clock),liveClock=read(key+':clock'),mergedClock={...total};
+ const adopt=hydrate||(target.branch==='ce'&&mounted);
+ let changed=false;
+ if(adopt){
+  const during=progressPatch(local,read(key)),merged=applyProgressPatch(data.state,[...(readOnly?operations:[]),...during]),total=clockTotals(data.clock),liveClock=read(key+':clock'),mergedClock={...total};
+  // Read-only adoption keeps this device's clock outbox; it must not echo remote ticks.
+  if(readOnly)for(const [day,ms]of Object.entries(counters)){const delta=Math.max(0,ms-(Number(data.clock[deviceId()]?.[day])||0));if(delta)mergedClock[day]=(mergedClock[day]||0)+delta;}
   // Preserve study time accrued while hydration was in flight.
   for(const [day,ms]of Object.entries(liveClock)){const delta=Math.max(0,(Number(ms)||0)-(Number(clock[day])||0));if(delta)mergedClock[day]=(mergedClock[day]||0)+delta;}
+  changed=!same(read(key),merged)||!same(liveClock,mergedClock);
   write(key,merged);write(key+':clock',mergedClock);
+  if(target.branch==='ce')remoteAvailable=false;
   write(key+':sync',{baseline:data.state,clockSeen:total,deviceClock:data.clock[deviceId()]||{},revision:data.revision});
  }else{
   write(key+':sync',{baseline:local,clockSeen:clock,deviceClock:counters,revision:data.revision});
   if(!same(data.state,local))remoteAvailable=true;
  }
+ if(pending&&!readOnly)lastClockFlush=Date.now();
  write(key+':checked',Date.now());
+ if(changed&&mounted&&target.branch==='ce')window.dispatchEvent(new CustomEvent('gateblitzz:progress-updated',{detail:{key,branch:target.branch,userId:target.id,revision:data.revision}}));
  return data;
 }
 function clearSaveTimers(){clearTimeout(saveTimer);clearTimeout(maxSaveTimer);saveTimer=maxSaveTimer=null;}
@@ -63,35 +71,43 @@ function scheduleRetry(){
  retryAt=Date.now()+jitter(Math.min(120000,5000*2**Math.min(failures++,5)));
  if(mounted&&visible()&&navigator.onLine&&!stopped)retryTimer=setTimeout(()=>{retryTimer=null;void backgroundSync();},retryAt-Date.now());
 }
-async function checkForUpdates(target){
+async function checkForUpdates(target,force=false){
  await locked(target,async()=>{
   if(!active(target)||!visible()||!navigator.onLine||remoteAvailable)return;
   const key=keyFor(target.id,target.branch);
   // Share successful checks across tabs under the same browser lock.
-  if(Date.now()-read(key+':checked',0)<POLL_DELAY)return;
+  const delay=target.branch==='ce'?(force?1000:CIVIL_POLL_DELAY):POLL_DELAY;
+  if(Date.now()-read(key+':checked',0)<delay)return;
   const data=await selectProgress(target,'revision');
-  if(data&&data.revision!==read(key+':sync').revision)announce('Progress saved · updates available',true);
+  if(data&&data.revision!==read(key+':sync').revision){
+   if(target.branch==='ce'){await syncBranch(target,true,true);announce(snapshot(target).pending?'Saving progress…':'Progress synced',false);}
+   else announce('Progress saved · updates available',true);
+  }
   write(key+':checked',Date.now());
  });
 }
-async function backgroundSync(){
+async function backgroundSync(force=false){
  if(!current||stopped||!visible()||!navigator.onLine||Date.now()<retryAt)return;
  const target={...current};
  try{
-  if(snapshot(target).pending){if(!await flushStudentProgress())return;}
-  if(active(target))await checkForUpdates(target);
+  const pending=snapshot(target);
+  // Civil checks may be more frequent, but study-clock writes retain a one-minute batch.
+  if(pending.pending&&(target.branch!=='ce'||pending.operations.length||Date.now()-lastClockFlush>=MAINTENANCE_DELAY)){if(!await flushStudentProgress())return;}
+  if(active(target))await checkForUpdates(target,force);
   resetRetry();
  }catch{if(active(target))scheduleRetry();}
 }
 function scheduleMaintenance(){
  clearTimeout(maintenanceTimer);maintenanceTimer=null;
  if(!mounted||!current||stopped||!visible()||!navigator.onLine)return;
- maintenanceTimer=setTimeout(async()=>{maintenanceTimer=null;await backgroundSync();scheduleMaintenance();},jitter(MAINTENANCE_DELAY));
+ let delay=MAINTENANCE_DELAY;
+ if(current.branch==='ce')delay=Math.max(1000,retryAt-Date.now(),CIVIL_POLL_DELAY-(Date.now()-read(keyFor(current.id,current.branch)+':checked',0)));
+ maintenanceTimer=setTimeout(async()=>{maintenanceTimer=null;await backgroundSync();scheduleMaintenance();},jitter(delay));
 }
 export async function prepareStudentProgress(branch){
  const user=getStudent();if(!user)throw new Error('Sign in to continue');
  if(inflight)await inflight;
- clearSaveTimers();resetRetry();current={id:user.id,branch};stopped=false;remoteAvailable=false;
+ clearSaveTimers();resetRetry();current={id:user.id,branch};stopped=false;remoteAvailable=false;lastClockFlush=Date.now();
  const target={...current};
  try{await locked(target,()=>syncBranch(target,true));announce(snapshot(target).pending?'Saving progress…':'Progress synced',false);}
  catch(error){if(!localStorage.getItem(keyFor(user.id,branch)))throw new Error('Your saved progress could not load. Reconnect and try again.');announce(navigator.onLine?'Saved on this device · sync will retry':'Offline · saved on this device',false);scheduleRetry();}
@@ -131,14 +147,14 @@ export function mountStudentSync(){
  if(!mounted){
   mounted=true;
   window.addEventListener('gateblitzz:progress-saved',notifyProgressSaved);
-  window.addEventListener('online',()=>{resetRetry();clearTimeout(saveTimer);saveTimer=setTimeout(()=>{void backgroundSync();},jitter(3000));scheduleMaintenance();});
+  window.addEventListener('online',()=>{resetRetry();clearTimeout(saveTimer);saveTimer=setTimeout(()=>{void backgroundSync(current?.branch==='ce');},jitter(3000));scheduleMaintenance();});
   window.addEventListener('offline',()=>{clearSaveTimers();clearTimeout(maintenanceTimer);clearTimeout(retryTimer);announce('Offline · saved on this device');});
   window.addEventListener('pagehide',()=>{clearTimeout(maintenanceTimer);if(Date.now()>=retryAt)void flushStudentProgress();});
   window.addEventListener('pageshow',()=>scheduleMaintenance());
   document.addEventListener('visibilitychange',()=>{
    clearSaveTimers();clearTimeout(maintenanceTimer);clearTimeout(retryTimer);
    if(!visible()){if(Date.now()>=retryAt)void flushStudentProgress();}
-   else{saveTimer=setTimeout(()=>{void backgroundSync();},jitter(1000));scheduleMaintenance();}
+   else{saveTimer=setTimeout(()=>{void backgroundSync(current?.branch==='ce');},jitter(1000));scheduleMaintenance();}
   });
  }
  scheduleMaintenance();
